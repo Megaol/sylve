@@ -61,7 +61,7 @@ function tap(e){
  if(!hit&&y<540)S.pick=null;
 }
 cv.addEventListener('pointerdown',tap);
-fetch('data/balance.json').then(r=>r.json()).then(b=>{B=b;
+fetch('data/balance.json?v=2').then(r=>r.json()).then(b=>{B=b;
  try{S=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
  if(!S)S=fresh();else if(S.over)S=fresh(S.seeds);
  else{S.pick=null;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}
