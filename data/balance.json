@@ -143,18 +143,20 @@
   {
    "key": "dmg",
    "label": "Degats",
-   "desc": "+10% degats par niveau",
+   "desc": "+15% degats par niveau",
    "cost": 1,
-   "growth": 1.6,
-   "max": 30
+   "growth": 1.5,
+   "max": 30,
+   "mult": 1.15
   },
   {
    "key": "sap",
    "label": "Seve",
-   "desc": "+10% seve par niveau",
+   "desc": "+12% seve par niveau",
    "cost": 1,
-   "growth": 1.6,
-   "max": 30
+   "growth": 1.5,
+   "max": 30,
+   "mult": 1.12
   },
   {
    "key": "start",
@@ -169,10 +171,125 @@
    "label": "Ecorce",
    "desc": "+20 PV pour l arbre",
    "cost": 2,
-   "growth": 1.6,
+   "growth": 1.5,
    "max": 20
   }
  ],
  "bossEvery": 10,
- "bossSeeds": 2
+ "bossSeeds": 2,
+ "achievements": [
+  {
+   "id": "k100",
+   "label": "Premiers pas",
+   "desc": "Tuer 100 monstres",
+   "type": "kills",
+   "val": 100,
+   "seeds": 1
+  },
+  {
+   "id": "k1000",
+   "label": "Gardien de la foret",
+   "desc": "Tuer 1000 monstres",
+   "type": "kills",
+   "val": 1000,
+   "seeds": 2
+  },
+  {
+   "id": "k10000",
+   "label": "Fleau des ronces",
+   "desc": "Tuer 10000 monstres",
+   "type": "kills",
+   "val": 10000,
+   "seeds": 5
+  },
+  {
+   "id": "w10",
+   "label": "Tenir bon",
+   "desc": "Atteindre la vague 10",
+   "type": "wave",
+   "val": 10,
+   "seeds": 1
+  },
+  {
+   "id": "w20",
+   "label": "Resistance",
+   "desc": "Atteindre la vague 20",
+   "type": "wave",
+   "val": 20,
+   "seeds": 2
+  },
+  {
+   "id": "w30",
+   "label": "Inebranlable",
+   "desc": "Atteindre la vague 30",
+   "type": "wave",
+   "val": 30,
+   "seeds": 3
+  },
+  {
+   "id": "w50",
+   "label": "Legende",
+   "desc": "Atteindre la vague 50",
+   "type": "wave",
+   "val": 50,
+   "seeds": 6
+  },
+  {
+   "id": "b1",
+   "label": "Bucheron abattu",
+   "desc": "Vaincre un boss",
+   "type": "boss",
+   "val": 1,
+   "seeds": 2
+  },
+  {
+   "id": "b5",
+   "label": "Chasseur de boss",
+   "desc": "Vaincre 5 boss",
+   "type": "boss",
+   "val": 5,
+   "seeds": 4
+  },
+  {
+   "id": "s2",
+   "label": "Arbuste",
+   "desc": "Faire grandir l'arbre au stade 3",
+   "type": "stage",
+   "val": 2,
+   "seeds": 1
+  },
+  {
+   "id": "s4",
+   "label": "Grand chene",
+   "desc": "Atteindre le dernier stade",
+   "type": "stage",
+   "val": 4,
+   "seeds": 3
+  },
+  {
+   "id": "r1",
+   "label": "Renaissance",
+   "desc": "Renaitre une fois",
+   "type": "rebirth",
+   "val": 1,
+   "seeds": 1
+  },
+  {
+   "id": "r10",
+   "label": "Cycle sans fin",
+   "desc": "Renaitre 10 fois",
+   "type": "rebirth",
+   "val": 10,
+   "seeds": 4
+  },
+  {
+   "id": "t60",
+   "label": "Patience",
+   "desc": "Jouer 60 minutes",
+   "type": "time",
+   "val": 60,
+   "seeds": 2
+  }
+ ],
+ "seedGain": 1.3
 }
