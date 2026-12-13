@@ -30,12 +30,12 @@ function update(dt){
 function btn(i){return{x:12+i*116,y:560,w:108,h:44}}
 function draw(){
  const st=stage(),dark=Math.min(1,(S.wave+st*3)/40);
- g.fillStyle=`rgb(${Math.round(70-45*dark)},${Math.round(130-80*dark)},${Math.round(80-45*dark)})`;g.fillRect(0,0,W,H);
- const sz=14+st*9;g.fillStyle='#6b4a2b';g.fillRect(CX-sz/4,CY-sz/2,sz/2,sz);g.fillStyle='#3f9a4a';g.beginPath();g.arc(CX,CY-sz/2,sz*0.8,0,6.283);g.fill();
+ g.imageSmoothingEnabled=false;g.drawImage(BG,0,0);g.fillStyle=`rgba(20,0,40,${(dark*0.6).toFixed(2)})`;g.fillRect(0,0,W,H);
+ drawTree(g,CX,CY,st,dark);
  for(let i=0;i<B.stages[st].slots;i++){const p=slotPos(i),u=S.guards.find(x=>x.slot==i);
-  g.strokeStyle=S.pick===i?'#fff':'#e8d9a0';g.strokeRect(p.x-12,p.y-12,24,24);
-  if(u){g.fillStyle=B.guardians[u.type].color;g.fillRect(p.x-9,p.y-9,18,18);g.fillStyle='#fff';g.font='11px monospace';g.fillText(u.lv,p.x-3,p.y+4)}}
- S.mons.forEach(m=>{g.fillStyle=B.monsters[m.k].color;const r=m.k=='limace'?9:m.k=='corbeau'?5:6;g.fillRect(m.x-r,m.y-r,r*2,r*2);if(m.slow>0){g.strokeStyle='#e8d24a';g.strokeRect(m.x-r-2,m.y-r-2,r*2+4,r*2+4)}});
+  g.fillStyle='rgba(60,40,20,.55)';g.fillRect(p.x-13,p.y-13,26,26);g.strokeStyle=S.pick===i?'#fff':'#e8d9a0';g.strokeRect(p.x-13,p.y-13,26,26);
+  if(u){g.drawImage(SPR[u.type],p.x-12,p.y-12);g.fillStyle='#fff';g.font='bold 11px monospace';g.fillText(u.lv,p.x+5,p.y+13)}}
+ S.mons.forEach(m=>{const im=SPR[m.k];g.drawImage(im,Math.round(m.x-im.width/2),Math.round(m.y-im.height/2));if(m.slow>0){g.strokeStyle='#f2d649';g.strokeRect(m.x-im.width/2-2,m.y-im.height/2-2,im.width+4,im.height+4)}});
  S.shots.forEach(s=>{g.strokeStyle=s.c;g.beginPath();if(s.r)g.arc(s.x1,s.y1,s.r,0,6.283);else{g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2)}g.stroke()});
  g.fillStyle='#fff';g.font='16px monospace';
  g.fillText('Seve: '+Math.floor(S.sap),12,24);g.fillText(B.stages[st].name+' - vague '+S.wave,12,46);
@@ -62,7 +62,7 @@ function tap(e){
  if(!hit&&y<540)S.pick=null;
 }
 cv.addEventListener('pointerdown',tap);
-fetch('data/balance.json?v=3').then(r=>r.json()).then(b=>{B=b;
+fetch('data/balance.json?v=4').then(r=>r.json()).then(b=>{B=b;
  try{S=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
  if(!S)S=fresh();else if(S.over)S=fresh(S.seeds);
  else{S.pick=null;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}
