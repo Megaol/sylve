@@ -23,5 +23,10 @@
   "monsterHpGrowth": 1.12,
   "perWave": 4,
   "waveDelay": 6,
-  "seedBonus": 0.08
+  "seedUpgrades": [
+    {"key":"dmg","label":"Degats","desc":"+10% degats par niveau","cost":1,"growth":1.6,"max":30},
+    {"key":"sap","label":"Seve","desc":"+10% seve par niveau","cost":1,"growth":1.6,"max":30},
+    {"key":"start","label":"Reserve","desc":"+15 seve au depart","cost":1,"growth":1.5,"max":20},
+    {"key":"hp","label":"Ecorce","desc":"+20 PV pour l arbre","cost":2,"growth":1.6,"max":20}
+  ]
 }

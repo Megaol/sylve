@@ -2,9 +2,12 @@
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
 let B,S;
 const SAVE='sylve2';
-function fresh(seeds){return{sap:20,total:0,hp:B.treeHp,wave:0,timer:3,guards:[],mons:[],shots:[],over:false,gained:0,pick:null,seeds:seeds||0,t:Date.now()}}
+const UP0=()=>({dmg:0,sap:0,start:0,hp:0});
+function fresh(p){const up=p&&p.up?p.up:UP0(),mh=B.treeHp+20*up.hp;return{sap:20+15*up.start,total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],over:false,menu:false,confirm:false,gained:0,pick:null,seeds:p?p.seeds:0,up,t:Date.now()}}
 function stage(){let s=0;B.stages.forEach((x,i)=>{if(S.total>=x.sap)s=i});return s}
-function bonus(){return 1+B.seedBonus*S.seeds}
+function dmgM(){return 1+0.1*S.up.dmg}
+function sapM(){return 1+0.1*S.up.sap}
+function upCost(u){return Math.ceil(u.cost*Math.pow(u.growth,S.up[u.key]))}
 const ANG=[0,180,60,120,-60,-120];
 function slotPos(i){const a=ANG[i]*Math.PI/180;return{x:CX+Math.cos(a)*118,y:CY+15+Math.sin(a)*105}}
 function save(){S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}
@@ -14,19 +17,19 @@ function spawn(){S.wave++;const n=B.perWave+S.wave;for(let i=0;i<n;i++){const a=
  const hp=B.monsterBaseHp*Math.pow(B.monsterHpGrowth,S.wave)*t.hp;
  S.mons.push({k,x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d*0.9,hp,slow:0})}}
 function update(dt){
- if(S.over)return;
+ if(S.over||S.menu)return;
  S.timer-=dt;if(S.timer<=0&&S.mons.length==0){spawn();S.timer=B.waveDelay}
  S.guards.forEach(u=>{u.cd-=dt;if(u.cd>0)return;const G=B.guardians[u.type],p=slotPos(u.slot);let best=null,bd=G.range;
   S.mons.forEach(m=>{const d=Math.hypot(m.x-p.x,m.y-p.y);if(d<bd){bd=d;best=m}});
-  if(!best)return;u.cd=G.rate;const dmg=G.damage*(1+0.5*(u.lv-1))*bonus();
+  if(!best)return;u.cd=G.rate;const dmg=G.damage*(1+0.5*(u.lv-1))*dmgM();
   if(G.all){S.mons.forEach(m=>{if(Math.hypot(m.x-p.x,m.y-p.y)<G.range)m.hp-=dmg});S.shots.push({x1:p.x,y1:p.y,r:G.range,t:0.12,c:G.color})}
   else if(G.aoe){S.mons.forEach(m=>{if(Math.hypot(m.x-best.x,m.y-best.y)<G.aoe){m.hp-=dmg;m.slow=1.5}});S.shots.push({x1:best.x,y1:best.y,r:G.aoe,t:0.15,c:G.color})}
   else{best.hp-=dmg;S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color})}});
  S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);
   if(d<26){S.hp-=T.damage;m.hp=-1;m.hit=1}else{const sp=T.speed*(m.slow>0?0.5:1);m.x+=(CX-m.x)/d*sp*dt;m.y+=(CY-m.y)/d*sp*dt}});
- S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*bonus();S.sap+=s;S.total+=s}return false}return true});
+ S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*sapM();S.sap+=s;S.total+=s}return false}return true});
  S.shots.forEach(s=>s.t-=dt);S.shots=S.shots.filter(s=>s.t>0);
- if(S.hp<=0){S.over=true;S.gained=Math.max(1,S.wave-2);S.seeds+=S.gained;save()}
+ if(S.hp<=0){S.over=true;S.gained=Math.max(1,S.wave-2);S.seeds+=S.gained;S.confirm=false;save()}
 }
 function btn(i){return{x:12+i*116,y:560,w:108,h:44}}
 function draw(){
@@ -41,18 +44,44 @@ function draw(){
  S.shots.forEach(s=>{g.strokeStyle=s.c;g.beginPath();if(s.r)g.arc(s.x1,s.y1,s.r,0,6.283);else{g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2)}g.stroke()});
  g.fillStyle='#fff';g.font='16px monospace';
  g.fillText('Seve: '+Math.floor(S.sap),12,24);g.fillText(B.stages[st].name+' - vague '+S.wave,12,46);
- g.textAlign='right';g.fillText('Graines: '+S.seeds,348,24);g.textAlign='left';
- g.fillStyle='#400';g.fillRect(12,56,336,8);g.fillStyle='#e04040';g.fillRect(12,56,336*Math.max(0,S.hp/B.treeHp),8);
+ g.fillStyle='rgba(0,0,0,.35)';g.fillRect(236,6,114,24);g.strokeStyle='#e8d9a0';g.strokeRect(236,6,114,24);g.fillStyle='#f2d649';g.textAlign='right';g.fillText('Graines: '+S.seeds,344,24);g.textAlign='left';g.fillStyle='#fff';
+ g.fillStyle='#400';g.fillRect(12,56,336,8);g.fillStyle='#e04040';g.fillRect(12,56,336*Math.max(0,S.hp/S.maxhp),8);
  if(S.pick!==null){Object.values(B.guardians).forEach((G,i)=>{const b=btn(i);g.fillStyle=S.sap>=G.cost?G.color:'#555';g.fillRect(b.x,b.y,b.w,b.h);
   g.fillStyle='#fff';g.font='13px monospace';g.fillText(G.label,b.x+8,b.y+18);g.fillText(G.cost+' seve',b.x+8,b.y+35)})}
  else{g.fillStyle='#e8d9a0';g.font='13px monospace';g.fillText('Touche un emplacement: poser / ameliorer',12,H-14)}
- if(S.over){g.fillStyle='rgba(0,0,0,.7)';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='22px monospace';g.fillText("L'arbre est tombe",70,280);
-  g.font='15px monospace';g.fillText('+'+S.gained+' graine(s) : bonus permanent',50,315);g.fillText('Total: '+S.seeds+' (+'+Math.round(B.seedBonus*S.seeds*100)+'% degats et seve)',30,340);
-  g.font='14px monospace';g.fillText('Touche pour renaitre',100,380)}
+ if(S.over||S.menu)drawMenu();
+}
+function menuRects(){const r=[];B.seedUpgrades.forEach((u,i)=>r.push({id:u.key,x:20,y:130+i*66,w:320,h:58}));
+ r.push({id:'main',x:60,y:410,w:240,h:48});if(!S.over)r.push({id:'close',x:60,y:468,w:240,h:30});r.push({id:'reset',x:90,y:560,w:180,h:34});return r}
+function drawMenu(){
+ g.fillStyle='rgba(0,0,0,.8)';g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#fff';g.font='bold 20px monospace';
+ g.fillText(S.over?"L'arbre est tombe":'Graines',180,52);g.font='14px monospace';g.fillStyle='#f2d649';
+ g.fillText(S.over?'+'+S.gained+' graine(s) gagnee(s)':'Reste: '+S.seeds+' graine(s)',180,76);
+ if(S.over){g.fillStyle='#fff';g.fillText('Reste: '+S.seeds+' graine(s)',180,98)}
+ g.textAlign='left';
+ menuRects().forEach(r=>{
+  if(r.id==='close')return;
+  if(r.id==='main'){g.fillStyle='#3f9a4a';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='bold 16px monospace';g.textAlign='center';
+   g.fillText(S.over?'Renaitre':'Renaitre maintenant (+'+Math.max(0,S.wave-2)+')',180,r.y+30);g.textAlign='left';
+   if(!S.over){g.fillStyle='#8a8a8a';g.fillRect(60,468,240,30);g.fillStyle='#fff';g.font='13px monospace';g.textAlign='center';g.fillText('Fermer',180,488);g.textAlign='left'}return}
+  if(r.id==='reset'){g.fillStyle=S.confirm?'#b03030':'#553';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px monospace';g.textAlign='center';
+   g.fillText(S.confirm?'Confirmer: tout effacer':'Reset complet',180,r.y+21);g.textAlign='left';return}
+  const u=B.seedUpgrades.find(q=>q.key===r.id),lv=S.up[u.key],c=upCost(u),ok=S.seeds>=c&&lv<u.max;
+  g.fillStyle=ok?'#3a5a8a':'#3a3a3a';g.fillRect(r.x,r.y,r.w,r.h);g.strokeStyle=ok?'#9cc0f0':'#666';g.strokeRect(r.x,r.y,r.w,r.h);
+  g.fillStyle='#fff';g.font='bold 14px monospace';g.fillText(u.label+'  niv. '+lv,r.x+10,r.y+22);g.font='12px monospace';g.fillStyle='#cfd8e8';g.fillText(u.desc,r.x+10,r.y+42);
+  g.textAlign='right';g.fillStyle=ok?'#f2d649':'#888';g.font='bold 14px monospace';g.fillText(lv>=u.max?'MAX':c+' graine'+(c>1?'s':''),r.x+r.w-10,r.y+22);g.textAlign='left'})
 }
 function tap(e){
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
- if(S.over){S=fresh(S.seeds);return}
+ if(S.over||S.menu){const hit=menuRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);
+  if(!hit){S.confirm=false;return}
+  if(hit.id==='main'){S.confirm=false;if(!S.over){S.seeds+=Math.max(0,S.wave-2)}S=fresh(S);save();return}
+  if(hit.id==='close'){S.menu=false;S.confirm=false;return}
+  if(hit.id==='reset'){if(S.confirm){localStorage.removeItem(SAVE);S=fresh(null)}else S.confirm=true;return}
+  S.confirm=false;const u=B.seedUpgrades.find(q=>q.key===hit.id),c=upCost(u);
+  if(S.seeds>=c&&S.up[u.key]<u.max){S.seeds-=c;S.up[u.key]++;save()}
+  return}
+ if(!S.menu&&x>236&&x<350&&y<32){S.menu=true;S.pick=null;return}
  if(S.pick!==null){Object.keys(B.guardians).forEach((k,i)=>{const b=btn(i),G=B.guardians[k];
   if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h&&S.sap>=G.cost){S.sap-=G.cost;S.guards.push({slot:S.pick,type:k,lv:1,cd:0});S.pick=null}});}
  const st=stage();let hit=false;
@@ -64,10 +93,12 @@ function tap(e){
  if(!hit&&y<540)S.pick=null;
 }
 cv.addEventListener('pointerdown',tap);
-fetch('data/balance.json?v=7').then(r=>r.json()).then(b=>{B=b;
+fetch('data/balance.json?v=8').then(r=>r.json()).then(b=>{B=b;
  try{S=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
- if(!S)S=fresh();else if(S.over)S=fresh(S.seeds);
- else{S.pick=null;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}
+ if(S&&!S.up)S.up=UP0();
+ if(S&&!S.maxhp)S.maxhp=B.treeHp;
+ if(!S)S=fresh(null);else if(S.over)S=fresh(S);
+ else{S.pick=null;S.menu=false;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}
  let last=performance.now(),acc=0;
  (function loop(n){const dt=Math.min(0.1,(n-last)/1000);last=n;update(dt);draw();acc+=dt;if(acc>5){save();acc=0}requestAnimationFrame(loop)})(last);
 });
