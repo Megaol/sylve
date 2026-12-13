@@ -1,0 +1,13 @@
+{
+  "stages": [
+    {"name":"Graine","sap":0,"slots":2},
+    {"name":"Pousse","sap":60,"slots":3},
+    {"name":"Arbuste","sap":250,"slots":4},
+    {"name":"Jeune arbre","sap":900,"slots":5},
+    {"name":"Grand chene","sap":3000,"slots":6}
+  ],
+  "treeHp": 100,
+  "guardian": {"cost":15,"upgradeBase":20,"upgradeGrowth":1.6,"damage":4,"range":110,"rate":0.8},
+  "monster": {"hp":10,"hpGrowth":1.12,"speed":28,"sap":3,"damage":5,"perWave":4},
+  "waveDelay": 6
+}
