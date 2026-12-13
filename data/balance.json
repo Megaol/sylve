@@ -85,6 +85,29 @@
    "aoe": 0,
    "slow": 0,
    "unlock": 3
+  },
+  "fee": {
+   "label": "Fee",
+   "color": "#f0a0d0",
+   "cost": 30,
+   "damage": 0,
+   "range": 0,
+   "rate": 1,
+   "aoe": 0,
+   "slow": 0,
+   "unlock": 2,
+   "support": 0.12
+  },
+  "givre": {
+   "label": "Givre",
+   "color": "#9fdcff",
+   "cost": 35,
+   "damage": 3,
+   "range": 100,
+   "rate": 1.0,
+   "aoe": 55,
+   "slow": 0.35,
+   "unlock": 4
   }
  },
  "monsters": {
@@ -133,6 +156,36 @@
    "from": 999,
    "weight": 0,
    "boss": 1
+  },
+  "crapaud": {
+   "color": "#6fa04a",
+   "hp": 1.4,
+   "speed": 26,
+   "sap": 5,
+   "damage": 6,
+   "from": 1,
+   "weight": 3,
+   "minBiome": 1
+  },
+  "loup": {
+   "color": "#8a909c",
+   "hp": 1.2,
+   "speed": 55,
+   "sap": 7,
+   "damage": 8,
+   "from": 1,
+   "weight": 3,
+   "minBiome": 2
+  },
+  "ombre": {
+   "color": "#3a2a5a",
+   "hp": 2.2,
+   "speed": 34,
+   "sap": 11,
+   "damage": 16,
+   "from": 1,
+   "weight": 3,
+   "minBiome": 3
   }
  },
  "monsterBaseHp": 10,
@@ -173,6 +226,30 @@
    "cost": 2,
    "growth": 1.5,
    "max": 20
+  },
+  {
+   "key": "crit",
+   "label": "Critique",
+   "desc": "+4% de coups x2 par niveau",
+   "cost": 2,
+   "growth": 1.5,
+   "max": 10
+  },
+  {
+   "key": "haste",
+   "label": "Cadence",
+   "desc": "-6% temps de tir par niveau",
+   "cost": 2,
+   "growth": 1.5,
+   "max": 12
+  },
+  {
+   "key": "seedb",
+   "label": "Moisson",
+   "desc": "+10% de graines par niveau",
+   "cost": 3,
+   "growth": 1.6,
+   "max": 10
   }
  ],
  "bossEvery": 10,
@@ -289,8 +366,58 @@
    "type": "time",
    "val": 60,
    "seeds": 2
+  },
+  {
+   "id": "tr1",
+   "label": "Transcendance",
+   "desc": "Transcender une fois",
+   "type": "transc",
+   "val": 1,
+   "seeds": 5
   }
  ],
  "seedGain": 1.3,
- "build": 14
+ "build": 15,
+ "biomes": [
+  {
+   "name": "Foret",
+   "from": 0
+  },
+  {
+   "name": "Marais",
+   "from": 15,
+   "hpMul": 1.15,
+   "speedMul": 1,
+   "weights": {
+    "limace": 2,
+    "ronceMonstre": 0.5
+   }
+  },
+  {
+   "name": "Hiver",
+   "from": 30,
+   "hpMul": 1.3,
+   "speedMul": 1.08,
+   "weights": {
+    "corbeau": 0.5,
+    "ronceMonstre": 0.3,
+    "limace": 0.3
+   }
+  },
+  {
+   "name": "Nuit sans fin",
+   "from": 50,
+   "hpMul": 1.5,
+   "speedMul": 1.12,
+   "weights": {
+    "ronceMonstre": 0.2,
+    "corbeau": 0.2,
+    "limace": 0.2,
+    "crapaud": 0.3
+   }
+  }
+ ],
+ "ringBonus": 1.5,
+ "transcendWave": 25,
+ "maxPerWave": 22
 }
