@@ -21,13 +21,13 @@ const SPR={
 // Fond : herbe, clairiere de terre autour de l'arbre, touffes, bords assombris
 const BG=(()=>{const c=document.createElement('canvas');c.width=360;c.height=640;const x=c.getContext('2d'),G=['#4a8a50','#448450','#509656','#3f7a48'],D=['#7a5a38','#70522f','#84633f','#6a4c2c'];let s=7;
  const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
- for(let j=0;j<160;j++)for(let i=0;i<90;i++){const px=i*4+2,py=j*4+2,d=Math.hypot((px-180)/125,(py-300)/105);
+ for(let j=0;j<160;j++)for(let i=0;i<90;i++){const px=i*4+2,py=j*4+2,d=Math.hypot((px-180)/150,(py-315)/130);
   x.fillStyle=d<1?D[Math.floor(rnd()*4)]:G[Math.floor(rnd()*4)];x.fillRect(i*4,j*4,4,4);
   if(d>=1&&d<1.07){x.fillStyle='#2f5f38';x.fillRect(i*4,j*4,4,4)}
   if(d<0.55&&rnd()<0.08){x.fillStyle='#8f6e48';x.fillRect(i*4,j*4,4,4)}}
- for(let k=0;k<90;k++){const px=Math.floor(rnd()*88)*4,py=Math.floor(rnd()*156)*4;if(Math.hypot((px-180)/125,(py-300)/105)<1.1)continue;
+ for(let k=0;k<90;k++){const px=Math.floor(rnd()*88)*4,py=Math.floor(rnd()*156)*4;if(Math.hypot((px-180)/150,(py-315)/130)<1.1)continue;
   x.fillStyle='#2f6a3a';x.fillRect(px,py+4,4,4);x.fillRect(px+8,py+4,4,4);x.fillStyle='#5aaa62';x.fillRect(px+4,py,4,8)}
- for(let k=0;k<34;k++){const px=Math.floor(rnd()*88)*4,py=Math.floor(rnd()*156)*4;if(Math.hypot((px-180)/125,(py-300)/105)<1.1)continue;
+ for(let k=0;k<34;k++){const px=Math.floor(rnd()*88)*4,py=Math.floor(rnd()*156)*4;if(Math.hypot((px-180)/150,(py-315)/130)<1.1)continue;
   x.fillStyle=rnd()<0.5?'#f4ecd8':'#f2d649';x.fillRect(px,py,4,4);x.fillStyle='#d98ac0';if(rnd()<0.3)x.fillRect(px+4,py,4,4)}
  const gr=x.createRadialGradient(180,320,180,180,320,460);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,10,0,.55)');x.fillStyle=gr;x.fillRect(0,0,360,640);
  return c})();

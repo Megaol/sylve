@@ -5,7 +5,8 @@ const SAVE='sylve2';
 function fresh(seeds){return{sap:20,total:0,hp:B.treeHp,wave:0,timer:3,guards:[],mons:[],shots:[],over:false,gained:0,pick:null,seeds:seeds||0,t:Date.now()}}
 function stage(){let s=0;B.stages.forEach((x,i)=>{if(S.total>=x.sap)s=i});return s}
 function bonus(){return 1+B.seedBonus*S.seeds}
-function slotPos(i){const a=i*2*Math.PI/6-Math.PI/2,r=70;return{x:CX+Math.cos(a)*r,y:CY+Math.sin(a)*r}}
+const ANG=[0,180,60,120,-60,-120];
+function slotPos(i){const a=ANG[i]*Math.PI/180;return{x:CX+Math.cos(a)*118,y:CY+15+Math.sin(a)*105}}
 function save(){S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}
 function pickType(){const ok=Object.entries(B.monsters).filter(([k,m])=>S.wave>=m.from);let w=ok.reduce((a,[k,m])=>a+m.weight,0),r=Math.random()*w;
  for(const [k,m] of ok){r-=m.weight;if(r<=0)return k}return ok[0][0]}
@@ -22,7 +23,7 @@ function update(dt){
   else if(G.aoe){S.mons.forEach(m=>{if(Math.hypot(m.x-best.x,m.y-best.y)<G.aoe){m.hp-=dmg;m.slow=1.5}});S.shots.push({x1:best.x,y1:best.y,r:G.aoe,t:0.15,c:G.color})}
   else{best.hp-=dmg;S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color})}});
  S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);
-  if(d<18){S.hp-=T.damage;m.hp=-1;m.hit=1}else{const sp=T.speed*(m.slow>0?0.5:1);m.x+=(CX-m.x)/d*sp*dt;m.y+=(CY-m.y)/d*sp*dt}});
+  if(d<26){S.hp-=T.damage;m.hp=-1;m.hit=1}else{const sp=T.speed*(m.slow>0?0.5:1);m.x+=(CX-m.x)/d*sp*dt;m.y+=(CY-m.y)/d*sp*dt}});
  S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*bonus();S.sap+=s;S.total+=s}return false}return true});
  S.shots.forEach(s=>s.t-=dt);S.shots=S.shots.filter(s=>s.t>0);
  if(S.hp<=0){S.over=true;S.gained=Math.max(1,S.wave-2);S.seeds+=S.gained;save()}
@@ -63,7 +64,7 @@ function tap(e){
  if(!hit&&y<540)S.pick=null;
 }
 cv.addEventListener('pointerdown',tap);
-fetch('data/balance.json?v=6').then(r=>r.json()).then(b=>{B=b;
+fetch('data/balance.json?v=7').then(r=>r.json()).then(b=>{B=b;
  try{S=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
  if(!S)S=fresh();else if(S.over)S=fresh(S.seeds);
  else{S.pick=null;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}
