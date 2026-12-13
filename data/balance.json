@@ -1,32 +1,178 @@
 {
-  "stages": [
-    {"name":"Graine","sap":0,"slots":2},
-    {"name":"Pousse","sap":60,"slots":3},
-    {"name":"Arbuste","sap":250,"slots":4},
-    {"name":"Jeune arbre","sap":900,"slots":5},
-    {"name":"Grand chene","sap":3000,"slots":6}
-  ],
-  "treeHp": 100,
-  "upgradeBase": 20,
-  "upgradeGrowth": 1.6,
-  "guardians": {
-    "archer":  {"label":"Archer",  "color":"#c0504a","cost":15,"damage":4,"range":135,"rate":0.8,"aoe":0,"slow":0},
-    "luciole": {"label":"Luciole", "color":"#e8d24a","cost":25,"damage":2,"range":115,"rate":1.2,"aoe":38,"slow":0.5},
-    "ronce":   {"label":"Ronce",   "color":"#7a4aa0","cost":20,"damage":5,"range":95,"rate":0.6,"aoe":0,"slow":0,"all":1}
+ "stages": [
+  {
+   "name": "Graine",
+   "sap": 0,
+   "slots": 2
   },
-  "monsters": {
-    "ronceMonstre": {"color":"#222","hp":1,"speed":28,"sap":3,"damage":5,"from":1,"weight":4},
-    "corbeau": {"color":"#5a5a8a","hp":0.6,"speed":48,"sap":2,"damage":4,"from":2,"weight":2},
-    "limace":  {"color":"#6a3a1a","hp":2.5,"speed":16,"sap":7,"damage":9,"from":3,"weight":1}
+  {
+   "name": "Pousse",
+   "sap": 60,
+   "slots": 3
   },
-  "monsterBaseHp": 10,
-  "monsterHpGrowth": 1.12,
-  "perWave": 4,
-  "waveDelay": 6,
-  "seedUpgrades": [
-    {"key":"dmg","label":"Degats","desc":"+10% degats par niveau","cost":1,"growth":1.6,"max":30},
-    {"key":"sap","label":"Seve","desc":"+10% seve par niveau","cost":1,"growth":1.6,"max":30},
-    {"key":"start","label":"Reserve","desc":"+15 seve au depart","cost":1,"growth":1.5,"max":20},
-    {"key":"hp","label":"Ecorce","desc":"+20 PV pour l arbre","cost":2,"growth":1.6,"max":20}
-  ]
+  {
+   "name": "Arbuste",
+   "sap": 250,
+   "slots": 4
+  },
+  {
+   "name": "Jeune arbre",
+   "sap": 900,
+   "slots": 5
+  },
+  {
+   "name": "Grand chene",
+   "sap": 3000,
+   "slots": 6
+  }
+ ],
+ "treeHp": 100,
+ "upgradeBase": 20,
+ "upgradeGrowth": 1.6,
+ "guardians": {
+  "archer": {
+   "label": "Archer",
+   "color": "#c0504a",
+   "cost": 15,
+   "damage": 4,
+   "range": 135,
+   "rate": 0.8,
+   "aoe": 0,
+   "slow": 0,
+   "unlock": 0
+  },
+  "luciole": {
+   "label": "Luciole",
+   "color": "#e8d24a",
+   "cost": 25,
+   "damage": 2,
+   "range": 115,
+   "rate": 1.2,
+   "aoe": 38,
+   "slow": 0.5,
+   "unlock": 0
+  },
+  "ronce": {
+   "label": "Ronce",
+   "color": "#7a4aa0",
+   "cost": 20,
+   "damage": 5,
+   "range": 95,
+   "rate": 0.6,
+   "aoe": 0,
+   "slow": 0,
+   "all": 1,
+   "unlock": 0
+  },
+  "abeille": {
+   "label": "Abeille",
+   "color": "#f2d649",
+   "cost": 18,
+   "damage": 1.6,
+   "range": 105,
+   "rate": 0.25,
+   "aoe": 0,
+   "slow": 0,
+   "unlock": 1
+  },
+  "chouette": {
+   "label": "Chouette",
+   "color": "#8a5a2a",
+   "cost": 40,
+   "damage": 22,
+   "range": 210,
+   "rate": 1.8,
+   "aoe": 0,
+   "slow": 0,
+   "unlock": 3
+  }
+ },
+ "monsters": {
+  "ronceMonstre": {
+   "color": "#222",
+   "hp": 1,
+   "speed": 28,
+   "sap": 3,
+   "damage": 5,
+   "from": 1,
+   "weight": 4
+  },
+  "corbeau": {
+   "color": "#5a5a8a",
+   "hp": 0.6,
+   "speed": 48,
+   "sap": 2,
+   "damage": 4,
+   "from": 2,
+   "weight": 2
+  },
+  "limace": {
+   "color": "#6a3a1a",
+   "hp": 2.5,
+   "speed": 16,
+   "sap": 7,
+   "damage": 9,
+   "from": 3,
+   "weight": 1
+  },
+  "bucheron": {
+   "color": "#a03a2a",
+   "hp": 3.5,
+   "speed": 20,
+   "sap": 12,
+   "damage": 14,
+   "from": 8,
+   "weight": 1
+  },
+  "boss": {
+   "color": "#a03a2a",
+   "hp": 14,
+   "speed": 12,
+   "sap": 80,
+   "damage": 40,
+   "from": 999,
+   "weight": 0,
+   "boss": 1
+  }
+ },
+ "monsterBaseHp": 10,
+ "monsterHpGrowth": 1.12,
+ "perWave": 4,
+ "waveDelay": 6,
+ "seedUpgrades": [
+  {
+   "key": "dmg",
+   "label": "Degats",
+   "desc": "+10% degats par niveau",
+   "cost": 1,
+   "growth": 1.6,
+   "max": 30
+  },
+  {
+   "key": "sap",
+   "label": "Seve",
+   "desc": "+10% seve par niveau",
+   "cost": 1,
+   "growth": 1.6,
+   "max": 30
+  },
+  {
+   "key": "start",
+   "label": "Reserve",
+   "desc": "+15 seve au depart",
+   "cost": 1,
+   "growth": 1.5,
+   "max": 20
+  },
+  {
+   "key": "hp",
+   "label": "Ecorce",
+   "desc": "+20 PV pour l arbre",
+   "cost": 2,
+   "growth": 1.6,
+   "max": 20
+  }
+ ],
+ "bossEvery": 10,
+ "bossSeeds": 2
 }

@@ -3,7 +3,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let B,S;
 const SAVE='sylve2';
 const UP0=()=>({dmg:0,sap:0,start:0,hp:0});
-function fresh(p){const up=p&&p.up?p.up:UP0(),mh=B.treeHp+20*up.hp;return{sap:20+15*up.start,total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],over:false,menu:false,confirm:false,gained:0,pick:null,seeds:p?p.seeds:0,up,t:Date.now()}}
+function fresh(p){const up=p&&p.up?p.up:UP0(),mh=B.treeHp+20*up.hp;return{sap:20+15*up.start,total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,confirm:false,gained:0,pick:null,seeds:p?p.seeds:0,up,t:Date.now()}}
 function stage(){let s=0;B.stages.forEach((x,i)=>{if(S.total>=x.sap)s=i});return s}
 function dmgM(){return 1+0.1*S.up.dmg}
 function sapM(){return 1+0.1*S.up.sap}
@@ -11,11 +11,12 @@ function upCost(u){return Math.ceil(u.cost*Math.pow(u.growth,S.up[u.key]))}
 const ANG=[0,180,60,120,-60,-120];
 function slotPos(i){const a=ANG[i]*Math.PI/180;return{x:CX+Math.cos(a)*118,y:CY+15+Math.sin(a)*105}}
 function save(){S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}
-function pickType(){const ok=Object.entries(B.monsters).filter(([k,m])=>S.wave>=m.from);let w=ok.reduce((a,[k,m])=>a+m.weight,0),r=Math.random()*w;
+function pickType(){const ok=Object.entries(B.monsters).filter(([k,m])=>!m.boss&&S.wave>=m.from);let w=ok.reduce((a,[k,m])=>a+m.weight,0),r=Math.random()*w;
  for(const [k,m] of ok){r-=m.weight;if(r<=0)return k}return ok[0][0]}
-function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);sfx('wave');const n=B.perWave+S.wave;for(let i=0;i<n;i++){const a=Math.random()*6.283,d=260+Math.random()*60,k=pickType(),t=B.monsters[k];
+function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);sfx('wave');const n=B.perWave+S.wave;const cnt=S.wave%B.bossEvery==0?Math.ceil(n/2):n;for(let i=0;i<cnt;i++){const a=Math.random()*6.283,d=260+Math.random()*60,k=pickType(),t=B.monsters[k];
  const hp=B.monsterBaseHp*Math.pow(B.monsterHpGrowth,S.wave)*t.hp;
- S.mons.push({k,x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d*0.9,hp,slow:0})}}
+ S.mons.push({k,x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d*0.9,hp,max:hp,slow:0})}
+ if(S.wave%B.bossEvery==0){const t=B.monsters.boss,hp=B.monsterBaseHp*Math.pow(B.monsterHpGrowth,S.wave)*t.hp;S.mons.push({k:'boss',x:CX,y:CY-330,hp,max:hp,slow:0});S.texts.push({x:180,y:120,t:2.5,s:'BOSS !'})}}
 function update(dt){
  if(S.over||S.menu||S.title)return;
  S.timer-=dt;if(S.timer<=0&&S.mons.length==0){spawn();S.timer=B.waveDelay}
@@ -27,11 +28,11 @@ function update(dt){
   else{best.hp-=dmg;S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color});sfx('shoot')}});
  S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);
   if(d<26){S.hp-=T.damage;m.hp=-1;m.hit=1;sfx('hurt')}else{const sp=T.speed*(m.slow>0?0.5:1);m.x+=(CX-m.x)/d*sp*dt;m.y+=(CY-m.y)/d*sp*dt}});
- S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*sapM();S.sap+=s;S.total+=s;sfx('kill')}return false}return true});
- S.shots.forEach(s=>s.t-=dt);S.shots=S.shots.filter(s=>s.t>0);
+ S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*sapM();S.sap+=s;S.total+=s;sfx('kill');if(m.k=='boss'){S.seeds+=B.bossSeeds;S.texts.push({x:m.x,y:m.y,t:2,s:'+'+B.bossSeeds+' graines'});sfx('up')}}return false}return true});
+ S.texts.forEach(s=>{s.t-=dt;s.y-=12*dt});S.texts=S.texts.filter(s=>s.t>0);S.shots.forEach(s=>s.t-=dt);S.shots=S.shots.filter(s=>s.t>0);
  if(S.hp<=0){S.over=true;S.gained=Math.max(1,S.wave-2);S.seeds+=S.gained;S.confirm=false;sfx('over');save()}
 }
-function btn(i){return{x:12+i*116,y:560,w:108,h:44}}
+function btn(i){return{x:6+i*70,y:560,w:66,h:44}}
 function draw(){
  const st=stage(),dark=Math.min(1,(S.wave+st*3)/40);
  g.imageSmoothingEnabled=false;const T=performance.now()/1000;g.drawImage(BG,0,0);g.fillStyle=`rgba(20,0,40,${(dark*0.6).toFixed(2)})`;g.fillRect(0,0,W,H);
@@ -40,14 +41,15 @@ function draw(){
   g.fillStyle='#8a8a8a';g.fillRect(p.x-14,p.y-14,28,28);g.fillStyle='#b8b8b0';g.fillRect(p.x-14,p.y-14,28,3);g.fillRect(p.x-14,p.y-14,3,28);g.fillStyle='#5a5a5a';g.fillRect(p.x-14,p.y+11,28,3);g.fillRect(p.x+11,p.y-14,3,28);g.fillStyle='#6f6f68';g.fillRect(p.x-11,p.y-11,22,22);
   if(S.pick===i){g.strokeStyle='#fff';g.strokeRect(p.x-15,p.y-15,30,30)}
   if(u){const im=SPR[u.type];shadow(g,p.x,p.y+11,10,4);g.drawImage(im,Math.round(p.x-im.width/2),Math.round(p.y-im.height/2-2+Math.sin(T*3+i)*1.2));g.fillStyle='#fff';g.font='bold 11px monospace';g.fillText(u.lv,p.x+5,p.y+13)}}
- S.mons.forEach(m=>{const im=SPR[m.k];shadow(g,m.x,m.y+im.height/2-2,im.width/2.2,3);g.drawImage(im,Math.round(m.x-im.width/2),Math.round(m.y-im.height/2+Math.sin(T*8+m.x)*1.5));if(m.slow>0){g.strokeStyle='#f2d649';g.strokeRect(m.x-im.width/2-2,m.y-im.height/2-2,im.width+4,im.height+4)}});
+ S.mons.forEach(m=>{const im=SPR[m.k];shadow(g,m.x,m.y+im.height/2-2,im.width/2.2,3);g.drawImage(im,Math.round(m.x-im.width/2),Math.round(m.y-im.height/2+Math.sin(T*8+m.x)*1.5));if(m.k=='boss'){g.fillStyle='#400';g.fillRect(m.x-24,m.y-im.height/2-8,48,5);g.fillStyle='#e04040';g.fillRect(m.x-24,m.y-im.height/2-8,48*Math.max(0,m.hp/m.max),5)}if(m.slow>0){g.strokeStyle='#f2d649';g.strokeRect(m.x-im.width/2-2,m.y-im.height/2-2,im.width+4,im.height+4)}});
  S.shots.forEach(s=>{g.strokeStyle=s.c;g.beginPath();if(s.r)g.arc(s.x1,s.y1,s.r,0,6.283);else{g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2)}g.stroke()});
+ S.texts.forEach(s=>{g.globalAlpha=Math.min(1,s.t);g.fillStyle='#f2d649';g.font='bold 18px monospace';g.textAlign='center';g.fillText(s.s,s.x,s.y);g.textAlign='left';g.globalAlpha=1});
  g.fillStyle='#fff';g.font='16px monospace';
  g.fillText('Seve: '+Math.floor(S.sap),12,24);g.fillText(B.stages[st].name+' - vague '+S.wave,12,46);
  g.fillStyle='rgba(0,0,0,.35)';g.fillRect(236,6,114,24);g.strokeStyle='#e8d9a0';g.strokeRect(236,6,114,24);g.fillStyle='#f2d649';g.textAlign='right';g.fillText('Graines: '+S.seeds,344,24);g.textAlign='left';g.fillStyle='#fff';
  g.fillStyle='#400';g.fillRect(12,56,336,8);g.fillStyle='#e04040';g.fillRect(12,56,336*Math.max(0,S.hp/S.maxhp),8);
- if(S.pick!==null){Object.values(B.guardians).forEach((G,i)=>{const b=btn(i);g.fillStyle=S.sap>=G.cost?G.color:'#555';g.fillRect(b.x,b.y,b.w,b.h);
-  g.fillStyle='#fff';g.font='13px monospace';g.fillText(G.label,b.x+8,b.y+18);g.fillText(G.cost+' seve',b.x+8,b.y+35)})}
+ if(S.pick!==null){Object.values(B.guardians).forEach((G,i)=>{const b=btn(i),lk=stage()<G.unlock;g.fillStyle=lk?'#333':S.sap>=G.cost?G.color:'#555';g.fillRect(b.x,b.y,b.w,b.h);
+  g.fillStyle=lk?'#888':'#fff';g.font='11px monospace';g.fillText(G.label,b.x+4,b.y+16);g.fillText(lk?B.stages[G.unlock].name.slice(0,9):G.cost+' seve',b.x+4,b.y+34)})}
  else{g.fillStyle='#e8d9a0';g.font='13px monospace';g.fillText('Touche un emplacement: poser / ameliorer',12,H-14)}
  if(!S.over&&!S.menu){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(292,612,60,20);g.fillStyle='#e8d9a0';g.font='11px monospace';g.textAlign='center';g.fillText(AU.on?'Son: oui':'Son: non',322,626);g.textAlign='left'}
  if(S.over||S.menu)drawMenu();
@@ -97,7 +99,7 @@ function tap(e){
   return}
  if(!S.menu&&x>236&&x<350&&y<32){S.menu=true;S.pick=null;return}
  if(S.pick!==null){Object.keys(B.guardians).forEach((k,i)=>{const b=btn(i),G=B.guardians[k];
-  if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h&&S.sap>=G.cost){S.sap-=G.cost;S.guards.push({slot:S.pick,type:k,lv:1,cd:0});S.pick=null;sfx('place')}});}
+  if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h&&S.sap>=G.cost&&stage()>=G.unlock){S.sap-=G.cost;S.guards.push({slot:S.pick,type:k,lv:1,cd:0});S.pick=null;sfx('place')}});}
  const st=stage();let hit=false;
  for(let i=0;i<B.stages[st].slots;i++){const p=slotPos(i);if(Math.abs(x-p.x)<18&&Math.abs(y-p.y)<18){hit=true;
   const u=S.guards.find(q=>q.slot==i);
@@ -107,9 +109,10 @@ function tap(e){
  if(!hit&&y<540)S.pick=null;
 }
 cv.addEventListener('pointerdown',tap);
-fetch('data/balance.json?v=9').then(r=>r.json()).then(b=>{B=b;
+fetch('data/balance.json?v=10').then(r=>r.json()).then(b=>{B=b;
  try{S=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
  if(S&&!S.up)S.up=UP0();
+ if(S&&!S.texts)S.texts=[];
  if(S&&!S.maxhp)S.maxhp=B.treeHp;
  if(!S)S=fresh(null);else if(S.over)S=fresh(S);
  else{S.pick=null;S.menu=false;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}

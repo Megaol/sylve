@@ -1,5 +1,5 @@
 // Sylve - pixel art dessine en code (aucun asset externe, aucune licence). Chaque sprite = grille de lettres.
-const PAL={r:'#c0504a',w:'#f4ecd8',s:'#e8d9a0',k:'#1e1e24',y:'#f2d649',o:'#e08a2a',p:'#7a4aa0',g:'#3f7a3a',t:'#e8d9a0',b:'#5a5a8a',n:'#8a5a2a',l:'#d9b98a'};
+const PAL={r:'#c0504a',w:'#f4ecd8',s:'#e8d9a0',k:'#1e1e24',y:'#f2d649',o:'#e08a2a',p:'#7a4aa0',g:'#3f7a3a',t:'#e8d9a0',b:'#5a5a8a',n:'#8a5a2a',l:'#d9b98a',x:'#9aa0a8'};
 function hx(c){return[1,3,5].map(i=>parseInt(c.substr(i,2),16))}
 function adj(c,d){return'rgb('+hx(c).map(v=>Math.max(0,Math.min(255,v+d))).join(',')+')'}
 // Sprite avec relief : lumiere haut-gauche, ombre bas-droite, contour sombre
@@ -16,7 +16,11 @@ const SPR={
  ronce:mk(["t....t...t..","pt..ptt.pt..","ppt.ppppppt.",".pppppgpppp.","tpppgggpppt.","pppgggggpppp","tppgggggpppt",".pppgggpppp.","..pppppppp..","...g.gg.g...","..gg.gg.gg..","............"],2),
  ronceMonstre:mk(["..k..k..",".kkkkkk.","kkwkkwkk","kkkkkkkk","kkrrrrkk",".kkkkkk.",".k.kk.k.","........"],2),
  corbeau:mk(["b......b","bb.bb.bb","bbbbbbbb",".bbwbwb.","..bbbb..","...yy...","........","........"],2),
- limace:mk(["......k.k.","......n.n.",".nnnnnnnnn","nnllnnnnnn","nnnnnnnnnn",".llllllll."],2)
+ limace:mk(["......k.k.","......n.n.",".nnnnnnnnn","nnllnnnnnn","nnnnnnnnnn",".llllllll."],2),
+ abeille:mk(["............","...ww..ww...","..wwww.www..","...ww...ww..","...yyyyyy...","..yykyykyy..","..yyyyyyyy..","..kkkkkkkk..","..yyyyyyyy..","...yykkyy...","....kyyk....","............"],2),
+ chouette:mk(["..n......n..","..nn....nn..","..nnnnnnnn..",".nwwwnnwwwn.",".nwkwyywkwn.",".nnwwnnwwnn.",".nnllllllnn.","nnnllllllnnn","nnnllnnllnnn",".nnllllllnn.","..nn.yy.nn..","............"],2),
+ bucheron:mk(["...kkkk...","..kkkkkk..","..llllll..","..lkllkl..","..nnnnnn..",".rrrrrrr.x","rrrrrrrrxx",".rrrrrrr.x","..kk..kk..","..kk..kk.."],2),
+ boss:mk(["...kkkk...","..kkkkkk..","..llllll..","..lkllkl..","..nnnnnn..",".rrrrrrr.x","rrrrrrrrxx",".rrrrrrr.x","..kk..kk..","..kk..kk.."],4)
 };
 // Fond : herbe, clairiere de terre autour de l'arbre, touffes, bords assombris
 const BG=(()=>{const c=document.createElement('canvas');c.width=360;c.height=640;const x=c.getContext('2d'),G=['#4a8a50','#448450','#509656','#3f7a48'],D=['#7a5a38','#70522f','#84633f','#6a4c2c'];let s=7;
