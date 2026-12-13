@@ -12,7 +12,7 @@
   "guardians": {
     "archer":  {"label":"Archer",  "color":"#c0504a","cost":15,"damage":4,"range":110,"rate":0.8,"aoe":0,"slow":0},
     "luciole": {"label":"Luciole", "color":"#e8d24a","cost":25,"damage":2,"range":95,"rate":1.2,"aoe":38,"slow":0.5},
-    "ronce":   {"label":"Ronce",   "color":"#7a4aa0","cost":20,"damage":7,"range":45,"rate":0.6,"aoe":0,"slow":0}
+    "ronce":   {"label":"Ronce",   "color":"#7a4aa0","cost":20,"damage":5,"range":85,"rate":0.6,"aoe":0,"slow":0,"all":1}
   },
   "monsters": {
     "ronceMonstre": {"color":"#222","hp":1,"speed":28,"sap":3,"damage":5,"from":1,"weight":4},

@@ -18,7 +18,8 @@ function update(dt){
  S.guards.forEach(u=>{u.cd-=dt;if(u.cd>0)return;const G=B.guardians[u.type],p=slotPos(u.slot);let best=null,bd=G.range;
   S.mons.forEach(m=>{const d=Math.hypot(m.x-p.x,m.y-p.y);if(d<bd){bd=d;best=m}});
   if(!best)return;u.cd=G.rate;const dmg=G.damage*(1+0.5*(u.lv-1))*bonus();
-  if(G.aoe){S.mons.forEach(m=>{if(Math.hypot(m.x-best.x,m.y-best.y)<G.aoe){m.hp-=dmg;m.slow=1.5}});S.shots.push({x1:best.x,y1:best.y,r:G.aoe,t:0.15,c:G.color})}
+  if(G.all){S.mons.forEach(m=>{if(Math.hypot(m.x-p.x,m.y-p.y)<G.range)m.hp-=dmg});S.shots.push({x1:p.x,y1:p.y,r:G.range,t:0.12,c:G.color})}
+  else if(G.aoe){S.mons.forEach(m=>{if(Math.hypot(m.x-best.x,m.y-best.y)<G.aoe){m.hp-=dmg;m.slow=1.5}});S.shots.push({x1:best.x,y1:best.y,r:G.aoe,t:0.15,c:G.color})}
   else{best.hp-=dmg;S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color})}});
  S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);
   if(d<18){S.hp-=T.damage;m.hp=-1;m.hit=1}else{const sp=T.speed*(m.slow>0?0.5:1);m.x+=(CX-m.x)/d*sp*dt;m.y+=(CY-m.y)/d*sp*dt}});
@@ -61,7 +62,7 @@ function tap(e){
  if(!hit&&y<540)S.pick=null;
 }
 cv.addEventListener('pointerdown',tap);
-fetch('data/balance.json?v=2').then(r=>r.json()).then(b=>{B=b;
+fetch('data/balance.json?v=3').then(r=>r.json()).then(b=>{B=b;
  try{S=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
  if(!S)S=fresh();else if(S.over)S=fresh(S.seeds);
  else{S.pick=null;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}
