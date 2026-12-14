@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 25,
+ "ecrans": 26,
  "erreursPage": [],
  "detail": [
   {
@@ -177,6 +177,12 @@
    "hors": [],
    "chevauche": [],
    "erreur": null
+  },
+  {
+   "touchers": {
+    "pose_apercu_oui": 1,
+    "pose_apercu_non": 1
+   }
   }
  ]
 }
