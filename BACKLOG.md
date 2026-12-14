@@ -42,6 +42,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.64 Esprit de la foret (mode Auto, record 25 ou 1 anneau) : achete les ameliorations les moins cheres et lance la Colere tout seul.
 - [x] v0.65 Synergies entre gardiens voisins (10 paires : Chasseurs, Epines, Pollen...), lien pointille anime, + vert dans le choix du gardien.
 - [x] v0.66 Portail de depart (record 40) : renaitre a la moitie du record avec 80 % de la seve correspondante.
+- [x] v0.67 Charmes (5 : degats, cadence, portee, critique, anti-boss), trouves sur boss/elites (rares), niveau max 10, equipes par type de gardien.
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
