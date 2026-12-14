@@ -10,7 +10,7 @@ function wxV(f){const w=wxO();return w&&w[f]||1}
 function sapM(){return (1+relSum('sap'))*Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()*(1+rtV('ancien'))*(1+mileV('sap'))*dmod('sapMul')*wxV('sap')*(1+snV('source'))*(1+fV('sap_f'))*(1+clV('sap'))}
 function seedGainN(w){return Math.max(0,Math.floor((w-2)*B.seedGain*(1+0.1*S.up.seedb)*(1+relSum('seeds'))*(1+rtV('or'))*(1+hbV('germe'))*(1+snV('grenier'))*(1+fV('seeds_f'))*(1+clV('seeds'))))}
 function biomeIdx(w){let b=0;B.biomes.forEach((x,i)=>{if(w>=x.from)b=i});return b}
-function auraM(){let a=1;S.guards.forEach(u=>{const G=gEff(u);if(G.support)a+=G.support*(1+0.5*(u.lv-1))});return a}
+function auraM(){let a=1;S.guards.forEach(u=>{const G=gEff(u);if(G.support)a+=G.support*lvM(u.lv)});return a}
 function transGain(){if(S.pStart&&B.portal&&S.wave-S.pStart<B.portal.minPlay)return 0;return S.wave>=B.transcendWave?Math.floor((Math.floor((S.wave-10)/5)+rtL('halo'))*(1+fV('rings_f'))):0}
 function upCost(u){return Math.ceil(u.cost*Math.pow(u.growth,S.up[u.key]))}
 const ANG=[0,180,60,120,-60,-120];
@@ -93,7 +93,7 @@ function tapHerb(x,y){if(!S.over){const R=hbRushR().find(r=>x>r.x&&x<r.x+r.w&&y>
  S.seeds-=cost;S.herb[fq]={k:t.key,end:Date.now()+hbTime(t)*1000};sfx('place');save()}
 function autoOk(){return B.auto&&((S.best||0)>=B.auto.from||S.rings>0)}
 function autoTick(){if(!S.auto||!autoOk()||S.over)return;{const n=B.stages[stage()].slots,GK=Object.keys(B.guardians);for(let i=0;i<n;i++){if(S.guards.some(q=>q.slot==i))continue;const ok=GK.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);if(!ok.length)break;const used=S.guards.map(q=>q.type);
- const sc=k=>synPick(i,k).filter(r=>r.a!==r.b).length*2+synPick(i,k).length+(used.includes(k)?0:3)+B.guardians[k].cost/100-(B.guardians[k].damage?0:(used.some(t=>!B.guardians[t].damage)?5:1)),k=ok.sort((a,b)=>sc(b)-sc(a))[0];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1+rtL('racines'),cd:0});const p=slotPos(i);burst(p.x,p.y,'#8cc76a',8);sfx('place')}}for(let n=0;n<B.auto.buys;n++){const C=[];S.guards.forEach(u=>{if(u.lv<5||(u.evo!=null&&u.lv<(B.maxLv||5)))C.push({c:guCost(u),f:()=>{u.lv++}})});
+ const sc=k=>synPick(i,k).filter(r=>r.a!==r.b).length*2+synPick(i,k).length+(used.includes(k)?0:3)+B.guardians[k].cost/100-(B.guardians[k].damage?0:(used.some(t=>!B.guardians[t].damage)?5:1)),k=ok.sort((a,b)=>sc(b)-sc(a))[0];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1+rtL('racines'),cd:0});const p=slotPos(i);burst(p.x,p.y,'#8cc76a',8);sfx('place')}}for(let n=0;n<B.auto.buys;n++){const C=[];S.guards.forEach(u=>{if(u.lv<5||(u.evo!=null&&u.lv<lvMax()))C.push({c:guCost(u),f:()=>{u.lv++}})});
  if(B.growth&&S.tutDone&&S.chal!=='calme')B.growth.forEach(q=>{if(grL(q.key)<q.max)C.push({c:grCost(q),f:()=>{S.gr[q.key]=grL(q.key)+1;if(q.key==='hp'){const a=S.maxhp/(1+q.per*(grL('hp')-1))*q.per;S.maxhp+=a;S.hp+=a}}})});
  const o=C.sort((a,b)=>a.c-b.c)[0];if(!o||S.sap<o.c)break;S.sap-=o.c;o.f();S.stats.autoBuys=(S.stats.autoBuys||0)+1}
  if(fL('auto_evo')&&B.evolution&&S.best>=B.evolution.minBest){const e=S.guards.find(u=>u.lv>=5&&u.evo==null);if(e&&S.sap>=evoCost()){S.sap-=evoCost();e.evo=Math.random()<.5?0:1;S.evoSeen[e.type+'_'+e.evo]=1}}
