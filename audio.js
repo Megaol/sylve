@@ -48,6 +48,9 @@ const SFX={
  bossCendres:()=>{nz(.6,.08,'bandpass',500,3000,1.5);tone(700,1700,.25,'sawtooth',.04);tone(1700,450,.35,'square',.03,.22)},
  summon:()=>{tone(240,110,.14,'square',.04);nz(.12,.04,'lowpass',700,200,3)},ghost:()=>{tone(900,200,.4,'sine',.04);tone(905,198,.4,'sine',.03)},
  revive:()=>{[300,450,600].forEach((f,i)=>{bell(f*2,.35,.03,i*.12);pluck(f,.3,.05,i*.12)})},
+ record:()=>{[523,659,784,1046,1318].forEach((f,i)=>pluck(f,.35,.045,i*.07));bell(2093,1,.03,.4);bell(1568,1,.025,.48)},
+ mile:()=>{[392,494,587].forEach(f=>pluck(f,.3,.035,0));[523,659,784].forEach(f=>{pluck(f,.6,.04,.2);bell(f*2,.8,.015,.2)})},
+ world:()=>{tone(196,392,.9,'sine',.05);[784,988,1175,1568].forEach((f,i)=>bell(f,1.4,.028,.25+i*.22))},
  bossKill:()=>{[523,659,784,1046].forEach((f,i)=>{bell(f,.9,.035,i*.09);pluck(f,.4,.04,i*.09)})}};
 function sfx(n){if(!AU.on||!AU.ctx)return;const now=performance.now();if(AU.last[n]&&now-AU.last[n]<70)return;AU.last[n]=now;(SFX[n]||(n.startsWith('shoot')&&SFX.shoot)||(()=>{}))()}
 function toggleSound(){AU.on=!AU.on;localStorage.setItem('sylveMute',AU.on?'0':'1');if(AU.on)sfx('up')}
