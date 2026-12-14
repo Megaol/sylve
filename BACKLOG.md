@@ -40,6 +40,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.62 Monstres dores (1,5 %, rapides, graines + seve x15, s enfuient sans blesser) et vagues d elite (10 % des la vague 12 : PV x3, moins nombreux, seve x3, +2 graines si vaincue).
 - [x] v0.63 Herbier : 6 recherches permanentes en temps reel (continuent hors-ligne), payees en graines, finissables avec la seve (puits de seve). Des record vague 10.
 - [x] v0.64 Esprit de la foret (mode Auto, record 25 ou 1 anneau) : achete les ameliorations les moins cheres et lance la Colere tout seul.
+- [x] v0.65 Synergies entre gardiens voisins (10 paires : Chasseurs, Epines, Pollen...), lien pointille anime, + vert dans le choix du gardien.
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
