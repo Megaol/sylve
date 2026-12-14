@@ -33,6 +33,7 @@ function drawDead(dt){for(const d of DEAD){d.t+=dt;const T=d.b?0.9:0.45,a=d.t/T,
 function foxM(m){let b=0;for(const u of S.guards){const G=gEff(u);if(!G.steal)continue;const p=slotPos(u.slot);if(Math.hypot(m.x-p.x,m.y-p.y)<G.range){b=Math.max(b,G.steal*(1+0.25*(u.lv-1)))}}if(b>0&&OPT.fx&&Math.random()<0.5)spark(m.x,m.y,'#e08a3a',4,50,-20,2,0.5);return 1+b}
 function update(dt){
  if(S.over||S.menu||S.title)return;
+ GUARDS=S.mons.filter(m=>m.hp>0&&B.monsters[m.k].guard);
  if(S.bi){S.bi.t+=dt;if(S.bi.t>=S.bi.T)S.bi=null;else return}
  PART.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.gr!=null?p.gr:120)*dt;p.t-=dt});PART=PART.filter(p=>p.t>0);SHAKE=Math.max(0,SHAKE-dt);FLASH=Math.max(0,FLASH-dt*2);
  S.stats.time+=dt;if(S.wrathCd>0)S.wrathCd-=dt;{const q=grT('hp');if(q&&grL('hp')&&S.hp<S.maxhp)S.hp=Math.min(S.maxhp,S.hp+S.maxhp*q.regen*grL('hp')*dt)}if(S.run)S.run.t+=dt;if(S.mig&&S.mig.length){S.mig.forEach(c=>{c.x+=c.v*dt;c.ph+=dt});S.mig=S.mig.filter(c=>!c.got&&(c.v>0?c.x<W+40:c.x>-40)&&Math.abs(c.x)<2000)}S.stats.maxStage=Math.max(S.stats.maxStage,stage());S.achT=(S.achT||0)+dt;if(S.achT>1){S.achT=0;autoTick();hbCheck();if(S.xp&&!S.xp.told&&xpLeft()<=0){S.xp.told=1;toast('Expedition terminee : menu Graines > Recolter')}checkAch();checkTips()}tutStep(dt);
