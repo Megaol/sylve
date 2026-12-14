@@ -3,7 +3,7 @@
 # En ligne sur https://megaol.github.io/sylve/preview/ une fois poussee sur main.
 set -e; cd "$(dirname "$0")/.."
 rm -rf /tmp/sylve-preview && mkdir -p /tmp/sylve-preview
-cp -r index.html *.js data icons manifest.json /tmp/sylve-preview/
+cp -r index.html *.js js fonts data icons manifest.json /tmp/sylve-preview/
 rm -f /tmp/sylve-preview/sw.js /tmp/sylve-preview/art.js
 sed -i "s/SAVE='sylve2'/SAVE='sylvePreview'/" /tmp/sylve-preview/game.js
 sed -i '/serviceWorker/d' /tmp/sylve-preview/index.html
