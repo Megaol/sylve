@@ -1,13 +1,13 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=38,VERSION='0.38';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=39,VERSION='0.39';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
 const UP0=()=>({dmg:0,sap:0,start:0,hp:0,crit:0,haste:0,seedb:0});
-function fresh(p){p=p||{};const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp+relSum('hp',p.relics);return{sap:20+15*up.start,total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
- seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],t:Date.now()}}
+function fresh(p){p=p||{};const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp+relSum('hp',p.relics);return{sap:Math.round((20+15*up.start)*(1+rtV('pousse',p))),total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
+ seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],rt:p.rt||{},t:Date.now()}}
 let TOAST={s:'',until:0},LORE=null;function toast(s){TOAST={s,until:performance.now()+3500}}
 function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:0}
 function checkAch(){B.achievements.forEach(a=>{if(!S.ach[a.id]&&achVal(a)>=a.val){S.ach[a.id]=1;S.seeds+=a.seeds;toast('Succes : '+a.label+' (+'+a.seeds+' graine'+(a.seeds>1?'s':'')+')');sfx('up')}})}
@@ -22,6 +22,12 @@ function exportSave(){const code=btoa(unescape(encodeURIComponent(JSON.stringify
 function importSave(){const c=window.prompt('Colle ta sauvegarde :');if(!c)return;
  try{const p=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(typeof p.seeds!=='number'||!p.up)throw 0;S=fresh(p);S.title=false;save();toast('Sauvegarde chargee')}catch(e){toast('Sauvegarde invalide')}}
 function stage(){let s=0;B.stages.forEach((x,i)=>{if(S.total>=x.sap)s=i});return s}
+function rtL(k,p){p=p||S;return (p&&p.rt&&p.rt[k])||0}
+function rtT(k){return (B.ringTalents||[]).find(t=>t.key===k)}
+function rtV(k,p){const t=rtT(k);return t?t.per*rtL(k,p):0}
+function rtCost(t){return t.base*(rtL(t.key)+1)}
+function ringFree(){return S.rings-(B.ringTalents||[]).reduce((a,t)=>{let c=0;for(let i=0;i<rtL(t.key);i++)c+=t.base*(i+1);return a+c},0)}
+function offCap(){const t=rtT('memoire');return B.offline.capHours+(t?t.hours*rtL('memoire'):0)}
 function ringM(){return Math.pow(1+B.ringAdd*S.rings,B.ringPow||1)}
 function dayKey(o){const d=new Date(Date.now()+(o||0)*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function daily(){if(window.NODAILY||!B.daily)return null;const k=dayKey();if(!S.daily||S.daily.day!==k){const o=S.daily||{};let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;
@@ -38,11 +44,11 @@ function evoP(u){const E=B.evolution;return E&&(u.evo===0||u.evo===1)?E.paths[u.
 function gEff(u){const G=B.guardians[u.type],P=evoP(u);if(!P)return G;const m=k=>P[k]||1;return Object.assign({},G,{damage:G.damage*m('damage'),rate:G.rate*m('rate'),range:G.range*m('range'),aoe:G.aoe*m('aoe'),slow:(G.slow||0.5)*m('slow'),support:(G.support||0)*m('support'),heal:P.heal||0})}
 function evoCost(){return Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,4)*B.evolution.costMul)}
 function relSum(k,L){L=L||(S&&S.relics)||[];if(!B.relics)return 0;return B.relics.list.filter(x=>L.includes(x.id)).reduce((a,x)=>a+(x[k]||0),0)}
-function dropRelic(x,y){if(!B.relics||S.wave<(B.relics.minWave||0)||Math.random()>B.relics.dropChance/(1+S.relics.length))return;const free=B.relics.list.filter(r=>!S.relics.includes(r.id));if(!free.length)return;const R=free[Math.floor(Math.random()*free.length)];S.relics.push(R.id);if(R.hp){S.maxhp+=R.hp;S.hp+=R.hp}S.texts.push({x:180,y:170,t:3.5,s:'RELIQUE : '+R.name});toast(R.desc+' (permanent)');burst(x,y,'#ffe680',30);sfx('up');save()}
+function dropRelic(x,y){if(!B.relics||S.wave<(B.relics.minWave||0)||Math.random()>B.relics.dropChance*(1+rtV('chasse'))/(1+S.relics.length))return;const free=B.relics.list.filter(r=>!S.relics.includes(r.id));if(!free.length)return;const R=free[Math.floor(Math.random()*free.length)];S.relics.push(R.id);if(R.hp){S.maxhp+=R.hp;S.hp+=R.hp}S.texts.push({x:180,y:170,t:3.5,s:'RELIQUE : '+R.name});toast(R.desc+' (permanent)');burst(x,y,'#ffe680',30);sfx('up');save()}
 function hurt(m,d){m.hp-=d*(1-(B.monsters[m.k].armor||0))}
-function dmgM(){return (1+relSum('dmg'))*Math.pow(B.seedUpgrades[0].mult,S.up.dmg)*ringM()*dmod('dmgMul')}
+function dmgM(){return (1+relSum('dmg'))*Math.pow(B.seedUpgrades[0].mult,S.up.dmg)*ringM()*(1+rtV('force'))*dmod('dmgMul')}
 function sapM(){return (1+relSum('sap'))*Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()*dmod('sapMul')}
-function seedGainN(w){return Math.max(0,Math.floor((w-2)*B.seedGain*(1+0.1*S.up.seedb)*(1+relSum('seeds'))))}
+function seedGainN(w){return Math.max(0,Math.floor((w-2)*B.seedGain*(1+0.1*S.up.seedb)*(1+relSum('seeds'))*(1+rtV('or'))))}
 function biomeIdx(w){let b=0;B.biomes.forEach((x,i)=>{if(w>=x.from)b=i});return b}
 function auraM(){let a=1;S.guards.forEach(u=>{const G=gEff(u);if(G.support)a+=G.support*(1+0.5*(u.lv-1))});return a}
 function transGain(){return S.wave>=B.transcendWave?Math.floor((S.wave-10)/5):0}
@@ -51,7 +57,7 @@ const ANG=[0,180,60,120,-60,-120];
 function slotPos(i){const a=ANG[i]*Math.PI/180;return{x:CX+Math.cos(a)*118,y:CY+15+Math.sin(a)*105}}
 function sanitize(){const num=(o,k,d)=>{if(typeof o[k]!=='number'||!isFinite(o[k]))o[k]=d};
  num(S,'sap',20);num(S,'total',0);num(S,'wave',0);num(S,'seeds',0);num(S,'timer',3);num(S,'hp',100);num(S,'maxhp',Math.max(100,S.hp));num(S,'best',S.wave||0);
- if(S.up&&typeof S.up==='object')B.seedUpgrades.forEach(u=>num(S.up,u.key,0));num(S,'rings',0);
+ if(S.up&&typeof S.up==='object')B.seedUpgrades.forEach(u=>num(S.up,u.key,0));num(S,'rings',0);if(!S.rt||typeof S.rt!=='object')S.rt={};(B.ringTalents||[]).forEach(t=>{S.rt[t.key]=Math.max(0,Math.min(t.max,S.rt[t.key]|0))});
  if(S.stats&&typeof S.stats==='object')['kills','bosses','time','rebirths','maxStage','transc'].forEach(k=>num(S.stats,k,0));
  if(!Array.isArray(S.guards))S.guards=[];S.guards=S.guards.filter(u=>u&&typeof u.slot==='number'&&B.guardians[u.type||'archer']).map(u=>({slot:u.slot,type:u.type||'archer',lv:Math.max(1,Math.min(5,u.lv|0||1)),cd:0,evo:(u.evo===0||u.evo===1)?u.evo:undefined}));
  if(!Array.isArray(S.mons))S.mons=[];S.mons=S.mons.filter(m=>m&&B.monsters[m.k||'ronceMonstre']&&isFinite(m.hp));S.mons.forEach(m=>{if(!m.k)m.k='ronceMonstre'});
@@ -145,7 +151,7 @@ function drawGoals(){const qs=quests(),d=daily(),M=d&&B.daily.mods[d.mod];g.font
  g.font='9px monospace';qs.forEach((q,i)=>{const y=100+i*13,w=Math.min(1,q.p/q.n);g.fillStyle='#3a2a20';g.fillRect(12,y,30,6);g.fillStyle='#8cc76a';g.fillRect(12,y,30*w,6);g.fillStyle='#eee';g.fillText(qText(q)+' '+Math.min(q.p,q.n)+'/'+q.n+'  +'+q.r+' graines',46,y+6)})}
 function drawAway(){const a=S.away,h=Math.floor(a.s/3600),m=Math.floor(a.s%3600/60);g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.fillStyle='#2b1d2a';g.fillRect(40,200,280,200);g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(40,200,280,200);g.lineWidth=1;g.textAlign='center';
  g.fillStyle='#f2d649';g.font='bold 16px monospace';g.fillText('Pendant ton absence',180,232);g.fillStyle='#ddd';g.font='12px monospace';g.fillText((h?h+' h ':'')+m+' min',180,256);
- g.fillStyle='#8cc76a';g.font='bold 22px monospace';g.fillText('+'+a.sap+' seve',180,300);g.fillStyle='#bbb';g.font='11px monospace';g.fillText('Tes gardiens ont recolte pour toi',180,326);if(a.capped)g.fillText('(maximum '+B.offline.capHours+' h atteint)',180,344);
+ g.fillStyle='#8cc76a';g.font='bold 22px monospace';g.fillText('+'+a.sap+' seve',180,300);g.fillStyle='#bbb';g.font='11px monospace';g.fillText('Tes gardiens ont recolte pour toi',180,326);if(a.capped)g.fillText('(maximum '+offCap()+' h atteint)',180,344);
  g.fillStyle='#f2d649';g.font='bold 13px monospace';g.fillText('Touche pour continuer',180,382);g.textAlign='left'}
 function drawTitle(T){
  g.fillStyle='rgba(8,14,10,.72)';g.fillRect(0,0,W,H);g.textAlign='center';
@@ -158,7 +164,7 @@ function drawTitle(T){
 }
 function menuRects(){const r=[];B.seedUpgrades.forEach((u,i)=>r.push({id:u.key,x:20,y:104+i*40,w:320,h:36}));
  r.push({id:'main',x:60,y:392,w:240,h:38});if(transGain()>0)r.push({id:'trans',x:60,y:434,w:240,h:30});if(!S.over)r.push({id:'close',x:60,y:468,w:240,h:26});
- r.push({id:'ach',x:60,y:498,w:240,h:26});r.push({id:'exp',x:20,y:528,w:150,h:26});r.push({id:'imp',x:190,y:528,w:150,h:26});r.push({id:'reset',x:90,y:564,w:180,h:28});return r}
+ if(S.rings>0)r.push({id:'ach',x:60,y:498,w:116,h:26},{id:'rt',x:184,y:498,w:116,h:26});else r.push({id:'ach',x:60,y:498,w:240,h:26});r.push({id:'exp',x:20,y:528,w:150,h:26});r.push({id:'imp',x:190,y:528,w:150,h:26});r.push({id:'reset',x:90,y:564,w:180,h:28});return r}
 function drawAch(){
  g.fillStyle='rgba(0,0,0,.88)';g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#fff';g.font='bold 20px monospace';g.fillText('Succes',180,36);
  const st=S.stats;g.font='11px monospace';g.fillStyle='#cfd8e8';g.fillText('Monstres '+st.kills+'  Boss '+st.bosses+'  Renaiss. '+st.rebirths+'  Anneaux '+S.rings,180,58);
@@ -167,8 +173,18 @@ function drawAch(){
   g.fillStyle=done?'#9fe8a8':'#aaa';g.font='bold 12px monospace';g.fillText((done?'[x] ':'[ ] ')+a.label,24,y+13);g.font='11px monospace';g.fillStyle=done?'#cfe8d4':'#888';g.fillText(a.desc,24,y+26);
   g.textAlign='right';g.fillStyle='#f2d649';g.fillText('+'+a.seeds,336,y+13);g.textAlign='left'});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px monospace';g.fillText('Touche pour revenir',180,H-12);g.textAlign='left'}
+function rtRects(){return (B.ringTalents||[]).map((t,i)=>({t,x:16,y:96+i*58,w:328,h:52}))}
+function drawRT(){
+ g.fillStyle='rgba(12,6,24,.92)';g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#e0c8ff';g.font='bold 20px monospace';g.fillText("Talents d'Anneaux",180,36);
+ g.font='12px monospace';g.fillStyle='#fff';g.fillText('Anneaux libres : '+ringFree()+' / '+S.rings,180,58);g.fillStyle='#b8a8d0';g.font='11px monospace';g.fillText('Permanents : jamais remis a 0, meme en transcendant',180,76);g.textAlign='left';
+ rtRects().forEach(r=>{const t=r.t,lv=rtL(t.key),c=rtCost(t),mx=lv>=t.max,ok=!mx&&ringFree()>=c;
+  g.fillStyle=ok?'#4a2f70':'#2a2438';g.fillRect(r.x,r.y,r.w,r.h);g.strokeStyle=ok?'#c8a0ff':'#555';g.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1);
+  g.fillStyle='#fff';g.font='bold 13px monospace';g.fillText(t.name+'  '+lv+'/'+t.max,r.x+8,r.y+18);g.font='11px monospace';g.fillStyle='#cfc0e8';g.fillText(t.desc+' par niveau',r.x+8,r.y+36);
+  g.textAlign='right';g.font='bold 12px monospace';g.fillStyle=mx?'#8a8':'#e0c8ff';g.fillText(mx?'MAX':c+' anneau'+(c>1?'x':''),r.x+r.w-8,r.y+18);g.textAlign='left'});
+ g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px monospace';g.fillText('Touche ailleurs pour revenir',180,H-12);g.textAlign='left'}
 function drawMenu(){
  if(S.view==='ach'){drawAch();return}
+ if(S.view==='rt'){drawRT();return}
  g.fillStyle='rgba(0,0,0,.8)';g.fillRect(0,0,W,H);g.fillStyle='#8a8a7a';g.font='10px monospace';g.fillText('Sylve v'+VERSION,6,H-6);g.textAlign='center';g.fillStyle='#fff';g.font='bold 20px monospace';
  g.fillText(S.over?"L'arbre est tombe":'Graines',180,34);g.font='13px monospace';g.fillStyle='#f2d649';
  g.fillText(S.over?'+'+S.gained+' graine(s) gagnee(s)':'Reste: '+S.seeds+' graine(s)',180,56);
@@ -180,8 +196,9 @@ function drawMenu(){
    g.fillText(S.over?'Renaitre':'Renaitre maintenant (+'+seedGainN(S.wave)+')',180,r.y+24);g.textAlign='left';
    return}
   if(r.id==='trans'){g.fillStyle=S.confirmT?'#b03090':'#7a4aa0';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='bold 12px monospace';g.textAlign='center';g.fillText(S.confirmT?'Confirmer: tout remettre a 0':'Transcender (+'+transGain()+' anneaux)',180,r.y+19);g.textAlign='left';return}
+  if(r.id==='rt'){g.fillStyle='#7a4aa0';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px monospace';g.textAlign='center';g.fillText('Anneaux ('+ringFree()+')',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='ach'||r.id==='exp'||r.id==='imp'){g.fillStyle='#3a3a55';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px monospace';g.textAlign='center';
-   g.fillText(r.id==='ach'?'Succes et stats':r.id==='exp'?'Exporter':'Importer',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
+   g.fillText(r.id==='ach'?(S.rings>0?'Succes':'Succes et stats'):r.id==='exp'?'Exporter':'Importer',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='reset'){g.fillStyle=S.confirm?'#b03030':'#553';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px monospace';g.textAlign='center';
    g.fillText(S.confirm?'Confirmer: tout effacer':'Reset complet',180,r.y+21);g.textAlign='left';return}
   const u=B.seedUpgrades.find(q=>q.key===r.id),lv=S.up[u.key],c=upCost(u),ok=S.seeds>=c&&lv<u.max;
@@ -199,11 +216,13 @@ function tap(e){
  if(!S.over&&!S.menu&&y>606&&x>172&&x<=230){toggleMusic();return}
  if(!S.over&&!S.menu&&y>606&&x>232&&x<=286){S.speed=S.speed==2?1:2;return}
  if(S.view==='ach'){S.view=null;return}
+ if(S.view==='rt'){const h=rtRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h){S.view=null;return}const t=h.t,c=rtCost(t);if(rtL(t.key)<t.max&&ringFree()>=c){S.rt[t.key]=rtL(t.key)+1;if(t.key==='pousse'&&!S.wave)S.sap=Math.round(S.sap*(1+t.per*rtL(t.key))/(1+t.per*(rtL(t.key)-1)));sfx('up');save()}else toast(rtL(t.key)>=t.max?'Deja au maximum':'Il faut '+c+' anneaux libres');return}
  if(S.over||S.menu){const wasT=S.confirmT;S.confirmT=false;const hit=menuRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);
   if(!hit){S.confirm=false;return}
   if(hit.id==='main'){S.confirm=false;if(!S.over){S.seeds+=seedGainN(S.wave)}S.stats.rebirths++;S=fresh(S);save();return}
   if(hit.id==='trans'){const N=transGain();if(N<=0)return;if(!wasT){S.confirmT=true;toast('Touche encore: graines et talents remis a 0');return}S.rings+=N;S.stats.transc++;S.seeds=0;S.up=UP0();S=fresh(S);save();toast('+'+N+' anneaux !');return}
   if(hit.id==='ach'){S.view='ach';return}
+  if(hit.id==='rt'){S.view='rt';return}
   if(hit.id==='exp'){exportSave();return}
   if(hit.id==='imp'){importSave();return}
   if(hit.id==='close'){S.menu=false;S.confirm=false;return}
@@ -237,7 +256,7 @@ fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=
  if(S&&!S.stats){const o=S;S=Object.assign(fresh(o),{sap:o.sap,total:o.total,hp:Math.min(o.hp,o.maxhp||B.treeHp),wave:o.wave,guards:(o.guards||[]).map(u=>({...u,type:u.type||'archer'})),best:o.wave});S.tutDone=true}
  if(S&&!S.maxhp)S.maxhp=B.treeHp;
  if(!S)S=fresh(null);else if(S.over)S=fresh(S);
- else{S.pick=null;S.menu=false;const O=B.offline,away=Math.min(O.capHours*3600,Math.max(0,(Date.now()-(S.t||Date.now()))/1000)),lv=S.guards.reduce((a,u)=>a+u.lv,0),gain=Math.floor((1+relSum('offline'))*away*O.rate*(1+stage())*(1+O.perLevel*lv)*sapM());S.sap+=gain;S.total+=gain;S.mons=[];if(away>=O.minSeconds&&gain>0)S.away={s:Math.round(away),sap:gain,capped:away>=O.capHours*3600-1}}
+ else{S.pick=null;S.menu=false;const O=B.offline,away=Math.min(offCap()*3600,Math.max(0,(Date.now()-(S.t||Date.now()))/1000)),lv=S.guards.reduce((a,u)=>a+u.lv,0),gain=Math.floor((1+relSum('offline'))*(1+rtV('memoire'))*away*O.rate*(1+stage())*(1+O.perLevel*lv)*sapM());S.sap+=gain;S.total+=gain;S.mons=[];if(away>=O.minSeconds&&gain>0)S.away={s:Math.round(away),sap:gain,capped:away>=offCap()*3600-1}}
  S.title=true;
  let last=performance.now(),acc=0;
  (function loop(n){const dt=Math.min(0.1,(n-last)/1000);last=n;

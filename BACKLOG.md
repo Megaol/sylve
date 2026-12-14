@@ -16,7 +16,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
 - [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
 - [ ] Ecran Collection (reliques, monstres rencontres, evolutions debloquees) accessible depuis le menu.
-- [ ] Talents d'Anneaux : un petit arbre de bonus achete avec les Anneaux (2e monnaie de prestige qui sert enfin a quelque chose).
+- [x] Talents d'Anneaux (v0.39) : 5 talents permanents (degats, graines, seve de depart, hors-ligne, reliques) achetes avec les Anneaux, sans baisser leur bonus. Bouton 'Anneaux' dans le menu.
 - [ ] Boss uniques par monde (sprite et capacite propres) au lieu du meme boss.
 - [ ] Statistiques de session sur l'ecran de fin de partie (degats par gardien) pour aider les choix.
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
