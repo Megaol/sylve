@@ -62,6 +62,7 @@ const CODEX=[
  ['Colere de la foret',"Bouton en bas a gauche (vague 5+) : blesse tous les monstres (25 % de leurs PV, 5 % pour les boss) et les ralentit. Recharge 45 s."],
  ['Evolution',"Au niveau 5, un gardien peut evoluer (record vague 30) : 2 choix differents. Ensuite il monte jusqu'au niveau 25. Detail dans Collection > Gardiens."],
  ['Synergies',"Deux gardiens poses sur des dalles VOISINES (cote a cote sur l'anneau) peuvent se renforcer. Un + vert dans le choix du gardien te le signale. Liste dans les fiches des gardiens."],
+ ['Socles speciaux',"Des le record vague 20, 2 socles par partie (3 des le record 75) portent un joyau : mousse (+20% portee), ambre (+20% cadence) ou quartz (+20% degats) pour le gardien pose dessus. Ils changent a chaque nouvelle partie."],
  ['Anneaux',"Des la vague 25 : Transcender remet graines et ameliorations a 0 mais donne des Anneaux (x degats et seve pour toujours) et des talents d'Anneaux permanents."],
  ['Herbier',"Recherches permanentes payees en graines (record 10). Elles avancent en temps reel, meme hors du jeu. Tu peux finir la recherche en cours avec de la seve."],
  ['Charmes',"Trouves rarement sur les boss et les vagues d'elite. Donne chaque charme a un type de gardien (menu Graines > Charmes). Un doublon le fait monter de niveau."],
