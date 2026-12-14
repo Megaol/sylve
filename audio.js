@@ -6,7 +6,7 @@ function auBus(){const c=AU.ctx;const comp=c.createDynamicsCompressor();comp.thr
  const len=Math.floor(c.sampleRate*2.4),ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-t,3.2)*(i<c.sampleRate*0.01?i/(c.sampleRate*0.01):1)}}
  const rev=c.createConvolver();rev.buffer=ir;const wet=c.createGain();wet.gain.value=0.55;rev.connect(wet);wet.connect(master);
  const mk=(dry,send)=>{const gn=c.createGain();gn.gain.value=dry;gn.connect(master);const s=c.createGain();s.gain.value=send;gn.connect(s);s.connect(rev);return gn};
- AU.sfxB=mk(1,0.18);AU.musB=mk(0.9,0.5);AU.ambB=mk(0.8,0.35);
+ AU.sfxB=mk(1,0.18);AU.musB=mk(0.6,0.45);AU.ambB=mk(0.8,0.35);
  const nl=c.sampleRate*2,nb=c.createBuffer(1,nl,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nl;i++)nd[i]=Math.random()*2-1;AU.noise=nb}
 function auInit(){if(!AU.ctx){try{AU.ctx=new(window.AudioContext||window.webkitAudioContext)();auBus()}catch(e){}}if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();if(AU.ctx)musicStart()}
 function env(gn,t,a,d,vol){gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+a);gn.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
@@ -45,23 +45,35 @@ const SFX={
 function sfx(n){if(!AU.on||!AU.ctx)return;const now=performance.now();if(AU.last[n]&&now-AU.last[n]<70)return;AU.last[n]=now;(SFX[n]||(n.startsWith('shoot')&&SFX.shoot)||(()=>{}))()}
 function toggleSound(){AU.on=!AU.on;localStorage.setItem('sylveMute',AU.on?'0':'1');if(AU.on)sfx('up')}
 
-// Musique generative qui change avec le monde (foret, marais, hiver, nuit). Aucun fichier audio.
-AU.mus=localStorage.getItem('sylveMus')!=='1';AU.bi=0;AU.step=0;AU.timer=null;AU.nextT=0;
+// Musique generative par monde : accords, basse, nappe, motif melodique repete et varie, percussions douces.
+AU.mus=localStorage.getItem('sylveMus')!=='1';AU.bi=0;AU.step=0;AU.timer=null;AU.nextT=0;AU.motif=null;
 const MUS=[
- {bpm:76,root:261.63,sc:[0,2,4,7,9],prog:[0,-3,-7,-5],type:'triangle',oct:[1,2],p:0.55,pad:'sine'},
- {bpm:62,root:293.66,sc:[0,3,5,7,10],prog:[0,-2,-5,-2],type:'sine',oct:[1,2],p:0.45,pad:'triangle'},
- {bpm:54,root:440,sc:[0,3,5,7,10],prog:[0,-4,-7,-2],type:'sine',oct:[2,4],p:0.35,pad:'sine'},
- {bpm:46,root:130.81,sc:[0,1,5,7,8],prog:[0,1,-4,-2],type:'sawtooth',oct:[1,2],p:0.3,pad:'sawtooth'},
- {bpm:40,root:110,sc:[0,1,3,6,7],prog:[0,-1,-6,-5],type:'triangle',oct:[1,2],p:0.25,pad:'sawtooth'},
- {bpm:34,root:98,sc:[0,1,4,6,7],prog:[0,6,1,-5],type:'sine',oct:[1,3],p:0.22,pad:'sawtooth'}];
-function mnote(f,t,d,type,vol){const c=AU.ctx,o=c.createOscillator(),gn=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=type==='sawtooth'?500:2400;
- o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.08,d/3));gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
- o.connect(lp);lp.connect(gn);gn.connect(AU.musB);o.start(t);o.stop(t+d+0.05)}
+ {bpm:84,root:261.63,sc:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'pluck',bass:1,perc:'shaker',pad:.012,lv:.05,den:.7},
+ {bpm:70,root:220,sc:[0,2,3,5,7,9,10],prog:[0,3,6,4],lead:'flute',bass:1,perc:'drip',pad:.014,lv:.035,den:.55},
+ {bpm:60,root:293.66,sc:[0,2,3,5,7,8,10],prog:[0,5,2,6],lead:'bell',bass:0,perc:null,pad:.02,lv:.03,den:.5},
+ {bpm:54,root:196,sc:[0,1,3,5,7,8,10],prog:[0,1,5,0],lead:'flute',bass:1,perc:'kick',pad:.016,lv:.03,den:.45},
+ {bpm:66,root:174.61,sc:[0,2,3,5,7,8,11],prog:[0,5,4,0],lead:'saw',bass:1,perc:'both',pad:.014,lv:.03,den:.55},
+ {bpm:44,root:146.83,sc:[0,1,3,5,6,8,10],prog:[0,6,1,0],lead:'bell2',bass:1,perc:null,pad:.022,lv:.025,den:.35}];
+function deg(M,d){const n=M.sc.length,o=Math.floor(d/n),k=((d%n)+n)%n;return M.root*Math.pow(2,(M.sc[k]+12*o)/12)}
+function flute(f,dl,d,vol){const c=AU.ctx,t=c.currentTime+dl,o=c.createOscillator(),v=c.createOscillator(),vg=c.createGain(),gn=c.createGain(),lp=c.createBiquadFilter();o.type='sine';o.frequency.value=f;v.frequency.value=5;vg.gain.value=f*0.008;v.connect(vg);vg.connect(o.frequency);
+ lp.type='lowpass';lp.frequency.value=f*3;gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+0.09);gn.gain.setValueAtTime(vol,t+d*0.6);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(lp);lp.connect(gn);gn.connect(AU.musB);
+ nz(0.08,vol*0.25,'bandpass',f*2,f*2,3,dl,AU.musB);o.start(t);v.start(t);o.stop(t+d+0.05);v.stop(t+d+0.05)}
+function padChord(fs,dl,d,vol){const c=AU.ctx,t=c.currentTime+dl,lp=c.createBiquadFilter(),gn=c.createGain();lp.type='lowpass';lp.frequency.value=900;gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+d*0.3);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);lp.connect(gn);gn.connect(AU.musB);
+ fs.forEach(f=>[-6,6].forEach(cents=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=cents;o.connect(lp);o.start(t);o.stop(t+d+0.05)}))}
+function newMotif(M){const L=[];let d=Math.floor(Math.random()*5);for(let i=0;i<8;i++){if(Math.random()>M.den&&i>0){L.push(null);continue}d+=[-2,-1,-1,0,1,1,2,3][Math.floor(Math.random()*8)];d=Math.max(-2,Math.min(9,d));L.push(d)}return L}
+function lead(M,f,dl,d){const v=M.lv;if(M.lead==='pluck')pluck(f,d*1.6,v,dl,AU.musB);else if(M.lead==='flute')flute(f,dl,d*1.8,v);else if(M.lead==='bell')bell(f*2,d*3,v*0.8,dl,AU.musB);else if(M.lead==='bell2')bell(f*2,d*4,v*0.8,dl,AU.musB,1.41);else pluck(f,d*1.4,v*0.8,dl,AU.musB,'sawtooth')}
 function musicTick(){if(!AU.ctx||!AU.on||!AU.mus||AU.ctx.state!=='running')return;const M=MUS[AU.bi]||MUS[0],c=AU.ctx,beat=60/M.bpm/2;
+ if(AU.mbi!==AU.bi){AU.mbi=AU.bi;AU.step=0;AU.motif=null}
  if(AU.nextT<c.currentTime)AU.nextT=c.currentTime+0.05;
- while(AU.nextT<c.currentTime+0.6){const t=AU.nextT,st=AU.step++,chord=M.prog[(st>>3)&3],cf=M.root*Math.pow(2,chord/12);
-  if((st&7)===0){[0,7].forEach(s=>mnote(cf*Math.pow(2,s/12)/2,t,beat*8.5,M.pad,0.018))}
-  if(Math.random()<M.p){const n=M.sc[Math.floor(Math.random()*M.sc.length)],o=M.oct[Math.floor(Math.random()*M.oct.length)];mnote(cf*Math.pow(2,n/12)*(o/2),t,beat*2.5,M.type,0.025)}
+ while(AU.nextT<c.currentTime+0.6){const dl=AU.nextT-c.currentTime,st=AU.step++,bar=(st>>3)&3,pos=st&7,ch=M.prog[bar];
+  if((st&31)===0&&(!AU.motif||Math.random()<0.5))AU.motif=newMotif(M);
+  if(pos===0)padChord([deg(M,ch)/2,deg(M,ch+2)/2,deg(M,ch+4)/2],dl,beat*8.4,M.pad);
+  if(M.bass&&(pos===0||(pos===4&&Math.random()<0.6)))pluck(deg(M,ch)/4,beat*3,0.09,dl,AU.musB,'triangle');
+  const mo=AU.motif;if(mo&&bar<3){let d=mo[pos];if(d!=null){if(bar===2&&pos>4)d+=Math.random()<0.5?2:-1;lead(M,deg(M,d+ch%2),dl,beat)}}
+  else if(bar===3&&pos%2===0&&Math.random()<0.5)lead(M,deg(M,ch+4+pos/2),dl,beat);
+  if(M.perc==='shaker'||M.perc==='both'){if(pos%2===1)nz(0.05,pos===3||pos===7?0.025:0.012,'highpass',6000,8000,1,dl,AU.musB)}
+  if(M.perc==='kick'||M.perc==='both'){if(pos===0||(M.perc==='both'&&pos===4))tone(110,45,0.25,'sine',0.08,dl,AU.musB)}
+  if(M.perc==='drip'&&Math.random()<0.15)bell(1400+Math.random()*900,0.3,0.012,dl,AU.musB,2.01);
   AU.nextT+=beat}}
 function musicStart(){if(!AU.timer)AU.timer=setInterval(musicTick,150)}
 function toggleMusic(){AU.mus=!AU.mus;localStorage.setItem('sylveMus',AU.mus?'0':'1')}

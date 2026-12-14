@@ -1,5 +1,5 @@
 // Sylve - service worker : reseau d'abord (mises a jour immediates), cache en secours (hors-ligne).
-const V='72';const CACHE='sylve-'+V;
+const V='73';const CACHE='sylve-'+V;
 const FILES=['./','index.html','audio.js?v='+V,'sprites.js?v='+V,'sprites_ai.js?v='+V,'pixel.js?v='+V,'game.js?v='+V,'data/balance.json?v='+V,'fonts/tiny5.woff2?v='+V,'manifest.json','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
