@@ -1,3 +1,5 @@
+Jersey 10 : Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey) - SIL Open Font License 1.1 (police active, fonts/jersey10.woff2).
+Tiny5 (ancienne police, fonts/tiny5.woff2) :
 Copyright 2022-2024 The Tiny5 Project Authors (https://github.com/Gissio/font_tiny5)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
