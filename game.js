@@ -3,7 +3,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let TSH=1,REPAIRED=0,NEWSV=95,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),MT=g.measureText.bind(g),LUM={},FC={},cf=()=>{const z=TSZ[OPT.tsz|0]||1;if(!OPT.font&&z===1)return;const f=g.font;if(f.indexOf('Pix')<0)return;const key=f+'|'+(OPT.font|0)+'|'+z;let r=FC[key];if(!r){const k=/([\d.]+)px/.exec(f),px=(k?+k[1]:12)*z;r=FC[key]=OPT.font?'600 '+Math.round(px*FONTK)+'px -apple-system,system-ui,"Segoe UI",Arial,sans-serif':px.toFixed(1)+'px Pix,monospace'}g.font=r};g.measureText=function(t){const f=g.font;cf();const v=MT(t);g.font=f;return v};g.fillText=function(t,x,y,m){const F0=g.font;cf();const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}const v=m!=null?FT(t,x,y,m):FT(t,x,y);g.font=F0;return v}}
-const BUILD=100,VERSION='0.100';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=101,VERSION='0.101';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -367,6 +367,7 @@ function draw(){
  if(S.title)drawTitle(T);else if(S.away)drawAway();else if(S.news)drawNews(T);
  if(LORE){LORE.t-=1/60;if(LORE.t<=0)LORE=null;else{g.globalAlpha=Math.min(1,LORE.t);g.fillStyle='rgba(10,6,20,.7)';g.fillRect(0,156,W,30);g.fillStyle='#e8d9a0';g.font='11px Pix,monospace';g.textAlign='center';g.fillText(LORE.s,180,175);g.textAlign='left';g.globalAlpha=1}}
  if(performance.now()<TOAST.until){ppanel(20,118,320,34,'#241a2c');g.fillStyle='#f2d649';let fs=13;g.font='13px Pix,monospace';while(fs>8&&g.measureText(TOAST.s).width>310){fs--;g.font=''+fs+'px Pix,monospace'}g.textAlign='center';g.fillText(TOAST.s,180,140);g.textAlign='left'}
+ if(!S.menu&&!S.title&&!S.over&&!S.news&&!S.away)drawInfo();
 }
 function drawWx(T){const w=wxO();if(!w||!OPT.fx)return;const k=w.key;
  if(k==='pluie'){g.fillStyle='rgba(150,190,255,.55)';for(let i=0;i<46;i++){const x=(i*53+T*60)%(W+40)-20,y=(i*97+T*420)%(H+20)-10;g.fillRect(Math.round(x),Math.round(y),1,7);g.fillRect(Math.round(x)-1,Math.round(y)+7,1,3)}}
@@ -592,7 +593,14 @@ function tap(e){
   break}}
  if(!hit&&y<540)S.pick=null;
 }
-cv.addEventListener('pointerdown',tap);
+let LP=null,INFO=null;
+function fieldHit(x,y){if(!S||S.title||S.menu||S.over||S.away||S.news||S.pick!==null||S.grow||S.evo!=null||ERR)return null;for(let i=0;i<B.stages[stage()].slots;i++){const p=slotPos(i);if(Math.abs(x-p.x)<18&&Math.abs(y-p.y)<18){const u=S.guards.find(q=>q.slot==i);return u?{u}:null}}const m=S.mons.find(m=>m.hp>0&&Math.hypot(m.x-x,m.y-y)<16);return m?{m}:null}
+function infoOf(h){if(h.u){const u=h.u,G=gEff(u),P=evoP(u),d=G.damage*(1+0.5*(u.lv-1))*dmgM()*auraM()*synD(u)*(1+chV(u.type,'dmg')),L=[(P?P.name:G.label)+'  niv '+u.lv];if(G.support)L.push('Aura +'+Math.round(G.support*(1+0.5*(u.lv-1))*100)+'% degats a tous'+(G.heal?', soin '+G.heal.toFixed(1)+' PV/s':''));else{L.push('Degats '+fmtN(d)+'   cadence '+(1/G.rate).toFixed(1)+'/s');L.push('Portee '+Math.round(G.range)+(G.multi?'   cibles '+G.multi:'')+(G.aoe?'   zone '+Math.round(G.aoe):''))}const sp=synPick(u.slot,u.type);if(sp.length)L.push('Synergie : '+sp.map(r=>r.name).join(', '));if(S.run&&S.run.dmg[u.type])L.push('Degats cette partie : '+fmtN(S.run.dmg[u.type]));return{L,c:G.color}}
+ const m=h.m,T=B.monsters[m.k],nm=(T.label||m.k).split(' (')[0],L=[nm[0].toUpperCase()+nm.slice(1)+(m.gold?' (dore)':m.el?' (elite)':''),'PV '+fmtN(Math.max(0,m.hp))+' / '+fmtN(m.max)];const ab=[];if(T.armor)ab.push('armure '+Math.round(T.armor*100)+'%');if(T.fly)ab.push('vole');if(T.split)ab.push('se divise');if(T.blink)ab.push('se teleporte');if(T.shield)ab.push('bouclier');if(T.revive)ab.push('renait');if(T.summon)ab.push('invoque');if(T.noSlow)ab.push('insensible au ralenti');if(T.desc)ab.push(T.desc);if(ab.length)L.push(ab.join(', '));L.push('Degats a l arbre : '+fmtN(T.damage*(m.el?1.5:1)*(1+(B.dmgPerWave||0)*S.wave)));return{L,c:T.color}}
+function drawInfo(){if(!INFO)return;const r=INFO.h.m&&INFO.h.m.hp<=0?null:infoOf(INFO.h);if(!r){INFO=null;return}const L=r.L,h=14+L.length*16;ppanel(14,70,332,h,'#1c1a2c');g.fillStyle=r.c||'#fff';g.fillRect(24,80,6,6);g.font='13px Pix,monospace';g.fillStyle='#f2d649';g.fillText(L[0],36,88);g.font='11px Pix,monospace';g.fillStyle='#ddd';L.slice(1).forEach((t,i)=>g.fillText(t,24,104+i*16))}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;INFO=null;const h=fieldHit(x,y);if(h){LP={e:{clientX:e.clientX,clientY:e.clientY},h,t:performance.now(),done:0};LP.to=setTimeout(()=>{if(LP){LP.done=1;INFO={h:LP.h};sfx('ui')}},420);if(h.m){clearTimeout(LP.to);LP.done=1;INFO={h};auInit()}return}tap(e)});
+cv.addEventListener('pointerup',()=>{if(!LP)return;clearTimeout(LP.to);const l=LP;LP=null;if(l.done){if(l.h.u)setTimeout(()=>{INFO=null},1800);else setTimeout(()=>{if(INFO&&INFO.h===l.h)INFO=null},2500);return}tap(l.e)});
+cv.addEventListener('pointercancel',()=>{if(LP){clearTimeout(LP.to);LP=null}INFO=null});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});window.addEventListener('pagehide',()=>{if(S)save()});
 fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=>{B=b;
  if(B.build!==BUILD){if(!sessionStorage.getItem('rl')){sessionStorage.setItem('rl','1');location.reload();return}ERR='Version incoherente (jeu '+BUILD+', donnees '+B.build+'). Vide le cache Safari.'}
