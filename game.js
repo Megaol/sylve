@@ -1,6 +1,6 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=27,VERSION='0.27';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=28,VERSION='0.28';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
@@ -93,7 +93,7 @@ function draw(){
  if(!S.over&&!S.menu){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(236,612,44,20);g.fillStyle='#f2d649';g.font='11px monospace';g.textAlign='center';g.fillText('Vit. x'+(S.speed||1),258,626);g.textAlign='left';g.fillStyle='rgba(0,0,0,.35)';g.fillRect(176,612,54,20);g.fillStyle='#e8d9a0';g.font='11px monospace';g.textAlign='center';g.fillText(AU.mus?'Mus.: oui':'Mus.: non',203,626);g.textAlign='left';g.fillStyle='rgba(0,0,0,.35)';g.fillRect(292,612,60,20);g.fillStyle='#e8d9a0';g.font='11px monospace';g.textAlign='center';g.fillText(AU.on?'Son: oui':'Son: non',322,626);g.textAlign='left'}
  g.fillStyle='rgba(255,255,255,.35)';g.font='9px monospace';g.fillText('v'+VERSION,6,H-6);
  if(S.over||S.menu)drawMenu();
- if(S.title)drawTitle(T);
+ if(S.title)drawTitle(T);else if(S.away)drawAway();
  if(performance.now()<TOAST.until){g.fillStyle='rgba(0,0,0,.75)';g.fillRect(20,120,320,30);g.strokeStyle='#f2d649';g.strokeRect(20,120,320,30);g.fillStyle='#f2d649';g.font='bold 13px monospace';g.textAlign='center';g.fillText(TOAST.s,180,140);g.textAlign='left'}
 }
 function drawAmb(bi,dt,T){if(AMB.length<40)for(let i=AMB.length;i<40;i++)AMB.push({x:Math.random()*W,y:Math.random()*H,v:8+Math.random()*14,ph:Math.random()*6.283});
@@ -106,6 +106,10 @@ function drawAmb(bi,dt,T){if(AMB.length<40)for(let i=AMB.length;i<40;i++)AMB.pus
 function drawErr(){g.fillStyle='#200';g.fillRect(0,0,W,H);g.fillStyle='#ff8a80';g.font='bold 16px monospace';g.textAlign='center';g.fillText('Oups, une erreur est survenue',180,120);
  g.font='11px monospace';g.fillStyle='#fff';const t=String(ERR);for(let i=0;i*42<t.length&&i<10;i++)g.fillText(t.slice(i*42,i*42+42),180,160+i*16);
  g.fillStyle='#f2d649';g.font='bold 14px monospace';g.fillText('Touche pour reinitialiser',180,400);g.fillStyle='#aaa';g.font='11px monospace';g.fillText('Version '+VERSION,180,430);g.textAlign='left'}
+function drawAway(){const a=S.away,h=Math.floor(a.s/3600),m=Math.floor(a.s%3600/60);g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.fillStyle='#2b1d2a';g.fillRect(40,200,280,200);g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(40,200,280,200);g.lineWidth=1;g.textAlign='center';
+ g.fillStyle='#f2d649';g.font='bold 16px monospace';g.fillText('Pendant ton absence',180,232);g.fillStyle='#ddd';g.font='12px monospace';g.fillText((h?h+' h ':'')+m+' min',180,256);
+ g.fillStyle='#8cc76a';g.font='bold 22px monospace';g.fillText('+'+a.sap+' seve',180,300);g.fillStyle='#bbb';g.font='11px monospace';g.fillText('Tes gardiens ont recolte pour toi',180,326);if(a.capped)g.fillText('(maximum '+B.offline.capHours+' h atteint)',180,344);
+ g.fillStyle='#f2d649';g.font='bold 13px monospace';g.fillText('Touche pour continuer',180,382);g.textAlign='left'}
 function drawTitle(T){
  g.fillStyle='rgba(8,14,10,.72)';g.fillRect(0,0,W,H);g.textAlign='center';
  g.font='bold 52px monospace';g.fillStyle='#14301c';g.fillText('SYLVE',184,204);g.fillStyle='#7ad070';g.fillText('SYLVE',180,200);
@@ -153,6 +157,7 @@ function tap(e){
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  auInit();
  if(S.title){S.title=false;sfx('up');return}
+ if(S.away){S.away=null;sfx('up');return}
  if(!S.over&&!S.menu&&y>606&&x>286){toggleSound();return}
  if(!S.over&&!S.menu&&y>606&&x>172&&x<=230){toggleMusic();return}
  if(!S.over&&!S.menu&&y>606&&x>232&&x<=286){S.speed=S.speed==2?1:2;return}
@@ -193,7 +198,7 @@ fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=
  if(S&&!S.stats){const o=S;S=Object.assign(fresh(o),{sap:o.sap,total:o.total,hp:Math.min(o.hp,o.maxhp||B.treeHp),wave:o.wave,guards:(o.guards||[]).map(u=>({...u,type:u.type||'archer'})),best:o.wave});S.tutDone=true}
  if(S&&!S.maxhp)S.maxhp=B.treeHp;
  if(!S)S=fresh(null);else if(S.over)S=fresh(S);
- else{S.pick=null;S.menu=false;const away=Math.min(8*3600,(Date.now()-S.t)/1000);S.sap+=Math.floor(away*0.05*(1+stage()));S.mons=[]}
+ else{S.pick=null;S.menu=false;const O=B.offline,away=Math.min(O.capHours*3600,Math.max(0,(Date.now()-(S.t||Date.now()))/1000)),lv=S.guards.reduce((a,u)=>a+u.lv,0),gain=Math.floor(away*O.rate*(1+stage())*(1+O.perLevel*lv)*sapM());S.sap+=gain;S.total+=gain;S.mons=[];if(away>=O.minSeconds&&gain>0)S.away={s:Math.round(away),sap:gain,capped:away>=O.capHours*3600-1}}
  S.title=true;
  let last=performance.now(),acc=0;
  (function loop(n){const dt=Math.min(0.1,(n-last)/1000);last=n;
