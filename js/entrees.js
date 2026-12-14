@@ -18,6 +18,8 @@ function tap(e){
  if(S.view==='charm'){tapCharm(x,y);return}
  if(S.view==='col'&&x>246&&y<42){S.view='gard';return}
  if(S.view==='gard'){tapGard(x,y);return}
+ if(S.view==='mon'){const MK=Object.keys(B.monsters).filter(k=>S.seen[k]!=null),i=MK.indexOf(S.mSel);if(y>560&&y<600&&x<120){S.mSel=MK[(i-1+MK.length)%MK.length];return}if(y>560&&y<600&&x>240){S.mSel=MK[(i+1)%MK.length];return}S.view='col';return}
+ if(S.view==='col'&&y>78&&y<104+Math.ceil(Object.keys(B.monsters).length/6)*62-30){const MK=Object.keys(B.monsters),c=Math.floor((x-2)/60),r=Math.floor((y-78)/62),k=MK[r*6+c];if(c>=0&&c<6&&k){if(S.seen[k]!=null){S.mSel=k;S.view='mon'}else toast('Monstre jamais vu');return}}
  if(S.view==='ach'&&y>48&&y<80){S.achTab=x<180?0:1;return}if(S.view==='ach'&&!S.achTab&&y>580&&y<612){{const np=Math.ceil(B.achievements.length/11);S.achP=((S.achP||0)+(x<180?-1:1)+np)%np}return}
  if(S.view==='col'&&RLY&&y>RLY+4&&y<RLY+82){const r=B.relics.list[(x<180?0:5)+Math.max(0,Math.min(4,Math.floor((y-RLY-6)/15)))];if(r)toast((S.relics||[]).includes(r.id)?r.name+' : '+r.desc:'Relique inconnue : boss, vague '+B.relics.minWave+'+');return}if(S.view==='ach'||S.view==='col'||S.view==='run'){S.view=null;return}
  if(S.view==='rt'){const h=rtRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h){S.view=null;return}const t=h.t,c=rtCost(t);if(!rtOpen(t)){toast('2e cercle : '+B.ringRow2+' niveaux du 1er cercle requis');return}if(rtL(t.key)<t.max&&ringFree()>=c){S.rt[t.key]=rtL(t.key)+1;if(t.key==='pousse'&&!S.wave)S.sap=Math.round(S.sap*(1+t.per*rtL(t.key))/(1+t.per*(rtL(t.key)-1)));sfx('up');save()}else toast(rtL(t.key)>=t.max?'Deja au maximum':'Il faut '+c+' anneaux libres');return}

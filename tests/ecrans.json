@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 26,
+ "ecrans": 28,
  "erreursPage": [],
  "detail": [
   {
@@ -62,6 +62,20 @@
   {
    "ecran": "records",
    "textes": 41,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fiche-monstre",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fiche-boss",
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "erreur": null

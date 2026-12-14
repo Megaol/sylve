@@ -17,6 +17,8 @@ const SC=[
  ['succes-2','S.menu=true;S.view="ach";S.achTab=0;S.achP=1'],
  ['succes-3','S.menu=true;S.view="ach";S.achTab=0;S.achP=2'],
  ['records','S.menu=true;S.view="ach";S.achTab=1'],
+ ['fiche-monstre','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="chamane"'],
+ ['fiche-boss','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="bossAurore"'],
  ['talents-anneaux','S.menu=true;S.view="rt"'],
  ['collection','S.menu=true;S.view="col"'],
  ['collection-reliques','S.menu=true;S.view="col";S.relics=B.relics.list.slice(0,6).map(r=>r.id)'],
