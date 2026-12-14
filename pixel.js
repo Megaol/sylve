@@ -16,7 +16,17 @@ function frame2(r,k){const h=r.length,w=r[0].length,B='.'.repeat(w);
 for(const k in PXS)if(SPR[k]&&k!=='slot'&&!/^t\d$/.test(k)&&!/_f2$/.test(k))SPR[k].f2=PXS[k+'_f2']?build(PXS[k+'_f2']):build(frame2(PXS[k],k));
 const TR=LEAF.map((_,b)=>[0,1,2,3,4].map(n=>build(PXS['t'+n],LEAF[b])));
 window.treeImg=(b,s)=>TR[b||0][Math.min(s,4)];
-drawTree=function(g,cx,cy,st,bi){const t=TR[bi||0][Math.min(st,4)];shadow(g,cx+3,cy+9,t.width*0.42,t.height*0.06+3);g.drawImage(t,Math.round(cx-t.width/2),Math.round(cy+11-t.height))};
+// Arbre anime (v1.20) : balancement au vent par tranches de 2 px (plus fort en haut), secousse quand il est touche, feuilles qui tombent
+const TLEAF=[];let TLT=0;
+drawTree=function(g,cx,cy,st,bi){const t=TR[bi||0][Math.min(st,4)];shadow(g,cx+3,cy+9,t.width*0.42,t.height*0.06+3);const x0=Math.round(cx-t.width/2),y0=Math.round(cy+11-t.height);
+ const on=typeof OPT==='undefined'||OPT.fx,T=performance.now()/1000,hit=typeof FLASH!=='undefined'?FLASH:0;
+ if(!on){g.drawImage(t,x0,y0);return}
+ const w=Math.sin(T*1.3)+0.35*Math.sin(T*3.1+1),amp=1.6+Math.min(4,st)*0.5,sh=hit>0?hit*7*Math.sin(T*38):0,H=t.height;
+ for(let y=0;y<H;y+=2){const k=(H-y)/H,off=Math.round((w*amp+sh)*k*k);g.drawImage(t,0,y,t.width,2,x0+off,y0+y,t.width,2)}
+ if(!t._lc){try{const c=t.getContext?t:null;let col='#5fa05a';if(c){const d=c.getContext('2d').getImageData(Math.floor(t.width/2),Math.floor(t.height*0.25),1,1).data;if(d[3]>0)col='rgb('+d[0]+','+d[1]+','+d[2]+')'}t._lc=col}catch(e){t._lc='#5fa05a'}}
+ const dt=Math.min(0.1,T-(TLT||T));TLT=T;if(st>0&&Math.random()<dt*(0.5+st*0.25+(hit>0?6:0))&&TLEAF.length<14)TLEAF.push({x:x0+t.width*(0.2+Math.random()*0.6),y:y0+t.height*(0.1+Math.random()*0.3),vy:8+Math.random()*8,ph:Math.random()*6,t:0,c:t._lc});
+ for(const l of TLEAF){l.t+=dt;l.y+=l.vy*dt;l.x+=(Math.sin(T*2+l.ph)*14+w*6)*dt;const a=Math.max(0,1-l.t/4);g.globalAlpha=a;g.fillStyle=l.c;g.fillRect(Math.round(l.x),Math.round(l.y),2,2);g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(Math.round(l.x)+1,Math.round(l.y)+1,1,1)}g.globalAlpha=1;
+ for(let i=TLEAF.length-1;i>=0;i--)if(TLEAF[i].t>4||TLEAF[i].y>cy+20)TLEAF.splice(i,1)};
 const GB=[{b:['#4f8c44','#4b8641','#538f47'],t:'#3c7238',l:'#6aa652',D:['#a8744a','#9a6a42','#b07c50'],e:'#6a4430',fl:['#f4ecd8','#f2d649','#f0a8c0']},
  {b:['#4a6a40','#46653c','#4e6e44'],t:'#34502f',l:'#66844c',D:['#5f5a3c','#575236','#686244'],e:'#3a3626',fl:['#8ccbf0','#b8e08a','#d8f4ff']},
  {b:['#e4eef6','#dde8f2','#eaf2f8'],t:'#b4cade',l:'#ffffff',D:['#b8c6d6','#aebdce','#c2cfdd'],e:'#8aa0b8',fl:['#8ccbf0','#ffffff','#d8f4ff']},
