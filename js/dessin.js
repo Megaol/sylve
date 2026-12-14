@@ -87,7 +87,7 @@ function drawNews(T){g.fillStyle='rgba(10,6,20,.8)';g.fillRect(0,0,W,H);ppanel(2
  g.textAlign='center';g.fillStyle=0.5+0.5*Math.sin(T*4)>0.5?'#9fe8a8':'#7fc888';g.font='14px Pix,monospace';g.fillText('Touche pour jouer',180,552);g.textAlign='left'}
 // Retour d'absence detaille (v1.27) : seve, herbier, expedition, defi du jour en une vue
 function drawAway(){const a=S.away,h=Math.floor(a.s/3600),m=Math.floor(a.s%3600/60),R=[];
- if(S.herb&&S.herb.cur){const t=hbT(S.herb.cur.k),l=hbLeft();R.push(['Herbier',(t?t.name:'')+(l<=0?' : prete !':' : '+fmtT(l)),l<=0?'#8cdc8c':'#ddd'])}else if(hbOk&&hbOk())R.push(['Herbier','libre : lance une recherche','#e8c8a0']);
+ if(hbAny()){['cur','cur2'].forEach(q=>{if(!S.herb[q])return;const t=hbT(S.herb[q].k),l=hbLeft(q);R.push(['Herbier'+(q==='cur2'?' 2':''),(t?t.name:'')+(l<=0?' : prete !':' : '+fmtT(l)),l<=0?'#8cdc8c':'#ddd'])})}else if(hbOk&&hbOk())R.push(['Herbier','libre : lance une recherche','#e8c8a0']);
  if(S.xp){const t=xpT(S.xp.k),l=xpLeft();R.push(['Expedition',(t?t.name:'')+(l<=0?' : de retour !':' : '+fmtT(l)),l<=0?'#8cdc8c':'#ddd'])}else if(xpOk&&xpOk())R.push(['Expedition','troupe au repos','#e8c8a0']);
  {const d=daily();if(d){const n=d.t?d.t.length:1,lv=d.lv||0;R.push(['Defi du jour',lv>=n?'3 medailles':'medailles '+lv+'/'+n+' (vague '+(d.t?d.t[lv]:d.target)+')',lv>=n?'#8cdc8c':'#f2d649'])}}
  const ph=170+R.length*20,py=Math.round(320-ph/2);g.fillStyle='rgba(10,6,20,.7)';g.fillRect(0,0,W,H);ppanel(30,py,300,ph,'#221a2e');g.textAlign='center';
@@ -219,7 +219,7 @@ function drawMenu(){
   if(r.id==='chal'){pbtn(r.x,r.y,r.w,r.h,'#5a3a7a');g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Epreuves'+(S.chalNext?' (prochain : '+clT(S.chalNext).name+')':S.chal?' (en cours : '+clT(S.chal).name+')':''),r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='forest'){pbtn(r.x,r.y,r.w,r.h,'#2f6a3a');g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Forets'+(fGain()?'  (+'+fGain()+' or)':''),r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='sanct'){pbtn(r.x,r.y,r.w,r.h,'#6a5020');g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Sanctuaire',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
-  if(r.id==='herb'){const c=S.herb&&S.herb.cur;g.fillStyle='#3a6a2a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font=(r.w<70?'10':r.w<90?'11':'12')+'px Pix,monospace';g.textAlign='center';g.fillText(c?(r.w<70?'':'Herb ')+fmtT(hbLeft()):'Herbier',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
+  if(r.id==='herb'){const c=hbFirst();g.fillStyle='#3a6a2a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font=(r.w<70?'10':r.w<90?'11':'12')+'px Pix,monospace';g.textAlign='center';g.fillText(c?(r.w<70?'':'Herb ')+fmtT(hbLeft(c)):'Herbier',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='col'){g.fillStyle='#2f5a4a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font=(r.w<70?'10':r.w<90?'11':'12')+'px Pix,monospace';g.textAlign='center';g.fillText(r.w<70?'Collec.':'Collection',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='ach'||r.id==='exp'||r.id==='imp'){g.fillStyle='#3a3a55';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';
    g.fillText(r.id==='ach'?'Succes':r.id==='exp'?'Exporter la sauvegarde':'Importer une sauvegarde',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
@@ -237,5 +237,5 @@ function drawMenu(){
   g.fillStyle=ok?'#3a5a8a':'#3a3a3a';pbtn(r.x,r.y,r.w,r.h);g.strokeStyle=ok?'#9cc0f0':'#666';0;
   g.fillStyle='#fff';g.font='12px Pix,monospace';g.fillText(u.label+'  niv. '+lv,r.x+8,r.y+15);g.font='10px Pix,monospace';g.fillStyle='#cfd8e8';g.fillText(u.desc,r.x+8,r.y+29);
   g.textAlign='right';g.fillStyle=ok?'#f2d649':'#888';g.font='12px Pix,monospace';g.fillText(lv>=u.max?'MAX':fmtI(c)+' graine'+(c>1?'s':''),r.x+r.w-8,r.y+15);g.textAlign='left'});
- menuRects().forEach(r=>{if(r.big&&((r.id==='xp'&&S.xp&&xpLeft()<=0)||(r.id==='herb'&&S.herb&&S.herb.cur&&Date.now()>=S.herb.cur.end))){g.fillStyle='#e04040';g.fillRect(r.x+r.w-16,r.y+6,10,10);g.fillStyle='#fff';g.fillRect(r.x+r.w-12,r.y+8,2,4);g.fillRect(r.x+r.w-12,r.y+13,2,2)}})
+ menuRects().forEach(r=>{if(r.big&&((r.id==='xp'&&S.xp&&xpLeft()<=0)||(r.id==='herb'&&S.herb&&['cur','cur2'].some(q=>S.herb[q]&&Date.now()>=S.herb[q].end)))){g.fillStyle='#e04040';g.fillRect(r.x+r.w-16,r.y+6,10,10);g.fillStyle='#fff';g.fillRect(r.x+r.w-12,r.y+8,2,4);g.fillRect(r.x+r.w-12,r.y+13,2,2)}})
 }

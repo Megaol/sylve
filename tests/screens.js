@@ -24,7 +24,7 @@ const SC=[
  ['collection','S.menu=true;S.view="col";S.colP=0'],
  ['collection-reliques','S.menu=true;S.view="col";S.colP=1;S.relics=B.relics.list.slice(0,6).map(r=>r.id)'],
  ['gardiens','S.menu=true;S.view="gard"'],
- ['herbier','S.menu=true;S.view="herb"'],
+ ['herbier','S.menu=true;S.view="herb";S.rings=1;S.herb.cur={k:"germe",end:Date.now()+9e5};S.herb.cur2={k:"mig",end:Date.now()+3e6}'],
  ['sanctuaire','S.menu=true;S.view="sanct";S.sanct={autel:3}'],
  ['forets','S.menu=true;S.view="forest";S.best=131;S.rings=320;S.gold=7;S.ft={force_f:10,boss_f:5,auto_evo:1}'],
  ['epreuves','S.menu=true;S.view="chal";S.chB={sansronce:64,trio:130};S.chalNext="solo"'],

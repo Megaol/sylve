@@ -4,7 +4,7 @@ function dmgM(){return (1+relSum('dmg'))*Math.pow(B.seedUpgrades[0].mult,S.up.dm
 function costM(){return ringM()*(1+rtV('ancien'))*(1+mileV('sap'))}
 const ICOS={sap:['..o..','.oGo.','oGGGo','oGHGo','oGGGo','.ooo.'],seed:['.oo..','oWVo.','oWWVo','oBWWo','.oBBo','..oo.']};
 function ICO(k,x,y){const P=ICOS[k];if(!P)return;P.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=r[i];if(c!=='.'){g.fillStyle=PXPAL[c]||'#2b1d2a';g.fillRect(x+i*3,y+j*3,3,3)}}})}
-function menuDot(){return !!((S.xp&&xpLeft()<=0)||(S.herb&&S.herb.cur&&Date.now()>=S.herb.cur.end))}
+function menuDot(){return !!((S.xp&&xpLeft()<=0)||(S.herb&&['cur','cur2'].some(q=>S.herb[q]&&Date.now()>=S.herb[q].end)))}
 function wxO(){return S.wx&&B.weather?B.weather.list.find(q=>q.key===S.wx):null}
 function wxV(f){const w=wxO();return w&&w[f]||1}
 function sapM(){return (1+relSum('sap'))*Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()*(1+rtV('ancien'))*(1+mileV('sap'))*dmod('sapMul')*wxV('sap')*(1+snV('source'))*(1+fV('sap_f'))*(1+clV('sap'))}
@@ -30,10 +30,17 @@ function hbCost(t){return Math.round(t.cost*Math.pow(B.herb.costG,hbL(t.key)))}
 function hbTime(t){return Math.round(t.min*60*Math.pow(B.herb.timeG,hbL(t.key)))}
 function hbOk(){return B.herb&&(S.best||0)>=B.herb.from}
 function fmtT(s){s=Math.max(0,Math.ceil(s));return s>=3600?Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0'):s>=60?Math.floor(s/60)+'min'+String(s%60).padStart(2,'0'):s+' s'}
-function hbLeft(){const c=S.herb&&S.herb.cur;return c?(c.end-Date.now())/1000:0}
-function hbRush(){return Math.ceil(B.herb.rush*costM()*Math.max(1,hbLeft()/60))}
-function hbDone(){const c=S.herb.cur,t=hbT(c.k);S.herb.cur=null;if(!t)return;S.herb.lv[t.key]=hbL(t.key)+1;if(t.key==='ecorce'&&!S.over){const a=Math.round(S.maxhp*t.per/(1+t.per*(hbL('ecorce')-1)));S.maxhp+=a;S.hp+=a}toast('Herbier : '+t.name+' niveau '+hbL(t.key)+' !');sfx('up');save()}
-function hbCheck(){if(S.herb&&S.herb.cur&&Date.now()>=S.herb.cur.end)hbDone()}
+// 2 files de recherche (v1.36) : 'cur' toujours, 'cur2' debloquee par le 1er Anneau (permanent)
+function hb2Ok(){return !!(B.herb.q2&&(S.rings>0||(S.stats&&S.stats.transc>0)||(S.gold||0)>0))}
+function hbQs(){return hb2Ok()?['cur','cur2']:['cur']}
+function hbRun(k){return ['cur','cur2'].find(q=>S.herb[q]&&S.herb[q].k===k)}
+function hbFree(){return hbQs().find(q=>!S.herb[q])}
+function hbAny(){return S.herb&&(S.herb.cur||S.herb.cur2)}
+function hbFirst(){return ['cur','cur2'].filter(q=>S.herb&&S.herb[q]).sort((a,b)=>S.herb[a].end-S.herb[b].end)[0]}
+function hbLeft(q){const c=S.herb&&S.herb[q||'cur'];return c?(c.end-Date.now())/1000:0}
+function hbRush(q){return Math.ceil(B.herb.rush*costM()*Math.max(1,hbLeft(q)/60))}
+function hbDone(q){q=q||'cur';const c=S.herb[q];if(!c)return;const t=hbT(c.k);S.herb[q]=null;if(!t)return;S.herb.lv[t.key]=hbL(t.key)+1;if(t.key==='ecorce'&&!S.over){const a=Math.round(S.maxhp*t.per/(1+t.per*(hbL('ecorce')-1)));S.maxhp+=a;S.hp+=a}toast('Herbier : '+t.name+' niveau '+hbL(t.key)+' !');sfx('up');save()}
+function hbCheck(){if(!S.herb)return;['cur','cur2'].forEach(q=>{if(S.herb[q]&&Date.now()>=S.herb[q].end)hbDone(q)})}
 function snOk(){return B.sanct&&(S.best||0)>=B.sanct.from}
 function snL(k,p){p=p||S;return (p&&p.sanct&&p.sanct[k])||0}
 function snV(k,p){const t=B.sanct&&B.sanct.list.find(q=>q.key===k);return t?t.per*snL(k,p):0}
@@ -70,18 +77,20 @@ function drawChal(){pbg('#1a1020');g.textAlign='center';g.font='20px Pix,monospa
   g.font='11px Pix,monospace';g.fillStyle='#9fe8a8';g.textAlign='right';g.fillText('+'+Math.round(c.per*n*100)+'% '+CLN[c.type]+(n<T.length?' (+'+Math.round(c.per*100)+'%/palier)':''),r.x+r.w-8,r.y+52);g.textAlign='left'});
  g.textAlign='center';pbtn(90,520,180,28,'#6a6a6a');g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText('Fermer',180,539);g.textAlign='left'}
 function tapChal(x,y){const h=clRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h){S.view=null;return}const k=h.c.key;S.chalNext=S.chalNext===k?null:k;if(S.chalNext)toast('Epreuve '+h.c.name+' : active a ta prochaine renaissance');sfx('ui')}
-function hbRects(){return B.herb.list.map((t,i)=>({t,x:14,y:84+i*64,w:332,h:58}))}
-function drawHerb(){pbg('#0f1a12');g.textAlign='center';g.fillStyle='#b8f080';g.font='20px Pix,monospace';pbanner('Herbier',180,34);g.font='11px Pix,monospace';g.fillStyle='#cfd8c0';g.fillText('Recherches permanentes, continuent hors-ligne',180,52);g.fillStyle='#f2d649';g.fillText('Graines : '+fmtI(S.seeds),180,70);g.textAlign='left';
- const c=S.herb.cur;hbRects().forEach(r=>{const t=r.t,L=hbL(t.key),mx=L>=t.max,run=c&&c.k===t.key,cost=hbCost(t),ok=!c&&!mx&&S.seeds>=cost;g.fillStyle=run?'#2a4a26':ok?'#25351f':'#1c221a';pbtn(r.x,r.y,r.w,r.h);g.strokeStyle=run?'#b8f080':ok?'#6a8a50':'#333';0;
-  g.fillStyle='#fff';g.font='12px Pix,monospace';g.fillText(t.name+'  '+L+'/'+t.max,r.x+8,r.y+16);g.fillStyle='#cfd8c0';g.font='11px Pix,monospace';g.fillText(t.desc.replace('#',Math.round(t.per*100*Math.min(L+1,t.max))+''),r.x+8,r.y+32);
-  if(run){const T0=hbTime(t),f=1-hbLeft()/T0;g.fillStyle='#3a2a20';g.fillRect(r.x+8,r.y+40,220,8);g.fillStyle='#8cc76a';g.fillRect(r.x+8,r.y+40,220*Math.max(0,Math.min(1,f)),8);g.fillStyle='#fff';g.fillText(fmtT(hbLeft()),r.x+236,r.y+48)}
-  else if(!mx){g.fillStyle=ok?'#f2d649':'#888';g.fillText(fmtI(cost)+' graines  -  '+fmtT(hbTime(t)),r.x+8,r.y+50)}else{g.fillStyle='#b8f080';g.fillText('Maximum',r.x+8,r.y+50)}});
- g.textAlign='center';if(c&&!S.over){const k=hbRush(),ok=S.sap>=k;g.fillStyle=ok?'#6a4a20':'#333';g.fillRect(40,476,280,30);g.fillStyle=ok?'#ffe680':'#999';g.font='12px Pix,monospace';g.fillText('Finir avec la seve : '+fmtI(k),180,496)}
- g.fillStyle='#8a8a8a';g.fillRect(90,520,180,28);g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText('Fermer',180,539);g.textAlign='left'}
-function tapHerb(x,y){const c=S.herb.cur;if(c&&!S.over&&y>476&&y<506&&x>40&&x<320){const k=hbRush();if(S.sap>=k){S.sap-=k;hbDone()}else toast('Il faut '+fmtI(k)+' seve');return}
+function hbRects(){return B.herb.list.map((t,i)=>({t,x:14,y:80+i*48,w:332,h:44}))}
+function hbRushR(){const R=hbQs().filter(q=>S.herb[q]);return R.map((q,i)=>({q,x:R.length>1?14+i*170:40,y:530,w:R.length>1?162:280,h:28}))}
+function drawHerb(){pbg('#0f1a12');g.textAlign='center';g.fillStyle='#b8f080';g.font='20px Pix,monospace';pbanner('Herbier',180,30);g.font='11px Pix,monospace';g.fillStyle='#cfd8c0';g.fillText('Recherches permanentes, continuent hors-ligne',180,50);g.fillStyle='#f2d649';g.fillText('Graines : '+fmtI(S.seeds),180,66);g.textAlign='left';
+ const fr=hbFree();hbRects().forEach(r=>{const t=r.t,L=hbL(t.key),mx=L>=t.max,rq=hbRun(t.key),cost=hbCost(t),ok=fr&&!rq&&!mx&&S.seeds>=cost;g.fillStyle=rq?'#2a4a26':ok?'#25351f':'#1c221a';pbtn(r.x,r.y,r.w,r.h);
+  g.fillStyle='#fff';g.font='12px Pix,monospace';g.fillText(t.name+'  '+L+'/'+t.max,r.x+8,r.y+15);g.fillStyle='#cfd8c0';g.font='11px Pix,monospace';g.fillText(t.desc.replace('#',Math.round(t.per*100*Math.min(L+1,t.max))+''),r.x+8,r.y+31);g.textAlign='right';
+  if(rq){const T0=hbTime(t),f=1-hbLeft(rq)/T0;g.fillStyle='#3a2a20';g.fillRect(r.x+8,r.y+36,r.w-16,4);g.fillStyle='#8cc76a';g.fillRect(r.x+8,r.y+36,(r.w-16)*Math.max(0,Math.min(1,f)),4);g.fillStyle='#b8f080';g.fillText((rq==='cur2'?'file 2 : ':'')+fmtT(hbLeft(rq)),r.x+r.w-8,r.y+15)}
+  else if(!mx){g.fillStyle=ok?'#f2d649':'#888';g.fillText(fmtI(cost)+' gr. - '+fmtT(hbTime(t)),r.x+r.w-8,r.y+15)}else{g.fillStyle='#b8f080';g.fillText('Maximum',r.x+r.w-8,r.y+15)}g.textAlign='left'});
+ g.textAlign='center';g.font='10px Pix,monospace';g.fillStyle='#9aa890';const nq=hbQs().length,nu=hbQs().filter(q=>S.herb[q]).length;g.fillText(B.herb.q2&&nq<2?'Files : '+nu+'/1  -  2e file au 1er Anneau':'Files : '+nu+'/'+nq,180,522);
+ if(!S.over)hbRushR().forEach(r=>{const k=hbRush(r.q),ok=S.sap>=k;g.fillStyle=ok?'#6a4a20':'#333';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle=ok?'#ffe680':'#999';g.font='11px Pix,monospace';g.fillText((r.w<200?'Finir '+(r.q==='cur2'?'2':'1')+' : ':'Finir avec la seve : ')+fmtI(k),r.x+r.w/2,r.y+18)});
+ g.fillStyle='#8a8a8a';g.fillRect(90,572,180,28);g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText('Fermer',180,591);g.textAlign='left'}
+function tapHerb(x,y){if(!S.over){const R=hbRushR().find(r=>x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h);if(R){const k=hbRush(R.q);if(S.sap>=k){S.sap-=k;hbDone(R.q)}else toast('Il faut '+fmtI(k)+' seve');return}}
  const h=hbRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h){S.view=null;return}const t=h.t,cost=hbCost(t);
- if(c){if(c.k!==t.key)toast('Une seule recherche a la fois');return}if(hbL(t.key)>=t.max)return;if(S.seeds<cost){toast('Il faut '+fmtI(cost)+' graines');return}
- S.seeds-=cost;S.herb.cur={k:t.key,end:Date.now()+hbTime(t)*1000};sfx('place');save()}
+ if(hbRun(t.key))return;const fq=hbFree();if(!fq){toast(hb2Ok()?'Les 2 files sont occupees':'Une seule recherche a la fois (2e file au 1er Anneau)');return}if(hbL(t.key)>=t.max)return;if(S.seeds<cost){toast('Il faut '+fmtI(cost)+' graines');return}
+ S.seeds-=cost;S.herb[fq]={k:t.key,end:Date.now()+hbTime(t)*1000};sfx('place');save()}
 function autoOk(){return B.auto&&((S.best||0)>=B.auto.from||S.rings>0)}
 function autoTick(){if(!S.auto||!autoOk()||S.over)return;{const n=B.stages[stage()].slots,GK=Object.keys(B.guardians);for(let i=0;i<n;i++){if(S.guards.some(q=>q.slot==i))continue;const ok=GK.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);if(!ok.length)break;const used=S.guards.map(q=>q.type);
  const sc=k=>synPick(i,k).filter(r=>r.a!==r.b).length*2+synPick(i,k).length+(used.includes(k)?0:3)+B.guardians[k].cost/100-(B.guardians[k].damage?0:(used.some(t=>!B.guardians[t].damage)?5:1)),k=ok.sort((a,b)=>sc(b)-sc(a))[0];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1+rtL('racines'),cd:0});const p=slotPos(i);burst(p.x,p.y,'#8cc76a',8);sfx('place')}}for(let n=0;n<B.auto.buys;n++){const C=[];S.guards.forEach(u=>{if(u.lv<5||(u.evo!=null&&u.lv<(B.maxLv||5)))C.push({c:guCost(u),f:()=>{u.lv++}})});

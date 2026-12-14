@@ -41,7 +41,7 @@ function offList(){const L=['graines'];if(B.charms&&chOk())L.push('charme');if(h
 function offTxt(K){const O=B.offering;return K==='charme'?'Charme '+Math.round(O.charmP*100)+'%':K==='herbier'?'Herbier -'+offMin()+' min':'Offrande +'+offGain()+'g'}
 function offMin(){return Math.round(B.offering.herbMin*(1+stage()*0.5))}
 function offDo(){const K=offK(),O=B.offering;S.off=(S.off||0)+1;if(K==='charme'){const n0=JSON.stringify(S.charms),s0=S.seeds;chDrop(O.charmP,true);if(JSON.stringify(S.charms)===n0&&S.seeds===s0){const n=Math.max(1,Math.round(offGain()/2));S.seeds+=n;return '+'+n+' graines (pas de charme)'}return S.seeds!==s0?'Charme deja au max : graines':'Charme !'}
- if(K==='herbier'){if(S.herb&&S.herb.cur){S.herb.cur.end-=offMin()*60000;hbCheck();return 'Herbier -'+offMin()+' min'}const n=offGain();S.seeds+=n;return '+'+n+' graines (pas de recherche)'}
+ if(K==='herbier'){if(hbAny()){S.herb[hbFirst()].end-=offMin()*60000;hbCheck();return 'Herbier -'+offMin()+' min'}const n=offGain();S.seeds+=n;return '+'+n+' graines (pas de recherche)'}
  const n=offGain();S.seeds+=n;return '+'+n+' graines'}
 function offGain(){return Math.max(1,Math.round(seedGainN(Math.max(S.wave,5))*B.offering.frac))}
 function fmtN(v){return v>=1e9?(v/1e9).toFixed(1)+'G':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e4?Math.round(v/1e3)+'k':v>=1e3?(v/1e3).toFixed(1)+'k':v>=10?String(Math.round(v)):v.toFixed(1)}
