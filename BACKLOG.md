@@ -38,6 +38,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.60 Offrande (sève -> graines, coût x2.2) + nombres abrégés partout (fmtI).
 - [x] v0.61 Colere de la foret : competence active (degats 25% PV max, 5% boss, ralentit 3 s, recharge 45 s), des la vague 5.
 - [x] v0.62 Monstres dores (1,5 %, rapides, graines + seve x15, s enfuient sans blesser) et vagues d elite (10 % des la vague 12 : PV x3, moins nombreux, seve x3, +2 graines si vaincue).
+- [x] v0.63 Herbier : 6 recherches permanentes en temps reel (continuent hors-ligne), payees en graines, finissables avec la seve (puits de seve). Des record vague 10.
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
