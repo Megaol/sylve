@@ -139,7 +139,8 @@
    "pmax": 0.02,
    "pdur": 3,
    "desc": "empoisonne : degats continus"
-  }
+  },
+  "saule": {"label": "Saule", "color": "#7fb069", "cost": 60, "damage": 0, "range": 80, "rate": 1, "aoe": 0, "slow": 0.6, "unlock": 3, "rings": 5, "support": 0.04, "heal": 0.8, "zone": 1, "desc": "ralentit les monstres proches et soigne l'arbre"}
  },
  "monsters": {
   "ronceMonstre": {
@@ -606,7 +607,7 @@
   {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6}
  ],
  "seedGain": 1.3,
- "build": 116,
+ "build": 117,
  "biomes": [
   {
    "name": "Foret",
@@ -860,7 +861,7 @@
      "damage": 1.4
     }
    ],
-   "morille": [
+   "saule": [{"name": "Saule ancien", "desc": "zone +40%, ralentit plus fort", "range": 1.4, "slow": 0.8, "heal": 0.8}, {"name": "Saule des sources", "desc": "soigne l'arbre (2.5 PV/s, +50% par niveau)", "heal": 2.5, "support": 1.5}], "morille": [
     {"name": "Morille noire", "desc": "poison plus long et plus fort, degats x1.3", "poison": 1.5, "pdur": 1.67, "damage": 1.3},
     {"name": "Amanite", "desc": "tir plus rapide, % PV max x1.6", "rate": 0.75, "pmax": 1.6, "damage": 1.2}
    ]
@@ -1141,7 +1142,7 @@
   {"key": "brume", "name": "Brume", "desc": "portee -15%, +30% seve", "range": 0.85, "sap": 1.3, "color": "#c8c8d8"},
   {"key": "etoiles", "name": "Pluie d'etoiles", "desc": "3x plus de monstres dores", "gold": 3, "w": 0.35, "color": "#ffe680"}
  ]},
- "synergies": [
+ "synergies": [{"a": "saule", "b": "givre", "name": "Bruine glacee", "dmg": 0.25, "only": "givre", "txt": "+25% degats au Givre", "color": "#9fdcff"}, {"a": "saule", "b": "ronce", "name": "Racines", "dmg": 0.25, "only": "ronce", "txt": "+25% degats a la Ronce", "color": "#7fb069"}, 
   {"a": "archer", "b": "chouette", "name": "Chasseurs", "dmg": 0.2, "txt": "+20% degats", "color": "#e8c070"},
   {"a": "luciole", "b": "givre", "name": "Lumiere froide", "dmg": 0.2, "txt": "+20% degats", "color": "#a0e0ff"},
   {"a": "ronce", "b": "herisson", "name": "Epines", "dmg": 0.25, "txt": "+25% degats", "color": "#c080e0"},
