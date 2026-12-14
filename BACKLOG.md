@@ -17,6 +17,6 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
 - [ ] Ecran Collection (reliques, monstres rencontres, evolutions debloquees) accessible depuis le menu.
 - [x] Talents d'Anneaux (v0.39) : 5 talents permanents (degats, graines, seve de depart, hors-ligne, reliques) achetes avec les Anneaux, sans baisser leur bonus. Bouton 'Anneaux' dans le menu.
-- [ ] Boss uniques par monde (sprite et capacite propres) au lieu du meme boss.
+- [x] Boss uniques par monde (v0.40) : Souche maudite (Foret), Reine Crapaud (appelle des crapauds), Yeti de givre (cuirasse, insensible au ralenti), Spectre (intangible par moments), Phenix de cendre (vole, renait une fois).
 - [ ] Statistiques de session sur l'ecran de fin de partie (degats par gardien) pour aider les choix.
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
