@@ -46,7 +46,7 @@ const SFX={
  shield:()=>{bell(1760,.4,.03,0,null,2.01);nz(.3,.03,'highpass',3000,6000,1)},
  bossAbime:()=>{tone(70,40,1.2,'sawtooth',.1);nz(1.2,.08,'lowpass',300,40,1);bell(1400,.8,.02,.2,null,1.07)},
  bossCendres:()=>{nz(.6,.08,'bandpass',500,3000,1.5);tone(700,1700,.25,'sawtooth',.04);tone(1700,450,.35,'square',.03,.22)},
- summon:()=>{tone(240,110,.14,'square',.04);nz(.12,.04,'lowpass',700,200,3)},ghost:()=>{tone(900,200,.4,'sine',.04);tone(905,198,.4,'sine',.03)},
+ heal:()=>{tone(520,780,.25,'sine',.035);tone(780,1040,.3,'triangle',.02)},summon:()=>{tone(240,110,.14,'square',.04);nz(.12,.04,'lowpass',700,200,3)},ghost:()=>{tone(900,200,.4,'sine',.04);tone(905,198,.4,'sine',.03)},
  revive:()=>{[300,450,600].forEach((f,i)=>{bell(f*2,.35,.03,i*.12);pluck(f,.3,.05,i*.12)})},
  record:()=>{[523,659,784,1046,1318].forEach((f,i)=>pluck(f,.35,.045,i*.07));bell(2093,1,.03,.4);bell(1568,1,.025,.48)},
  mile:()=>{[392,494,587].forEach(f=>pluck(f,.3,.035,0));[523,659,784].forEach(f=>{pluck(f,.6,.04,.2);bell(f*2,.8,.015,.2)})},
