@@ -49,6 +49,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.71 DA des menus : fonds texturés avec cadre bois et coins feuilles (pbg), bandeaux de titre (pbanner), panneaux bois pour astuces, messages et croissance (ppanel).
 - [x] v0.72 Moteur son : compresseur + reverberation, instruments (cloche FM, corde pincee, bruit filtre), bruitages refaits, son de tir propre a chaque gardien.
 - [x] v0.73 Musique : accords, basse, nappe stereo, motif melodique repete/varie, percussions douces ; instrument propre a chaque monde (corde, flute, cloches, scie).
+- [x] v0.74 Ambiance sonore par monde : fond continu (vent, marais, blizzard, bourdon) + evenements (oiseaux, grenouilles, gouttes, grillons, hibou, crepitements, murmures). Coupee avec la musique.
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
 - [ ] Records par monde dans l'ecran Succes (meilleure vague atteinte dans chaque monde, temps du record).

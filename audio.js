@@ -6,7 +6,7 @@ function auBus(){const c=AU.ctx;const comp=c.createDynamicsCompressor();comp.thr
  const len=Math.floor(c.sampleRate*2.4),ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-t,3.2)*(i<c.sampleRate*0.01?i/(c.sampleRate*0.01):1)}}
  const rev=c.createConvolver();rev.buffer=ir;const wet=c.createGain();wet.gain.value=0.55;rev.connect(wet);wet.connect(master);
  const mk=(dry,send)=>{const gn=c.createGain();gn.gain.value=dry;gn.connect(master);const s=c.createGain();s.gain.value=send;gn.connect(s);s.connect(rev);return gn};
- AU.sfxB=mk(1,0.18);AU.musB=mk(0.6,0.45);AU.ambB=mk(0.8,0.35);
+ AU.sfxB=mk(1,0.18);AU.musB=mk(0.6,0.45);AU.ambB=mk(1.4,0.35);
  const nl=c.sampleRate*2,nb=c.createBuffer(1,nl,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nl;i++)nd[i]=Math.random()*2-1;AU.noise=nb}
 function auInit(){if(!AU.ctx){try{AU.ctx=new(window.AudioContext||window.webkitAudioContext)();auBus()}catch(e){}}if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();if(AU.ctx)musicStart()}
 function env(gn,t,a,d,vol){gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+a);gn.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
@@ -75,6 +75,21 @@ function musicTick(){if(!AU.ctx||!AU.on||!AU.mus||AU.ctx.state!=='running')retur
   if(M.perc==='kick'||M.perc==='both'){if(pos===0||(M.perc==='both'&&pos===4))tone(110,45,0.25,'sine',0.08,dl,AU.musB)}
   if(M.perc==='drip'&&Math.random()<0.15)bell(1400+Math.random()*900,0.3,0.012,dl,AU.musB,2.01);
   AU.nextT+=beat}}
-function musicStart(){if(!AU.timer)AU.timer=setInterval(musicTick,150)}
+// Ambiance sonore par monde : un fond continu (vent, marais, bourdon) + des evenements (oiseaux, grenouilles, grillons, crepitements).
+const AMBS=[{bed:['lowpass',500,.012,.08]},{bed:['lowpass',320,.016,.05]},{bed:['bandpass',800,.02,.13]},{bed:['lowpass',260,.01,.04]},{bed:['lowpass',180,.02,.07]},{bed:['lowpass',140,.012,.03],drone:1}];
+function ambBed(bi){const c=AU.ctx;if(AU.amb){const o=AU.amb;o.g.gain.setTargetAtTime(0.0001,c.currentTime,0.6);setTimeout(()=>{try{o.src.forEach(x=>x.stop())}catch(e){}},3000);AU.amb=null}
+ const A=AMBS[bi];if(!A)return;const t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain(),l=c.createOscillator(),lg=c.createGain(),srcs=[s,l];s.buffer=AU.noise;s.loop=true;f.type=A.bed[0];f.frequency.value=A.bed[1];f.Q.value=A.bed[0]==='bandpass'?1.5:0.7;
+ l.frequency.value=A.bed[3];lg.gain.value=A.bed[1]*0.5;l.connect(lg);lg.connect(f.frequency);gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(A.bed[2],t+2.5);s.connect(f);f.connect(gn);gn.connect(AU.ambB);s.start(t);l.start(t);
+ if(A.drone)[55,55.7,82.4].forEach(fq=>{const o=c.createOscillator(),og=c.createGain();o.frequency.value=fq;og.gain.value=0.025;o.connect(og);og.connect(gn);o.start(t);srcs.push(o)});AU.amb={g:gn,src:srcs}}
+function ambTick(){const c=AU.ctx,bi=AU.bi,R=Math.random;
+ if(bi===0&&R()<.05){const n=2+Math.floor(R()*4),b=2200+R()*1600;for(let i=0;i<n;i++)tone(b,b*(1.2+R()*.3),.06,'sine',.012,i*.09+R()*.02,AU.ambB)}
+ if(bi===1&&R()<.035){const f=70+R()*40,n=3+Math.floor(R()*4);for(let i=0;i<n;i++)tone(f,f*0.9,.05,'square',.012,i*.07,AU.ambB)}
+ if(bi===1&&R()<.03)bell(1500+R()*800,.25,.008,0,AU.ambB,2.01);
+ if(bi===2&&R()<.02)bell(2600+R()*1500,1.2,.006,0,AU.ambB,1.5);
+ if(bi===3&&R()<.08){const f=4200+R()*600;for(let i=0;i<5;i++)tone(f,f,.025,'sine',.006,i*.045,AU.ambB)}
+ if(bi===3&&R()<.006){tone(420,400,.35,'sine',.025,0,AU.ambB);tone(410,380,.5,'sine',.025,.5,AU.ambB)}
+ if(bi===4&&R()<.35){for(let i=0;i<1+Math.floor(R()*3);i++)nz(.012,.03+R()*.03,'highpass',3000,2500,1,R()*.12,AU.ambB)}
+ if(bi===5&&R()<.012)nz(1.4,.02,'bandpass',300+R()*400,900+R()*900,6,0,AU.ambB)}
+function musicStart(){if(!AU.timer)AU.timer=setInterval(()=>{musicTick();if(!AU.ctx||!AU.on||!AU.mus||AU.ctx.state!=='running'){if(AU.amb&&AU.ctx){ambBed(-1);AU.abi=-1}return}if(AU.abi!==AU.bi){AU.abi=AU.bi;ambBed(AU.bi)}ambTick()},150)}
 function toggleMusic(){AU.mus=!AU.mus;localStorage.setItem('sylveMus',AU.mus?'0':'1')}
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
