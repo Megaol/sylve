@@ -7,7 +7,8 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
  await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);
  const res=await p.evaluate(()=>{window.NODAILY=true;const out={},fails=[];
   // Etat de depart commun : joueur avance (record 160, 10 anneaux, portail actif)
-  const base=()=>{S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,best:160,recent:[160],rings:10,portal:1,auto:1,seeds:0});
+  let FULL=0;const full=()=>{const o={sanct:{},ft:{},chB:{}};if(B.sanct)B.sanct.list.forEach(t=>o.sanct[t.key]=t.max);if(B.forest)B.forest.talents.forEach(t=>o.ft[t.key]=t.max);if(B.challenges)B.challenges.list.forEach(c=>o.chB[c.key]=999);return o};
+  const base=()=>{S=fresh(FULL?full():null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,best:160,recent:[160],rings:10,portal:1,auto:1,seeds:0});
    B.seedUpgrades.forEach(u=>S.up[u.key]=Math.min(u.max,8));rebirth();S.title=false};
   // Joue H heures simulees ; abandonne apres k vagues jouees depuis le portail (k=0 : jamais) ;
   // tr : transcende a chaque fin de partie possible (anneaux), sinon on mesure les graines
@@ -22,6 +23,11 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
   for(const tr of [0,1]){const N=avg(0,tr),key=tr?'anneaux':'graines';out[(tr?'trans_':'')+'normal_1h']=N;
    for(const k of [1,3,8,15,16,25]){const E=avg(k,tr);out[(tr?'trans_':'')+'abandon_apres_'+k]=E;
     if(E[key]>Math.max(N[key]*(tr?1.5:1.3),N[key]+(tr?8:200)))fails.push((tr?'anneaux':'graines')+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key]+' en jouant')}}
+  // B2. meme comparaison avec tous les bonus de fin de jeu au maximum (Sanctuaire, Forets, Epreuves)
+  // Note : relancer tous les 15-25 vagues rapporte ~+50 % de graines/h (vagues faciles plus rapides) : borne, toleree jusqu'a x1.6
+  FULL=1;for(const tr of [0,1]){const N=avg(0,tr),key=tr?'anneaux':'graines';out['max_'+(tr?'trans_':'')+'normal_1h']=N;
+   for(const k of [1,8,15,25]){const E=avg(k,tr);out['max_'+(tr?'trans_':'')+'abandon_apres_'+k]=E;
+    if(E[key]>Math.max(N[key]*(tr?1.5:1.6),N[key]+(tr?8:200)))fails.push('bonus max, '+key+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key])}}FULL=0;
   // C. offrandes en boucle avec une sève enorme
   base();S.sap=1e30;let n=0;while(n<5000&&S.sap>=offCost()){S.sap-=offCost();S.off=(S.off||0)+1;S.seeds+=offGain();n++}
   out.offrandes_seve_1e30={achats:n,graines:S.seeds};if(n>=1000)fails.push('offrandes sans limite');
