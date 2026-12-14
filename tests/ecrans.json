@@ -54,14 +54,14 @@
   },
   {
    "ecran": "succes-3",
-   "textes": 33,
+   "textes": 37,
    "hors": [],
    "chevauche": [],
    "erreur": null
   },
   {
    "ecran": "records",
-   "textes": 41,
+   "textes": 44,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -96,20 +96,16 @@
   },
   {
    "ecran": "collection",
-   "textes": 41,
+   "textes": 32,
    "hors": [],
-   "chevauche": [
-    "??? / Touche pour revenir"
-   ],
+   "chevauche": [],
    "erreur": null
   },
   {
    "ecran": "collection-reliques",
-   "textes": 41,
+   "textes": 19,
    "hors": [],
-   "chevauche": [
-    "??? / Touche pour revenir"
-   ],
+   "chevauche": [],
    "erreur": null
   },
   {

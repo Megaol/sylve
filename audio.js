@@ -42,6 +42,7 @@ const SFX={
  bossMarais:()=>{for(let i=0;i<3;i++){tone(150,85,.14,'square',.07,i*.16);nz(.1,.04,'lowpass',500,150,2,i*.16)}},
  bossHiver:()=>{tone(210,70,.7,'sawtooth',.09);nz(1.2,.06,'bandpass',800,2500,3);bell(1300,.8,.03,.1)},
  bossNuit:()=>{tone(620,280,.9,'sine',.06);tone(628,270,.9,'triangle',.05,.06);bell(311,1.2,.03,.2,null,1.41)},
+ bossCoeur:()=>{tone(55,40,1.1,'sawtooth',.1);tone(82,60,.25,'sine',.12,.0);tone(82,60,.25,'sine',.12,.32);nz(.8,.06,'lowpass',400,90,1,.1)},
  bossAurore:()=>{bell(880,1.2,.05,0,null,1.5);bell(1320,1.2,.04,.15,null,1.5);tone(110,55,1,'triangle',.08)},
  shield:()=>{bell(1760,.4,.03,0,null,2.01);nz(.3,.03,'highpass',3000,6000,1)},
  bossAbime:()=>{tone(70,40,1.2,'sawtooth',.1);nz(1.2,.08,'lowpass',300,40,1);bell(1400,.8,.02,.2,null,1.07)},
@@ -64,7 +65,8 @@ const MUS=[
  {bpm:54,root:196,sc:[0,1,3,5,7,8,10],prog:[0,1,5,0],lead:'flute',bass:1,perc:'kick',pad:.016,lv:.03,den:.45},
  {bpm:66,root:174.61,sc:[0,2,3,5,7,8,11],prog:[0,5,4,0],lead:'saw',bass:1,perc:'both',pad:.014,lv:.03,den:.55},
  {bpm:44,root:146.83,sc:[0,1,3,5,6,8,10],prog:[0,6,1,0],lead:'bell2',bass:1,perc:null,pad:.022,lv:.025,den:.35},
- {bpm:72,root:246.94,sc:[0,2,4,6,7,9,11],prog:[0,4,5,3],lead:'bell',bass:1,perc:'shaker',pad:.02,lv:.03,den:.5}];
+ {bpm:72,root:246.94,sc:[0,2,4,6,7,9,11],prog:[0,4,5,3],lead:'bell',bass:1,perc:'shaker',pad:.02,lv:.03,den:.5},
+ {bpm:52,root:130.81,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],lead:'flute',bass:1,perc:'kick',pad:.022,lv:.028,den:.4}];
 function deg(M,d){const n=M.sc.length,o=Math.floor(d/n),k=((d%n)+n)%n;return M.root*Math.pow(2,(M.sc[k]+12*o)/12)}
 function flute(f,dl,d,vol){const c=AU.ctx,t=c.currentTime+dl,o=c.createOscillator(),v=c.createOscillator(),vg=c.createGain(),gn=c.createGain(),lp=c.createBiquadFilter();o.type='sine';o.frequency.value=f;v.frequency.value=5;vg.gain.value=f*0.008;v.connect(vg);vg.connect(o.frequency);
  lp.type='lowpass';lp.frequency.value=f*3;gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+0.09);gn.gain.setValueAtTime(vol,t+d*0.6);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(lp);lp.connect(gn);gn.connect(AU.musB);
@@ -88,7 +90,7 @@ function musicTick(){if(!AU.ctx||!AU.on||!AU.mus||AU.ctx.state!=='running')retur
   if(M.perc==='drip'&&Math.random()<0.15)bell(1400+Math.random()*900,0.3,0.012,dl,AU.musB,2.01);
   AU.nextT+=beat}}
 // Ambiance sonore par monde : un fond continu (vent, marais, bourdon) + des evenements (oiseaux, grenouilles, grillons, crepitements).
-const AMBS=[{bed:['lowpass',500,.012,.08]},{bed:['lowpass',320,.016,.05]},{bed:['bandpass',800,.02,.13]},{bed:['lowpass',260,.01,.04]},{bed:['lowpass',180,.02,.07]},{bed:['lowpass',140,.012,.03],drone:1},{bed:['bandpass',1400,.008,.1]}];
+const AMBS=[{bed:['lowpass',500,.012,.08]},{bed:['lowpass',320,.016,.05]},{bed:['bandpass',800,.02,.13]},{bed:['lowpass',260,.01,.04]},{bed:['lowpass',180,.02,.07]},{bed:['lowpass',140,.012,.03],drone:1},{bed:['bandpass',1400,.008,.1]},{bed:['lowpass',220,.016,.43],drone:1}];
 function ambBed(bi){const c=AU.ctx;if(AU.amb){const o=AU.amb;o.g.gain.setTargetAtTime(0.0001,c.currentTime,0.6);setTimeout(()=>{try{o.src.forEach(x=>x.stop())}catch(e){}},3000);AU.amb=null}
  const A=AMBS[bi];if(!A)return;const t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain(),l=c.createOscillator(),lg=c.createGain(),srcs=[s,l];s.buffer=AU.noise;s.loop=true;f.type=A.bed[0];f.frequency.value=A.bed[1];f.Q.value=A.bed[0]==='bandpass'?1.5:0.7;
  l.frequency.value=A.bed[3];lg.gain.value=A.bed[1]*0.5;l.connect(lg);lg.connect(f.frequency);gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(A.bed[2],t+2.5);s.connect(f);f.connect(gn);gn.connect(AU.ambB);s.start(t);l.start(t);
