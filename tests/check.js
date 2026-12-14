@@ -17,6 +17,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    const st=stage(),n=B.stages[st].slots;
    for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);
      if(ok.length){const used=S.guards.map(g=>g.type);const k=ok.find(k=>!used.includes(k))||ok[ok.length-1];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1,cd:0})}}
+   if(typeof autoOk=="function"&&autoOk())S.auto=1;
    const up=S.guards.filter(u=>u.lv<5).map(u=>({u,c:Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1))})).sort((a,b)=>a.c-b.c)[0];
    if(up&&S.sap>=up.c){S.sap-=up.c;up.u.lv++}
    if(B.growth){for(let n=0;n<8;n++){const o=B.growth.filter(q=>grL(q.key)<q.max).map(q=>({q,c:grCost(q)})).sort((a,b)=>a.c-b.c)[0];if(!o||S.sap<o.c||(S.guards.some(u=>u.lv<5)&&n==0&&S.sap<o.c*3))break;S.sap-=o.c;S.gr[o.q.key]=grL(o.q.key)+1;if(o.q.key==='hp'){const a=S.maxhp/(1+o.q.per*(grL('hp')-1))*o.q.per;S.maxhp+=a;S.hp+=a}}}
