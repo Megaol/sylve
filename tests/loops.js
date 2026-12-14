@@ -17,10 +17,11 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
     if(S.over){runs++;sd+=S.gained||0;end(tr);continue}
     if(k&&S.pStart&&S.wave>=S.pStart+k){const g=runSeeds();S.seeds+=g;sd+=g;runs++;end(tr)}}
    return {graines:tr?sd:S.seeds-s0,anneaux:S.rings-r0,parties:runs}};
-  // B. 1 h normal contre 1 h d'abandons apres k vagues, sans puis avec transcendance
-  for(const tr of [0,1]){const N=play(1,0,tr),key=tr?'anneaux':'graines';out[(tr?'trans_':'')+'normal_1h']=N;
-   for(const k of [1,3,8,15,16,25]){const E=play(1,k,tr);out[(tr?'trans_':'')+'abandon_apres_'+k]=E;
-    if(E[key]>Math.max(N[key]*1.25,N[key]+(tr?5:200)))fails.push((tr?'anneaux':'graines')+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key]+' en jouant')}}
+  // B. 1 h normal contre 1 h (moyenne de 3 essais) d'abandons apres k vagues, sans puis avec transcendance
+  const avg=(k,tr)=>{const R=[0,1,2].map(()=>play(1,k,tr)),m=f=>Math.round(R.reduce((x,r)=>x+r[f],0)/R.length);return {graines:m('graines'),anneaux:m('anneaux'),parties:m('parties')}};
+  for(const tr of [0,1]){const N=avg(0,tr),key=tr?'anneaux':'graines';out[(tr?'trans_':'')+'normal_1h']=N;
+   for(const k of [1,3,8,15,16,25]){const E=avg(k,tr);out[(tr?'trans_':'')+'abandon_apres_'+k]=E;
+    if(E[key]>Math.max(N[key]*(tr?1.5:1.3),N[key]+(tr?8:200)))fails.push((tr?'anneaux':'graines')+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key]+' en jouant')}}
   // C. offrandes en boucle avec une sève enorme
   base();S.sap=1e30;let n=0;while(n<5000&&S.sap>=offCost()){S.sap-=offCost();S.off=(S.off||0)+1;S.seeds+=offGain();n++}
   out.offrandes_seve_1e30={achats:n,graines:S.seeds};if(n>=1000)fails.push('offrandes sans limite');

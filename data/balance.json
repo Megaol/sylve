@@ -605,7 +605,7 @@
   {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6}
  ],
  "seedGain": 1.3,
- "build": 106,
+ "build": 107,
  "biomes": [
   {
    "name": "Foret",
@@ -1202,5 +1202,23 @@
    {"key": "or", "name": "Pollen dore", "desc": "+#% monstres dores", "per": 0.25, "cost": 8, "min": 5, "max": 8},
    {"key": "elite", "name": "Trophees d'elite", "desc": "+1 graine par elite vaincue (niv.)", "per": 1, "cost": 10, "min": 6, "max": 10}
   ]
- }
+ },
+ "sanct": {"from": 50, "list": [
+  {"key": "autel", "name": "Autel des racines", "desc": "+# % degats des gardiens", "per": 0.05, "base": 50000, "growth": 1.9, "max": 30},
+  {"key": "source", "name": "Source vive", "desc": "+# % seve gagnee", "per": 0.05, "base": 60000, "growth": 1.9, "max": 30},
+  {"key": "grenier", "name": "Grenier", "desc": "+# % graines gagnees", "per": 0.03, "base": 150000, "growth": 2.2, "max": 20},
+  {"key": "rempart", "name": "Rempart d'ecorce", "desc": "+# % PV de l'arbre", "per": 0.05, "base": 40000, "growth": 1.9, "max": 20},
+  {"key": "cloche", "name": "Cloche du soir", "desc": "+# % gains hors-ligne", "per": 0.1, "base": 200000, "growth": 2.3, "max": 10}
+ ]},
+ "forest": {"from": 100, "ringsDiv": 4, "bestStep": 10, "branches": ["Attaque", "Economie", "Automatisation"], "talents": [
+  {"key": "force_f", "b": 0, "name": "Seve ancienne", "desc": "+#% degats", "per": 0.2, "max": 10, "base": 2},
+  {"key": "boss_f", "b": 0, "name": "Chasseur", "desc": "+#% sur les boss", "per": 0.2, "max": 5, "base": 3},
+  {"key": "ecorce_f", "b": 0, "name": "Vieille ecorce", "desc": "+#% PV arbre", "per": 0.1, "max": 5, "base": 3},
+  {"key": "sap_f", "b": 1, "name": "Humus", "desc": "+#% seve", "per": 0.2, "max": 10, "base": 2},
+  {"key": "seeds_f", "b": 1, "name": "Semis", "desc": "+#% graines", "per": 0.15, "max": 10, "base": 2},
+  {"key": "rings_f", "b": 1, "name": "Cernes", "desc": "+#% anneaux", "per": 0.1, "max": 10, "base": 3},
+  {"key": "auto_evo", "b": 2, "name": "Mue", "desc": "Evolution auto", "per": 1, "max": 1, "base": 4},
+  {"key": "auto_off", "b": 2, "name": "Offrande", "desc": "Offrandes auto", "per": 1, "max": 1, "base": 4},
+  {"key": "auto_sanct", "b": 2, "name": "Batisseur", "desc": "Sanctuaire auto", "per": 1, "max": 1, "base": 6}
+ ]}
 }
