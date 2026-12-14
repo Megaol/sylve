@@ -613,7 +613,7 @@
   {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6}
  ],
  "seedGain": 1.3,
- "build": 141,
+ "build": 142,
  "biomes": [
   {
    "name": "Foret",
@@ -762,6 +762,7 @@
  },
  "evolution": {
   "costMul": 8,
+  "awaken": {"lv": 15, "minBest": 100, "costMul": 6, "paths": {"archer": {"name": "Archer d'aurore", "desc": "degats x1.6, portee +15%", "damage": 1.6, "range": 1.15}, "luciole": {"name": "Etoile filante", "desc": "zone +40%, degats x1.4", "aoe": 1.4, "damage": 1.4}, "ronce": {"name": "Ronce millenaire", "desc": "degats x1.8", "damage": 1.8}, "abeille": {"name": "Reine des abeilles", "desc": "cadence +40%, degats x1.2", "rate": 0.71, "damage": 1.2}, "chouette": {"name": "Hibou des neiges", "desc": "degats x1.6, portee +15%", "damage": 1.6, "range": 1.15}, "fee": {"name": "Fee d'aurore", "desc": "aura x1.5", "support": 1.5, "heal": 1.5}, "givre": {"name": "Coeur de glace", "desc": "ralenti plus fort, degats x1.5", "slow": 0.8, "damage": 1.5}, "herisson": {"name": "Herisson titan", "desc": "1 cible de plus, degats x1.4", "multi": 1.2, "damage": 1.4}, "morille": {"name": "Morille royale", "desc": "poison x1.5, degats x1.3", "poison": 1.5, "damage": 1.3}, "saule": {"name": "Saule eternel", "desc": "soin x1.6, zone +20%", "heal": 1.6, "range": 1.2}, "renard": {"name": "Renard aux neuf queues", "desc": "vol de seve x1.5, cadence +20%", "steal": 1.5, "rate": 0.83}}},
   "paths": {
    "archer": [
     {

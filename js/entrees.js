@@ -52,7 +52,7 @@ function tap(e){
   S.confirm=false;const u=B.seedUpgrades.find(q=>q.key===hit.id),c=upCost(u);
   if(S.seeds>=c&&S.up[u.key]<u.max){S.seeds-=c;S.up[u.key]++;sfx('up');save()}
   return}
- if(S.evo!=null){const u=S.guards.find(q=>q.slot==S.evo);S.evo=null;if(u&&y>530&&y<604){const k=x<180?0:1,c=evoCost();if(S.sap>=c&&u.evo==null){S.sap-=c;u.evo=k;S.evoSeen[u.type+'_'+k]=1;sfx('up');burst(slotPos(u.slot).x,slotPos(u.slot).y,'#f2d649',20);toast(B.evolution.paths[u.type][k].name+' !');save()}else if(u.evo==null)toast('Il faut '+fmtI(c)+' seve')}return}
+ if(S.evo!=null){const u=S.guards.find(q=>q.slot==S.evo);S.evo=null;if(u&&u.evo!=null&&!u.aw&&y>530&&y<604){const c=awCost(u),A=awT(u.type);if(S.sap>=c){S.sap-=c;u.aw=1;S.evoSeen[u.type+'_aw']=1;S.stats.awak=(S.stats.awak||0)+1;sfx('bossKill');const p=slotPos(u.slot);burst(p.x,p.y,'#ffe680',40);FX.push({k:'ring',x:p.x,y:p.y,r:8,R:60,c:'#ffe680',t:0,T:0.6});toast('Eveil : '+A.name+' !');save()}else toast('Il faut '+fmtN(c)+' seve');return}if(u&&y>530&&y<604){const k=x<180?0:1,c=evoCost();if(S.sap>=c&&u.evo==null){S.sap-=c;u.evo=k;S.evoSeen[u.type+'_'+k]=1;sfx('up');burst(slotPos(u.slot).x,slotPos(u.slot).y,'#f2d649',20);toast(B.evolution.paths[u.type][k].name+' !');save()}else if(u.evo==null)toast('Il faut '+fmtI(c)+' seve')}return}
  if(!S.menu&&!S.over&&S.tutDone&&x<214&&y>64&&y<(S.qOpen?166:88)){S.qOpen=!S.qOpen;return}
  if(!S.menu&&x>232&&x<354&&y<38){S.menu=true;S.pick=null;return}
  if(S.grow&&B.offering&&y>506&&y<531&&x>320){const L=offList();S.offK=L[(L.indexOf(offK())+1)%L.length];toast('Offrande : '+offTxt(S.offK));sfx('ui');return}
@@ -67,7 +67,7 @@ function tap(e){
  for(let i=0;i<B.stages[st].slots;i++){const p=slotPos(i);if(Math.abs(x-p.x)<18&&Math.abs(y-p.y)<18){hit=true;
   const u=S.guards.find(q=>q.slot==i);
   if(!u){S.pick=S.pick===i?null:i;S.prev=null}
-  else{const c=guCost(u);if(u.lv>=5&&u.evo==null&&B.evolution){if((S.best||0)>=B.evolution.minBest)S.evo=i;else toast('Evolution debloquee au record vague '+B.evolution.minBest)}else if(u.lv<5||(u.evo!=null&&u.lv<lvMax())){if(S.sap>=c){S.sap-=c;u.lv++;qEv('up');sfx('up');if(u.lv>5){const p=slotPos(u.slot);S.texts.push({x:p.x,y:p.y-22,t:1.2,s:'niv '+u.lv})}}else if(u.lv>=5)toast('Niveau '+(u.lv+1)+' : '+fmtN(c)+' seve')}else if(u.lv>=lvMax())toast(u.lv<(B.lvPost2?B.lvPost2.max:0)?'Niveaux 26 a '+B.lvPost2.max+' au record vague '+B.lvPost2.from:'Niveau maximum');S.pick=null}
+  else{const c=guCost(u);if(u.lv>=5&&u.evo==null&&B.evolution){if((S.best||0)>=B.evolution.minBest)S.evo=i;else toast('Evolution debloquee au record vague '+B.evolution.minBest)}else if(u.evo!=null&&!u.aw&&awOk()&&awT(u.type)&&u.lv>=B.evolution.awaken.lv){S.evo=i}else if(u.lv<5||(u.evo!=null&&u.lv<lvMax())){if(S.sap>=c){S.sap-=c;u.lv++;qEv('up');sfx('up');if(u.lv>5){const p=slotPos(u.slot);S.texts.push({x:p.x,y:p.y-22,t:1.2,s:'niv '+u.lv})}}else if(u.lv>=5)toast('Niveau '+(u.lv+1)+' : '+fmtN(c)+' seve')}else if(u.lv>=lvMax())toast(u.lv<(B.lvPost2?B.lvPost2.max:0)?'Niveaux 26 a '+B.lvPost2.max+' au record vague '+B.lvPost2.from:'Niveau maximum');S.pick=null}
   break}}
  if(!hit&&y<540)S.pick=null;
 }
