@@ -24,4 +24,8 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Monde 6 Abime (v0.45, vague 100) : sol noir aux fissures bleues, arbre bleu, musique, poussiere aspiree vers l'arbre, Larve du neant (se divise en 2 ombres), boss Devoreur (mange les monstres proches pour grossir).
 - [x] 8e gardien Herisson (v0.46) : debloque au 1er Anneau (stade Pousse), pique les 3 monstres les plus proches et peut les etourdir ; evolutions Porc-epic d'acier (5 cibles) et Herisson de braise (etourdit plus).
 - [x] Animations dessinees a la main (v0.47) : 2e image a la main pour archer (pas), loup (course), Reine Crapaud (bouche), Devoreur (machoire), Spectre (traine) ; Phenix bat des ailes. Mecanisme : cle_f2 dans PXS, sinon image calculee.
+- [ ] Talents d'Anneaux, 2e rangee : la sim 24 h donne 160 Anneaux et tous les talents presque au max -> ajouter 4-5 talents plus chers (ex. 2e evolution par gardien, +1 socle, vitesse x3, boss donnent +1 graine).
+- [ ] Petites bulles d'aide la 1re fois qu'une fonction se debloque (Anneaux, Collection, evolutions, Herisson) pour que le joueur les remarque.
+- [ ] Defi de la semaine : regle plus dure + recompense (relique garantie ou Anneau) une fois par semaine.
+- [ ] Fin de jeu : la sim atteint la vague 100 vers 23 h de jeu ; verifier le rythme 50 -> 100 et ajouter un palier/recompense tous les 25 vagues.
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
