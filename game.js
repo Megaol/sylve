@@ -1,12 +1,12 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=29,VERSION='0.29';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=30,VERSION='0.30';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
 const UP0=()=>({dmg:0,sap:0,start:0,hp:0,crit:0,haste:0,seedb:0});
 function fresh(p){p=p||{};const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp;return{sap:20+15*up.start,total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
- seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,t:Date.now()}}
+ seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,t:Date.now()}}
 let TOAST={s:'',until:0};function toast(s){TOAST={s,until:performance.now()+3500}}
 function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:0}
 function checkAch(){B.achievements.forEach(a=>{if(!S.ach[a.id]&&achVal(a)>=a.val){S.ach[a.id]=1;S.seeds+=a.seeds;toast('Succes : '+a.label+' (+'+a.seeds+' graine'+(a.seeds>1?'s':'')+')');sfx('up')}})}
@@ -27,6 +27,12 @@ function daily(){if(window.NODAILY||!B.daily)return null;const k=dayKey();if(!S.
  S.daily={day:k,mod:h%B.daily.mods.length,target:Math.max(B.daily.minTarget,Math.round((S.best||0)*B.daily.targetFrac)),done:false,streak:o.streak||0,last:o.last||''}}return S.daily}
 function dmod(f){const d=daily();return d?(B.daily.mods[d.mod][f]||1):1}
 function dailyCheck(){const d=daily();if(!d||d.done||S.wave<d.target)return;d.streak=d.last===dayKey(-1)?d.streak+1:1;d.last=d.day;d.done=true;const r=B.daily.baseReward+Math.min(d.streak,B.daily.streakCap);S.seeds+=r;toast('Defi du jour reussi ! +'+r+' graines (serie '+d.streak+')');S.texts.push({x:180,y:150,t:3,s:'DEFI REUSSI'});sfx('up');save()}
+function newQuest(){const Q=B.quests,b=S.best||0,ty=['kill','wave','up','place'];if(b>=10)ty.push('boss');const have=(S.quests||[]).filter(q=>q).map(q=>q.t),free=ty.filter(x=>!have.includes(x)),pool=free.length?free:ty,t=pool[Math.floor(Math.random()*pool.length)];
+ const n=t=='kill'?Q.killBase+Q.killPerBest*b:t=='wave'?Math.max(5,b-2+Math.floor(Math.random()*5)):t=='up'?Q.upBase+Math.floor(b/8):t=='place'?Q.placeBase:1+Math.floor(b/30);
+ return{t,n,p:0,r:Q.rewardBase+Math.floor(b/Q.rewardPerBest)}}
+function quests(){if(!B.quests)return[];if(!Array.isArray(S.quests))S.quests=[];while(S.quests.length<B.quests.active)S.quests.push(newQuest());return S.quests}
+function qText(q){return(q.t=='kill'?'Vaincre '+q.n+' monstres':q.t=='wave'?'Atteindre la vague '+q.n:q.t=='up'?'Ameliorer '+q.n+' fois':q.t=='place'?'Poser '+q.n+' gardiens':'Vaincre '+q.n+' boss')}
+function qEv(t,v){const qs=quests();qs.forEach((q,i)=>{if(q.t!==t)return;q.p=t=='wave'?Math.max(q.p,v):q.p+1;if(q.p>=q.n){S.seeds+=q.r;toast('Quete : '+qText(q)+' (+'+q.r+' graines)');sfx('up');qs[i]=null;qs[i]=newQuest()}})}
 function dmgM(){return Math.pow(B.seedUpgrades[0].mult,S.up.dmg)*ringM()*dmod('dmgMul')}
 function sapM(){return Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()*dmod('sapMul')}
 function seedGainN(w){return Math.max(0,Math.floor((w-2)*B.seedGain*(1+0.1*S.up.seedb)))}
@@ -46,7 +52,7 @@ function sanitize(){const num=(o,k,d)=>{if(typeof o[k]!=='number'||!isFinite(o[k
 function save(){try{S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 function pickType(bi){const bm=B.biomes[bi],ok=Object.entries(B.monsters).filter(([k,m])=>!m.boss&&S.wave>=m.from&&(m.minBiome||0)<=bi);const wt=([k,m])=>m.weight*((bm.weights&&bm.weights[k]!=null)?bm.weights[k]:1);
  let w=ok.reduce((a,e)=>a+wt(e),0),r=Math.random()*w;for(const e of ok){r-=wt(e);if(r<=0)return e[0]}return ok[0][0]}
-function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
+function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
  if(bi!==biomeIdx(S.wave-1)){toast('Nouveau monde : '+bm.name);S.texts.push({x:180,y:140,t:3,s:bm.name.toUpperCase()})}
  const n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt=S.wave%B.bossEvery==0?Math.ceil(n/2):n;
  for(let i=0;i<cnt;i++){const a=Math.random()*6.283,d=260+Math.random()*60,k=pickType(bi),t=B.monsters[k];
@@ -67,7 +73,7 @@ function update(dt){
   else{best.hp-=dmg;S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color});sfx('shoot')}});
  S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);
   if(d<26){S.hp-=T.damage;m.hp=-1;m.hit=1;sfx('hurt');burst(CX,CY-20,'#e04040',10);SHAKE=m.k=='boss'?0.5:0.25;FLASH=0.5}else{const sp=T.speed*(m.sm||1)*(m.slow>0?(m.slowF||0.5):1);m.x+=(CX-m.x)/d*sp*dt;m.y+=(CY-m.y)/d*sp*dt}});
- S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*sapM();S.sap+=s;S.total+=s;S.stats.kills++;sfx('kill');burst(m.x,m.y,B.monsters[m.k].color,m.k=='boss'?30:7);if(m.k=='boss'){S.stats.bosses++;const bs=Math.max(1,Math.round(B.bossSeeds*(1+0.1*S.up.seedb)));S.seeds+=bs;S.texts.push({x:m.x,y:m.y,t:2,s:'+'+bs+' graines'});sfx('up')}}return false}return true});
+ S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*sapM();S.sap+=s;S.total+=s;S.stats.kills++;qEv('kill');sfx('kill');burst(m.x,m.y,B.monsters[m.k].color,m.k=='boss'?30:7);if(m.k=='boss'){S.stats.bosses++;qEv('boss');const bs=Math.max(1,Math.round(B.bossSeeds*(1+0.1*S.up.seedb)));S.seeds+=bs;S.texts.push({x:m.x,y:m.y,t:2,s:'+'+bs+' graines'});sfx('up')}}return false}return true});
  S.texts.forEach(s=>{s.t-=dt;s.y-=12*dt});S.texts=S.texts.filter(s=>s.t>0);S.shots.forEach(s=>s.t-=dt);S.shots=S.shots.filter(s=>s.t>0);
  if(S.hp<=0){S.over=true;S.gained=Math.max(1,seedGainN(S.wave));S.seeds+=S.gained;S.confirm=false;sfx('over');save()}
 }
@@ -90,7 +96,8 @@ function draw(){
  g.fillStyle='#fff';g.font='16px monospace';
  g.fillText('Seve: '+Math.floor(S.sap),12,24);g.fillText(B.stages[st].name+' - vague '+S.wave+' ('+B.biomes[bi].name+')',12,46);
  g.fillStyle='rgba(0,0,0,.35)';g.fillRect(236,6,114,24);g.strokeStyle='#e8d9a0';g.strokeRect(236,6,114,24);g.fillStyle='#f2d649';g.textAlign='right';g.fillText('Graines: '+S.seeds,344,24);g.textAlign='left';g.fillStyle='#fff';
- g.fillStyle='#400';g.fillRect(12,56,336,8);g.fillStyle='#e04040';g.fillRect(12,56,336*Math.max(0,S.hp/S.maxhp),8);{const d=S.tutDone&&daily();if(d){const M=B.daily.mods[d.mod];g.font='10px monospace';g.fillStyle=d.done?'#8cc76a':'#f2d649';g.fillText(d.done?'Defi du jour reussi ! Serie : '+d.streak+' j':'Defi : vague '+d.target+' ('+M.name+' : '+M.desc+')',12,76)}}
+ g.fillStyle='#400';g.fillRect(12,56,336,8);g.fillStyle='#e04040';g.fillRect(12,56,336*Math.max(0,S.hp/S.maxhp),8);{const d=S.tutDone&&daily();if(d){const M=B.daily.mods[d.mod];g.font='10px monospace';g.fillStyle=d.done?'#8cc76a':'#f2d649';g.fillText(d.done?'Defi du jour reussi ! Serie : '+d.streak+' j':'Defi : vague '+d.target+' ('+M.name+' : '+M.desc+')',12,76)}
+ if(S.tutDone&&!S.over&&!S.menu){const qs=quests();g.fillStyle='rgba(20,14,28,.55)';g.fillRect(8,82,200,qs.length*12+6);g.font='9px monospace';qs.forEach((q,i)=>{const w=Math.min(1,q.p/q.n);g.fillStyle='#3a2a20';g.fillRect(12,88+i*12,30,6);g.fillStyle='#8cc76a';g.fillRect(12,88+i*12,30*w,6);g.fillStyle='#eee';g.fillText(qText(q)+' '+Math.min(q.p,q.n)+'/'+q.n+' +'+q.r+'g',46,94+i*12)})}}
  if(S.pick!==null){Object.values(B.guardians).forEach((G,i)=>{const b=btn(i),lk=stage()<G.unlock;g.fillStyle=lk?'#333':S.sap>=G.cost?G.color:'#555';g.fillRect(b.x,b.y,b.w,b.h);
   g.fillStyle=lk?'#888':'#fff';g.font='11px monospace';g.fillText(G.label,b.x+4,b.y+14);g.fillText(lk?B.stages[G.unlock].name.slice(0,10):G.cost+' seve',b.x+4,b.y+29)})}
  else{g.fillStyle='#e8d9a0';g.font='13px monospace';g.fillText('Touche une dalle: poser / ameliorer',12,H-38)}
@@ -181,12 +188,12 @@ function tap(e){
   return}
  if(!S.menu&&x>236&&x<350&&y<32){S.menu=true;S.pick=null;return}
  if(S.pick!==null){Object.keys(B.guardians).forEach((k,i)=>{const b=btn(i),G=B.guardians[k];
-  if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h&&S.sap>=G.cost&&stage()>=G.unlock){S.sap-=G.cost;S.guards.push({slot:S.pick,type:k,lv:1,cd:0});S.pick=null;sfx('place')}});}
+  if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h&&S.sap>=G.cost&&stage()>=G.unlock){S.sap-=G.cost;S.guards.push({slot:S.pick,type:k,lv:1,cd:0});qEv('place');S.pick=null;sfx('place')}});}
  const st=stage();let hit=false;
  for(let i=0;i<B.stages[st].slots;i++){const p=slotPos(i);if(Math.abs(x-p.x)<18&&Math.abs(y-p.y)<18){hit=true;
   const u=S.guards.find(q=>q.slot==i);
   if(!u){S.pick=S.pick===i?null:i}
-  else{const c=Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1));if(S.sap>=c&&u.lv<5){S.sap-=c;u.lv++;sfx('up')}S.pick=null}
+  else{const c=Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1));if(S.sap>=c&&u.lv<5){S.sap-=c;u.lv++;qEv('up');sfx('up')}S.pick=null}
   break}}
  if(!hit&&y<540)S.pick=null;
 }
