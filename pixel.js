@@ -15,6 +15,7 @@ function frame2(r,k){const h=r.length,w=r[0].length,B='.'.repeat(w);
  const c=Math.floor(h*0.45);return [B].concat(r.slice(0,c),r.slice(c+1))}
 for(const k in PXS)if(SPR[k]&&k!=='slot'&&!/^t\d$/.test(k)&&!/_f2$/.test(k))SPR[k].f2=PXS[k+'_f2']?build(PXS[k+'_f2']):build(frame2(PXS[k],k));
 const TR=LEAF.map((_,b)=>[0,1,2,3,4].map(n=>build(PXS['t'+n],LEAF[b])));
+window.treeImg=(b,s)=>TR[b||0][Math.min(s,4)];
 drawTree=function(g,cx,cy,st,bi){const t=TR[bi||0][Math.min(st,4)];shadow(g,cx+3,cy+9,t.width*0.42,t.height*0.06+3);g.drawImage(t,Math.round(cx-t.width/2),Math.round(cy+11-t.height))};
 const GB=[{b:['#4f8c44','#4b8641','#538f47'],t:'#3c7238',l:'#6aa652',D:['#a8744a','#9a6a42','#b07c50'],e:'#6a4430',fl:['#f4ecd8','#f2d649','#f0a8c0']},
  {b:['#4a6a40','#46653c','#4e6e44'],t:'#34502f',l:'#66844c',D:['#5f5a3c','#575236','#686244'],e:'#3a3626',fl:['#8ccbf0','#b8e08a','#d8f4ff']},

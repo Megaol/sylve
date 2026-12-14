@@ -14,7 +14,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
 - [x] Animations 2 images (v0.38) : 2e image calculee depuis le dessin (ailes qui battent pour luciole/abeille/fee/chauve-souris, accroupi pour les autres). Ameliorable a la main.
 - [x] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
-- [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
+- [x] Evenement d'hiver (v0.57, decembre au 7 janvier) : neige, guirlandes et etoile sur l'arbre, bonnets sur les monstres, cadeau (+3 graines) sur chaque boss, succes Esprit de l'hiver, annonce sur l'ecran titre. window.EVENT force on/off pour tester.
 - [x] Ecran Collection (v0.41) : bestiaire (silhouettes + nombre tues), 14 formes evoluees, 10 reliques. Bouton Collection dans le menu.
 - [x] Talents d'Anneaux (v0.39) : 5 talents permanents (degats, graines, seve de depart, hors-ligne, reliques) achetes avec les Anneaux, sans baisser leur bonus. Bouton 'Anneaux' dans le menu.
 - [x] Boss uniques par monde (v0.40) : Souche maudite (Foret), Reine Crapaud (appelle des crapauds), Yeti de givre (cuirasse, insensible au ralenti), Spectre (intangible par moments), Phenix de cendre (vole, renait une fois).
