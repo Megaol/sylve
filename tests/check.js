@@ -21,7 +21,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    if(up&&S.sap>=up.c){S.sap-=up.c;up.u.lv++}
    if(B.evolution){const e=S.guards.find(u=>u.lv>=5&&u.evo==null);if(e&&S.best>=B.evolution.minBest&&S.sap>=evoCost()){S.sap-=evoCost();e.evo=Math.random()<.5?0:1}}};
   for(let s=0;s<steps;s++){t+=dt;if(s%20==0)act();update(dt);for(const w of [5,10,15,20,25,30,40,50,60,75,100])if(S.wave>=w&&!(w in firsts))firsts[w]=Math.round(t/60)}
-  return {evolues:S.guards.filter(u=>u.evo!=null).length,heures:H,minutes_pour_atteindre_vague:firsts,parties:runs.length,vagues_par_partie:runs.slice(0,30),vague_actuelle:S.wave,graines:S.seeds,anneaux:S.rings,ERR};
+  return {reliques:(S.relics||[]).length,evolues:S.guards.filter(u=>u.evo!=null).length,heures:H,minutes_pour_atteindre_vague:firsts,parties:runs.length,vagues_par_partie:runs.slice(0,30),vague_actuelle:S.wave,graines:S.seeds,anneaux:S.rings,ERR};
  },HOURS);
  await b.close();srv.close();
  const fail=errs.length||smoke.ERR||smoke.out.some(x=>x!=='ok')||sim.ERR;
