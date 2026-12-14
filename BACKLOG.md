@@ -46,6 +46,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.68 Retours Corentin : couts (niv 5+, croissance, offrande, herbier) ne montent plus avec l amelioration Seve (costM), soin de la Fee +50%/niv, menu Graines allege (Options a part, fond opaque), Fiches des gardiens dans la Collection, synergies expliquees. Bug corrige : Collection plantait (v0.67).
 - [x] v0.69 Textes nets : canvas haute definition (x2/x3 selon l ecran), police pixel Tiny5 (OFL), ombre portee sur les textes clairs.
 - [x] v0.70 DA des boutons : relief pixel (contour, reflet, ombre, coins coupes) via pbtn(), icones des gardiens dans le choix.
+- [x] v0.71 DA des menus : fonds texturés avec cadre bois et coins feuilles (pbg), bandeaux de titre (pbanner), panneaux bois pour astuces, messages et croissance (ppanel).
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
