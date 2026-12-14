@@ -19,7 +19,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Talents d'Anneaux (v0.39) : 5 talents permanents (degats, graines, seve de depart, hors-ligne, reliques) achetes avec les Anneaux, sans baisser leur bonus. Bouton 'Anneaux' dans le menu.
 - [x] Boss uniques par monde (v0.40) : Souche maudite (Foret), Reine Crapaud (appelle des crapauds), Yeti de givre (cuirasse, insensible au ralenti), Spectre (intangible par moments), Phenix de cendre (vole, renait une fois).
 - [x] Bilan de fin de partie (v0.42) : vague, duree, monstres, boss, graines, degats par gardien en barres + conseil automatique.
-- [ ] Succes de collection : nouveaux succes lies au contenu recent (bestiaire complet, 5 boss differents, 3 talents d'Anneaux au max, 10 reliques) avec recompense en graines.
+- [x] Succes de collection (v0.43) : Naturaliste, Chasseur de legendes, Anneaux de maitre, Gardien des reliques, Toutes les formes. Ecran Succes compact (20 lignes) avec progression.
 - [ ] Sons propres aux boss (cri a l'arrivee, son de capacite : invocation, intangible, renaissance) dans audio.js.
 - [ ] Monde 6 apres la vague 100 (nouveau sol, arbre, monstres) pour prolonger la fin de jeu.
 - [ ] 8e gardien debloque par les Anneaux (ex. Herisson : renvoie une partie des degats ou etourdit), dessine a la main.

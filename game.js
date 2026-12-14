@@ -1,6 +1,6 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=42,VERSION='0.42';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=43,VERSION='0.43';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
@@ -9,7 +9,7 @@ const UP0=()=>({dmg:0,sap:0,start:0,hp:0,crit:0,haste:0,seedb:0});
 function fresh(p){p=p||{};const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp+relSum('hp',p.relics);return{sap:Math.round((20+15*up.start)*(1+rtV('pousse',p))),total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
  seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],rt:p.rt||{},seen:p.seen||{},run:{dmg:{},k:0,b:0,t:0,sap:0},evoSeen:p.evoSeen||{},t:Date.now()}}
 let TOAST={s:'',until:0},LORE=null;function toast(s){TOAST={s,until:performance.now()+3500}}
-function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:0}
+function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:a.type=='bestiary'?Object.keys(S.seen||{}).length:a.type=='bossTypes'?Object.keys(S.seen||{}).filter(k=>B.monsters[k]&&B.monsters[k].boss&&S.seen[k]>0).length:a.type=='rtMax'?(B.ringTalents||[]).filter(t=>rtL(t.key)>=t.max).length:a.type=='relics'?(S.relics||[]).length:a.type=='evo'?Object.keys(S.evoSeen||{}).length:0}
 function checkAch(){B.achievements.forEach(a=>{if(!S.ach[a.id]&&achVal(a)>=a.val){S.ach[a.id]=1;S.seeds+=a.seeds;toast('Succes : '+a.label+' (+'+a.seeds+' graine'+(a.seeds>1?'s':'')+')');sfx('up')}})}
 const TUT=[["Touche une dalle de pierre vide","puis choisis un gardien (15 seve)."],["Touche un gardien pour l'ameliorer,","ou pose-en un deuxieme."],["Les monstres tues donnent de la seve :","elle fait grandir l'arbre."],["Si l'arbre tombe, tes graines (en haut","a droite) te rendent plus fort."]];
 function tutStep(dt){if(S.tutDone)return;const t=S.tut||0;
@@ -168,12 +168,12 @@ function menuRects(){const r=[];B.seedUpgrades.forEach((u,i)=>r.push({id:u.key,x
  r.push({id:'main',x:60,y:392,w:240,h:38});if(transGain()>0)r.push({id:'trans',x:60,y:434,w:240,h:30});if(!S.over)r.push({id:'close',x:60,y:468,w:240,h:26});
  if(S.rings>0)r.push({id:'ach',x:20,y:498,w:100,h:26},{id:'col',x:130,y:498,w:100,h:26},{id:'rt',x:240,y:498,w:100,h:26});else r.push({id:'ach',x:60,y:498,w:116,h:26},{id:'col',x:184,y:498,w:116,h:26});r.push({id:'exp',x:20,y:528,w:150,h:26});r.push({id:'imp',x:190,y:528,w:150,h:26});r.push({id:'reset',x:90,y:564,w:180,h:28});return r}
 function drawAch(){
- g.fillStyle='rgba(0,0,0,.88)';g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#fff';g.font='bold 20px monospace';g.fillText('Succes',180,36);
+ g.fillStyle='#0e0e12';g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#fff';g.font='bold 20px monospace';g.fillText('Succes',180,36);
  const st=S.stats;g.font='11px monospace';g.fillStyle='#cfd8e8';g.fillText('Monstres '+st.kills+'  Boss '+st.bosses+'  Renaiss. '+st.rebirths+'  Anneaux '+S.rings,180,58);
  g.fillText('Meilleure vague '+S.best+'  Temps '+Math.floor(st.time/60)+' min',180,74);g.textAlign='left';
- B.achievements.forEach((a,i)=>{const y=90+i*34,done=S.ach[a.id];g.fillStyle=done?'#2a5a34':'#2a2a2a';g.fillRect(16,y,328,31);
-  g.fillStyle=done?'#9fe8a8':'#aaa';g.font='bold 12px monospace';g.fillText((done?'[x] ':'[ ] ')+a.label,24,y+13);g.font='11px monospace';g.fillStyle=done?'#cfe8d4':'#888';g.fillText(a.desc,24,y+26);
-  g.textAlign='right';g.fillStyle='#f2d649';g.fillText('+'+a.seeds,336,y+13);g.textAlign='left'});
+ const n=B.achievements.length,rh=Math.min(34,Math.floor((H-112)/n)),big=rh>=32;B.achievements.forEach((a,i)=>{const y=86+i*rh,done=S.ach[a.id];g.fillStyle=done?'#2a5a34':'#2a2a2a';g.fillRect(16,y,328,rh-3);
+  g.fillStyle=done?'#9fe8a8':'#aaa';g.font='bold '+(big?12:11)+'px monospace';g.fillText((done?'[x] ':'[ ] ')+a.label,24,y+(big?13:10));g.font=(big?11:10)+'px monospace';g.fillStyle=done?'#cfe8d4':'#888';g.fillText(a.desc,24,y+(big?26:20));
+  g.textAlign='right';g.fillStyle='#f2d649';g.fillText('+'+a.seeds,336,y+(big?13:10));if(!done){g.fillStyle='#888';g.fillText(Math.floor(Math.min(achVal(a),a.val))+'/'+a.val,336,y+(big?26:20))}g.textAlign='left'});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px monospace';g.fillText('Touche pour revenir',180,H-12);g.textAlign='left'}
 function rtRects(){return (B.ringTalents||[]).map((t,i)=>({t,x:16,y:96+i*58,w:328,h:52}))}
 function drawRT(){
