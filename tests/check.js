@@ -15,7 +15,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
   const act=()=>{if(S.over){runs.push(S.wave);const last=runs.slice(-6);if(last.length==6&&Math.max(...last.slice(3))<=Math.max(...last.slice(0,3))&&transGain()>0){S.rings+=transGain();S.stats.transc++;S.seeds=0;S.up=UP0();runs.push('T')}if(B.ringTalents){let b2=true;while(b2){b2=false;const o=B.ringTalents.filter(q=>rtL(q.key)<q.max).sort((x,y)=>rtCost(x)-rtCost(y))[0];if(o&&ringFree()>=rtCost(o)){S.rt[o.key]=rtL(o.key)+1;b2=true}}}S.stats.rebirths++;S=fresh(S);S.title=false;S.tutDone=true;
      let bought=true;while(bought){bought=false;const ups=B.seedUpgrades.filter(u=>S.up[u.key]<u.max).map(u=>({u,c:upCost(u)})).sort((a,b)=>a.c-b.c);if(ups.length&&S.seeds>=ups[0].c){S.seeds-=ups[0].c;S.up[ups[0].u.key]++;bought=true}}return}
    const st=stage(),n=B.stages[st].slots;
-   for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>stage()>=B.guardians[k].unlock&&S.sap>=B.guardians[k].cost);
+   for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);
      if(ok.length){const used=S.guards.map(g=>g.type);const k=ok.find(k=>!used.includes(k))||ok[ok.length-1];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1,cd:0})}}
    const up=S.guards.filter(u=>u.lv<5).map(u=>({u,c:Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1))})).sort((a,b)=>a.c-b.c)[0];
    if(up&&S.sap>=up.c){S.sap-=up.c;up.u.lv++}
