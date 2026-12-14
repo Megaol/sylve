@@ -66,3 +66,4 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] (v0.81) Musique de boss : la musique change (tempo, percussions) tant qu'un boss est en vie.
 - [x] (v0.82) Options son : volumes separes musique / ambiance / bruitages (3 niveaux chacun).
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
+- [x] v0.86 Morille (9e gardien, 3 Anneaux) : poison continu + % PV max, 2 evolutions, synergies Sous-bois/Brume.
