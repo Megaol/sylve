@@ -98,14 +98,18 @@
    "ecran": "collection",
    "textes": 39,
    "hors": [],
-   "chevauche": [],
+   "chevauche": [
+    "??? / Touche pour revenir"
+   ],
    "erreur": null
   },
   {
    "ecran": "collection-reliques",
    "textes": 39,
    "hors": [],
-   "chevauche": [],
+   "chevauche": [
+    "??? / Touche pour revenir"
+   ],
    "erreur": null
   },
   {

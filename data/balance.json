@@ -140,7 +140,8 @@
    "pdur": 3,
    "desc": "empoisonne : degats continus"
   },
-  "saule": {"label": "Saule", "color": "#7fb069", "cost": 60, "damage": 0, "range": 80, "rate": 1, "aoe": 0, "slow": 0.6, "unlock": 3, "rings": 5, "support": 0.04, "heal": 0.8, "zone": 1, "desc": "ralentit les monstres proches et soigne l'arbre"}
+  "saule": {"label": "Saule", "color": "#7fb069", "cost": 60, "damage": 0, "range": 80, "rate": 1, "aoe": 0, "slow": 0.6, "unlock": 3, "rings": 5, "support": 0.04, "heal": 0.8, "zone": 1, "desc": "ralentit les monstres proches et soigne l'arbre"},
+  "renard": {"label": "Renard", "color": "#e08a3a", "cost": 55, "damage": 4, "range": 110, "rate": 0.55, "aoe": 0, "slow": 0, "unlock": 2, "rings": 8, "steal": 0.5, "desc": "vole de la seve : +50% sur les monstres tues a sa portee"}
  },
  "monsters": {
   "ronceMonstre": {
@@ -607,7 +608,7 @@
   {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6}
  ],
  "seedGain": 1.3,
- "build": 128,
+ "build": 129,
  "biomes": [
   {
    "name": "Foret",
@@ -862,7 +863,7 @@
      "damage": 1.4
     }
    ],
-   "saule": [{"name": "Saule ancien", "desc": "zone +40%, ralentit plus fort", "range": 1.4, "slow": 0.8, "heal": 0.8}, {"name": "Saule des sources", "desc": "soigne bien plus l'arbre", "heal": 2.5, "support": 1.5}], "morille": [
+   "renard": [{"name": "Renard roux", "desc": "vol de seve x1.8", "steal": 1.8}, {"name": "Kitsune", "desc": "tire 1.4x plus vite, degats x1.2", "rate": 0.7, "damage": 1.2}], "saule": [{"name": "Saule ancien", "desc": "zone +40%, ralentit plus fort", "range": 1.4, "slow": 0.8, "heal": 0.8}, {"name": "Saule des sources", "desc": "soigne bien plus l'arbre", "heal": 2.5, "support": 1.5}], "morille": [
     {"name": "Morille noire", "desc": "poison plus fort, degats x1.3", "poison": 1.5, "pdur": 1.67, "damage": 1.3},
     {"name": "Amanite", "desc": "tir plus rapide, % PV max x1.6", "rate": 0.75, "pmax": 1.6, "damage": 1.2}
    ]
@@ -1143,7 +1144,7 @@
   {"key": "brume", "name": "Brume", "desc": "portee -15%, +30% seve", "range": 0.85, "sap": 1.3, "color": "#c8c8d8"},
   {"key": "etoiles", "name": "Pluie d'etoiles", "desc": "3x plus de monstres dores", "gold": 3, "w": 0.35, "color": "#ffe680"}
  ]},
- "synergies": [{"a": "saule", "b": "givre", "name": "Bruine glacee", "dmg": 0.25, "only": "givre", "txt": "+25% degats au Givre", "color": "#9fdcff"}, {"a": "saule", "b": "ronce", "name": "Racines", "dmg": 0.25, "only": "ronce", "txt": "+25% degats a la Ronce", "color": "#7fb069"}, 
+ "synergies": [{"a": "renard", "b": "abeille", "name": "Butin", "dmg": 0.2, "txt": "+20% degats", "color": "#f0a040"}, {"a": "renard", "b": "chouette", "name": "Nocturnes", "rate": 0.12, "txt": "+12% cadence", "color": "#e08a3a"}, {"a": "saule", "b": "givre", "name": "Bruine glacee", "dmg": 0.25, "only": "givre", "txt": "+25% degats au Givre", "color": "#9fdcff"}, {"a": "saule", "b": "ronce", "name": "Racines", "dmg": 0.25, "only": "ronce", "txt": "+25% degats a la Ronce", "color": "#7fb069"}, 
   {"a": "archer", "b": "chouette", "name": "Chasseurs", "dmg": 0.2, "txt": "+20% degats", "color": "#e8c070"},
   {"a": "luciole", "b": "givre", "name": "Lumiere froide", "dmg": 0.2, "txt": "+20% degats", "color": "#a0e0ff"},
   {"a": "ronce", "b": "herisson", "name": "Epines", "dmg": 0.25, "txt": "+25% degats", "color": "#c080e0"},
