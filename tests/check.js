@@ -10,7 +10,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
  await p.goto(`http://localhost:${port}/index.html`);await p.waitForTimeout(1500);
  const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}return {ERR,out,version:VERSION}});
  const sim=await p.evaluate((H)=>{
-  S=fresh(null);S.title=false;S.tutDone=true;const dt=0.05,steps=Math.round(H*3600/dt),firsts={},runs=[];let t=0,runBest=0;
+  window.NODAILY=true;S=fresh(null);S.title=false;S.tutDone=true;const dt=0.05,steps=Math.round(H*3600/dt),firsts={},runs=[];let t=0,runBest=0;
   const keys=Object.keys(B.guardians);
   const act=()=>{if(S.over){runs.push(S.wave);const last=runs.slice(-6);if(last.length==6&&Math.max(...last.slice(3))<=Math.max(...last.slice(0,3))&&transGain()>0){S.rings+=transGain();S.stats.transc++;S.seeds=0;S.up=UP0();runs.push('T')}S.stats.rebirths++;S=fresh(S);S.title=false;S.tutDone=true;
      let bought=true;while(bought){bought=false;const ups=B.seedUpgrades.filter(u=>S.up[u.key]<u.max).map(u=>({u,c:upCost(u)})).sort((a,b)=>a.c-b.c);if(ups.length&&S.seeds>=ups[0].c){S.seeds-=ups[0].c;S.up[ups[0].u.key]++;bought=true}}return}
