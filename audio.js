@@ -28,6 +28,7 @@ const SFX={
  shoot_chouette:()=>{nz(.16,.06,'bandpass',900,300,2);tone(500,260,.12,'triangle',.03)},
  shoot_givre:()=>{bell(1800,.25,.03);nz(.1,.03,'highpass',5000,8000,1)},
  shoot_herisson:()=>{for(let i=0;i<3;i++)nz(.04,.04,'bandpass',2600+i*400,1500,4,i*.03)},
+ shoot_morille:()=>{tone(420,180,.14,'sine',.05);nz(.12,.025,'lowpass',900,300,2,.02)},
  luciole:()=>{nz(.18,.05,'bandpass',600,2200,1.5);tone(700,1200,.12,'sine',.04)},
  ronce:()=>{nz(.14,.07,'lowpass',1400,200,1);tone(140,70,.12,'triangle',.06)},
  kill:()=>{tone(520,1040,.06,'sine',.06);nz(.05,.04,'bandpass',3000,1500,2)},

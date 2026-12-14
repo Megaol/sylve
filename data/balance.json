@@ -123,6 +123,22 @@
    "multi": 3,
    "stun": 0.25,
    "desc": "pique 3 cibles, peut etourdir"
+  },
+  "morille": {
+   "label": "Morille",
+   "color": "#9a6ad0",
+   "cost": 50,
+   "damage": 3,
+   "range": 115,
+   "rate": 1.3,
+   "aoe": 0,
+   "slow": 0,
+   "unlock": 3,
+   "rings": 3,
+   "poison": 1,
+   "pmax": 0.02,
+   "pdur": 3,
+   "desc": "empoisonne : degats continus"
   }
  },
  "monsters": {
@@ -571,7 +587,7 @@
   }
  ],
  "seedGain": 1.3,
- "build": 85,
+ "build": 86,
  "biomes": [
   {
    "name": "Foret",
@@ -823,6 +839,10 @@
      "stun": 2,
      "damage": 1.4
     }
+   ],
+   "morille": [
+    {"name": "Morille noire", "desc": "poison plus long et plus fort, degats x1.3", "poison": 1.5, "pdur": 1.67, "damage": 1.3},
+    {"name": "Amanite", "desc": "tir plus rapide, % PV max x1.6", "rate": 0.75, "pmax": 1.6, "damage": 1.2}
    ]
   },
   "minBest": 30
@@ -1097,7 +1117,9 @@
   {"a": "luciole", "b": "ronce", "name": "Feu follet", "dmg": 0.2, "txt": "+20% degats", "color": "#b8f080"},
   {"a": "fee", "b": "herisson", "name": "Protecteurs", "dmg": 0.25, "only": "herisson", "txt": "+25% degats au Herisson", "color": "#ffb0e0"},
   {"a": "archer", "b": "archer", "name": "Duo", "dmg": 0.1, "txt": "+10% degats", "color": "#ffffff"},
-  {"a": "luciole", "b": "luciole", "name": "Essaim", "dmg": 0.1, "txt": "+10% degats", "color": "#ffffff"}
+  {"a": "luciole", "b": "luciole", "name": "Essaim", "dmg": 0.1, "txt": "+10% degats", "color": "#ffffff"},
+  {"a": "morille", "b": "ronce", "name": "Sous-bois", "dmg": 0.25, "txt": "+25% degats", "color": "#9a6ad0"},
+  {"a": "morille", "b": "givre", "name": "Brume", "dmg": 0.2, "txt": "+20% degats", "color": "#b0a0e0"}
  ],
  "charms": {
   "from": 12,
