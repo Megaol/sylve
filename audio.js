@@ -12,6 +12,7 @@ const SFX={shoot:()=>tone(600,300,.06,'square',.04),luciole:()=>tone(900,1300,.1
  bossMarais:()=>{for(let i=0;i<3;i++)tone(150,85,.12,'square',.09,i*.16)},
  bossHiver:()=>{tone(210,70,.7,'sawtooth',.11);tone(1300,500,.5,'sine',.03,.1)},
  bossNuit:()=>{tone(620,280,.9,'sine',.07);tone(628,270,.9,'triangle',.05,.06)},
+ bossAbime:()=>{tone(70,40,1,'sawtooth',.12);tone(1400,300,.8,'sine',.03,.2)},
  bossCendres:()=>{tone(700,1700,.25,'sawtooth',.06);tone(1700,450,.35,'square',.04,.22)},
  summon:()=>tone(240,110,.12,'square',.06),ghost:()=>tone(900,200,.3,'sine',.05),
  revive:()=>{tone(300,600,.15,'triangle',.07);tone(450,900,.15,'triangle',.07,.12);tone(600,1300,.3,'triangle',.07,.24)},
@@ -26,7 +27,8 @@ const MUS=[
  {bpm:62,root:293.66,sc:[0,3,5,7,10],prog:[0,-2,-5,-2],type:'sine',oct:[1,2],p:0.45,pad:'triangle'},
  {bpm:54,root:440,sc:[0,3,5,7,10],prog:[0,-4,-7,-2],type:'sine',oct:[2,4],p:0.35,pad:'sine'},
  {bpm:46,root:130.81,sc:[0,1,5,7,8],prog:[0,1,-4,-2],type:'sawtooth',oct:[1,2],p:0.3,pad:'sawtooth'},
- {bpm:40,root:110,sc:[0,1,3,6,7],prog:[0,-1,-6,-5],type:'triangle',oct:[1,2],p:0.25,pad:'sawtooth'}];
+ {bpm:40,root:110,sc:[0,1,3,6,7],prog:[0,-1,-6,-5],type:'triangle',oct:[1,2],p:0.25,pad:'sawtooth'},
+ {bpm:34,root:98,sc:[0,1,4,6,7],prog:[0,6,1,-5],type:'sine',oct:[1,3],p:0.22,pad:'sawtooth'}];
 function mnote(f,t,d,type,vol){const c=AU.ctx,o=c.createOscillator(),gn=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=type==='sawtooth'?500:2400;
  o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.08,d/3));gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
  o.connect(lp);lp.connect(gn);gn.connect(c.destination);o.start(t);o.stop(t+d+0.05)}
