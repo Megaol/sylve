@@ -1,6 +1,6 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=58,VERSION='0.58';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=59,VERSION='0.59';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -15,6 +15,7 @@ function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wav
 let TIP=null,TIPL=0;const TIPS=[
  ['seeds',()=>S.seeds>0&&B.seedUpgrades.some(u=>S.seeds>=upCost(u)&&S.up[u.key]<u.max),'Tu as des graines ! Touche le cadre Graines en haut a droite pour acheter des ameliorations.'],
  ['grow',()=>B.growth&&S.wave>=4&&S.sap>=grCost(B.growth[0])*2,"Trop de seve ? Touche l'arbre : Croissance (degats, cadence, PV, portee) sans limite pour cette partie."],
+ ['lvpost',()=>B.maxLv&&S.guards.some(u=>u.evo!=null&&u.lv<B.maxLv&&S.sap>=guCost(u)),'Un gardien evolue peut monter jusqu au niveau 25 : touche-le encore.'],
  ['goals',()=>S.wave>=3,'Touche le bandeau Objectifs (en haut a gauche) : defi du jour et quetes donnent des graines.'],
  ['evo',()=>B.evolution&&S.best>=B.evolution.minBest&&S.guards.some(u=>u.lv>=5&&u.evo==null),'Un gardien niveau 5 peut evoluer : touche-le et choisis sa specialisation.'],
  ['trans',()=>transGain()>0,'Tu peux Transcender (menu Graines) : tout repart a 0 mais tu gagnes des Anneaux, bonus permanents.'],
@@ -79,6 +80,7 @@ function grL(k){return (S&&S.gr&&S.gr[k])||0}
 function grT(k){return (B.growth||[]).find(q=>q.key===k)}
 function grV(k){const q=grT(k);return q?q.per*grL(k):0}
 function grCost(q){return Math.ceil(q.base*Math.pow(q.growth,grL(q.key))*(1+stage()*0.5)*sapM())}
+function guCost(u){return u.lv<5?Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1)):Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,4)*4*Math.pow(B.lvGrowthPost||1.22,u.lv-5)*sapM())}
 function gEff(u){const G=gEff0(u),r=grV('range');return r?Object.assign({},G,{range:G.range*(1+r)}):G}
 function gEff0(u){const G=B.guardians[u.type],P=evoP(u);if(!P)return G;const m=k=>P[k]||1;return Object.assign({},G,{damage:G.damage*m('damage'),rate:G.rate*m('rate'),range:G.range*m('range'),aoe:G.aoe*m('aoe'),slow:(G.slow||0.5)*m('slow'),support:(G.support||0)*m('support'),heal:P.heal||0,multi:Math.round((G.multi||0)*m('multi')),stun:Math.min(0.8,(G.stun||0)*m('stun'))})}
 function evoCost(){return Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,4)*B.evolution.costMul*(1-rtV('metamorph')))}
@@ -136,7 +138,7 @@ function sanitize(){const num=(o,k,d)=>{if(typeof o[k]!=='number'||!isFinite(o[k
  num(S,'sap',20);num(S,'total',0);num(S,'wave',0);num(S,'seeds',0);num(S,'timer',3);num(S,'hp',100);num(S,'maxhp',Math.max(100,S.hp));num(S,'best',S.wave||0);
  if(S.up&&typeof S.up==='object')B.seedUpgrades.forEach(u=>num(S.up,u.key,0));num(S,'rings',0);if(!S.gr||typeof S.gr!=='object')S.gr={};num(S,'miles',0);if(B.milestones&&S.miles===0&&S.best>=B.milestones.every)S.miles=Math.floor(S.best/B.milestones.every);if(!S.tips||typeof S.tips!=='object')S.tips={};if(!S.run||typeof S.run!=='object'||typeof S.run.dmg!=='object')S.run={dmg:{},k:0,b:0,t:0};if(!S.seen||typeof S.seen!=='object'){S.seen={};Object.entries(B.monsters).forEach(([k,m])=>{if(!m.boss&&m.from<=(S.best||0))S.seen[k]=0})}if(!S.evoSeen||typeof S.evoSeen!=='object')S.evoSeen={};(S.guards||[]).forEach(u=>{if(u&&(u.evo===0||u.evo===1))S.evoSeen[u.type+'_'+u.evo]=1});if(!S.rt||typeof S.rt!=='object')S.rt={};(B.ringTalents||[]).forEach(t=>{S.rt[t.key]=Math.max(0,Math.min(t.max,S.rt[t.key]|0))});
  if(S.stats&&typeof S.stats==='object')['kills','bosses','time','rebirths','maxStage','transc'].forEach(k=>num(S.stats,k,0));
- if(!Array.isArray(S.guards))S.guards=[];S.guards=S.guards.filter(u=>u&&typeof u.slot==='number'&&B.guardians[u.type||'archer']).map(u=>({slot:u.slot,type:u.type||'archer',lv:Math.max(1,Math.min(5,u.lv|0||1)),cd:0,evo:(u.evo===0||u.evo===1)?u.evo:undefined}));
+ if(!Array.isArray(S.guards))S.guards=[];S.guards=S.guards.filter(u=>u&&typeof u.slot==='number'&&B.guardians[u.type||'archer']).map(u=>({slot:u.slot,type:u.type||'archer',lv:Math.max(1,Math.min(B.maxLv||5,u.lv|0||1)),cd:0,evo:(u.evo===0||u.evo===1)?u.evo:undefined}));
  if(!Array.isArray(S.mons))S.mons=[];S.mons=S.mons.filter(m=>m&&B.monsters[m.k||'ronceMonstre']&&isFinite(m.hp));S.mons.forEach(m=>{if(!m.k)m.k='ronceMonstre'});
  if(S.hp>S.maxhp)S.hp=S.maxhp}
 function save(){try{S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
@@ -185,7 +187,7 @@ function draw(){
  for(let i=0;i<B.stages[st].slots;i++){const p=slotPos(i),u=S.guards.find(x=>x.slot==i);
   if(SPR.slot){const si=SPR.slot;g.drawImage(si,Math.round(p.x-si.width/2),Math.round(p.y+14-si.height));if(S.pick===i){g.strokeStyle='#f2d649';g.lineWidth=2;g.beginPath();g.ellipse(p.x,p.y+5,22,12,0,0,6.283);g.stroke();g.lineWidth=1}}else{g.fillStyle='#8a8a8a';g.fillRect(p.x-14,p.y-14,28,28);g.fillStyle='#b8b8b0';g.fillRect(p.x-14,p.y-14,28,3);g.fillRect(p.x-14,p.y-14,3,28);g.fillStyle='#5a5a5a';g.fillRect(p.x-14,p.y+11,28,3);g.fillRect(p.x+11,p.y-14,3,28);g.fillStyle='#6f6f68';g.fillRect(p.x-11,p.y-11,22,22);
   if(S.pick===i){g.strokeStyle='#fff';g.strokeRect(p.x-15,p.y-15,30,30)}}
-  if(u){const im=anim((u.evo!=null&&SPR[u.type+'_'+u.evo])||SPR[u.type],T*2.5+i*0.7);shadow(g,p.x,p.y+11,10,4);g.drawImage(im,Math.round(p.x-im.width/2),Math.round(p.y-im.height/2-2+Math.sin(T*3+i)*1.2));{const L=u.evo!=null?'★':u.lv;g.font='bold 11px monospace';g.fillStyle='#2b1d2a';g.fillText(L,p.x+10,p.y+15);g.fillStyle=u.evo!=null?'#ffe680':'#f2d649';g.fillText(L,p.x+9,p.y+14);if(u.evo!=null){if(!SPR[u.type+'_'+u.evo]){g.strokeStyle='rgba(255,230,128,.9)';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y-2,17+Math.sin(T*4)*2,0,6.283);g.stroke();g.lineWidth=1}}}}}
+  if(u){const im=anim((u.evo!=null&&SPR[u.type+'_'+u.evo])||SPR[u.type],T*2.5+i*0.7);shadow(g,p.x,p.y+11,10,4);g.drawImage(im,Math.round(p.x-im.width/2),Math.round(p.y-im.height/2-2+Math.sin(T*3+i)*1.2));{const L=u.evo!=null?'★'+(u.lv>5?u.lv:''):u.lv;g.font='bold 11px monospace';g.fillStyle='#2b1d2a';g.fillText(L,p.x+10,p.y+15);g.fillStyle=u.evo!=null?'#ffe680':'#f2d649';g.fillText(L,p.x+9,p.y+14);if(u.evo!=null){if(!SPR[u.type+'_'+u.evo]){g.strokeStyle='rgba(255,230,128,.9)';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y-2,17+Math.sin(T*4)*2,0,6.283);g.stroke();g.lineWidth=1}}}}}
  S.mons.forEach(m=>{if(m.ph==null)m.ph=Math.random()*2;const im=anim(SPR[m.k]||SPR.boss,T*5+m.ph);if(m.gh>0)g.globalAlpha=0.35;shadow(g,m.x,m.y+im.height/2-2,im.width/2.2,3);g.drawImage(im,Math.round(m.x-im.width/2),Math.round(m.y-im.height/2+Math.sin(T*8+m.x)*1.5));if(WIN&&!B.monsters[m.k].boss)hat(m.x+2,m.y-im.height/2+3+Math.sin(T*8+m.x)*1.5);g.globalAlpha=1;if(B.monsters[m.k].boss){g.fillStyle='#400';g.fillRect(m.x-24,m.y-im.height/2-8,48,5);g.fillStyle='#e04040';g.fillRect(m.x-24,m.y-im.height/2-8,48*Math.max(0,m.hp/m.max),5)}if(m.slow>0&&!B.monsters[m.k].noSlow){g.strokeStyle='#f2d649';g.strokeRect(m.x-im.width/2-2,m.y-im.height/2-2,im.width+4,im.height+4)}});
  drawAmb(bi,ddt,T);
  S.shots.forEach(s=>{g.strokeStyle=s.c;g.beginPath();if(s.r)g.arc(s.x1,s.y1,s.r,0,6.283);else{g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2)}g.stroke()});drawProj();drawFX();drawNum();
@@ -367,7 +369,7 @@ function tap(e){
  for(let i=0;i<B.stages[st].slots;i++){const p=slotPos(i);if(Math.abs(x-p.x)<18&&Math.abs(y-p.y)<18){hit=true;
   const u=S.guards.find(q=>q.slot==i);
   if(!u){S.pick=S.pick===i?null:i}
-  else{const c=Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1));if(u.lv>=5&&u.evo==null&&B.evolution){if((S.best||0)>=B.evolution.minBest)S.evo=i;else toast('Evolution debloquee au record vague '+B.evolution.minBest)}else if(S.sap>=c&&u.lv<5){S.sap-=c;u.lv++;qEv('up');sfx('up')}S.pick=null}
+  else{const c=guCost(u);if(u.lv>=5&&u.evo==null&&B.evolution){if((S.best||0)>=B.evolution.minBest)S.evo=i;else toast('Evolution debloquee au record vague '+B.evolution.minBest)}else if(u.lv<5||(u.evo!=null&&u.lv<(B.maxLv||5))){if(S.sap>=c){S.sap-=c;u.lv++;qEv('up');sfx('up');if(u.lv>5){const p=slotPos(u.slot);S.texts.push({x:p.x,y:p.y-22,t:1.2,s:'niv '+u.lv})}}else if(u.lv>=5)toast('Niveau '+(u.lv+1)+' : '+fmtN(c)+' seve')}else if(u.lv>=(B.maxLv||5))toast('Niveau maximum');S.pick=null}
   break}}
  if(!hit&&y<540)S.pick=null;
 }
