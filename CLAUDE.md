@@ -9,4 +9,4 @@ Tower defense incrémental pixel art (arbre à défendre), jeu web mobile, sans 
 - Fichiers (suite) : pixel.js = sprites/arbres/sols dessines a la main (actif, PXON). art.js/artload.js/sprites_ai.js/pxstyle.js = anciens essais IA, inutilises.
 - Tests : node tests/check.js [heures] (smoke + simulation joueur-robot, rapport tests/rapport.json). Apercu : tests/preview.sh.
 - Amelioration de nuit : voir AUTOMATISATION.md et BACKLOG.md.
-- Texte : police pixel Tiny5 (fonts/tiny5.woff2, OFL) nommee 'Pix', canvas haute definition (RES), ombre auto du texte clair (TSH).
+- Texte : police pixel Jersey 10 (fonts/jersey10.woff2, OFL, size-adjust 150% dans index.html) nommee 'Pix' (Tiny5 abandonnee : trop petite), canvas haute definition (RES), ombre auto du texte clair (TSH).
