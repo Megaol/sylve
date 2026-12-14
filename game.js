@@ -1,6 +1,6 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=26,VERSION='0.26';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=27,VERSION='0.27';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
@@ -21,7 +21,7 @@ function exportSave(){const code=btoa(unescape(encodeURIComponent(JSON.stringify
 function importSave(){const c=window.prompt('Colle ta sauvegarde :');if(!c)return;
  try{const p=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(typeof p.seeds!=='number'||!p.up)throw 0;S=fresh(p);S.title=false;save();toast('Sauvegarde chargee')}catch(e){toast('Sauvegarde invalide')}}
 function stage(){let s=0;B.stages.forEach((x,i)=>{if(S.total>=x.sap)s=i});return s}
-function ringM(){return Math.pow(B.ringBonus,S.rings)}
+function ringM(){return Math.pow(1+B.ringAdd*S.rings,B.ringPow||1)}
 function dmgM(){return Math.pow(B.seedUpgrades[0].mult,S.up.dmg)*ringM()}
 function sapM(){return Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()}
 function seedGainN(w){return Math.max(0,Math.floor((w-2)*B.seedGain*(1+0.1*S.up.seedb)))}
