@@ -3,7 +3,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let TSH=1,REPAIRED=0,NEWSV=95,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),MT=g.measureText.bind(g),LUM={},FC={},cf=()=>{const z=TSZ[OPT.tsz|0]||1;if(!OPT.font&&z===1)return;const f=g.font;if(f.indexOf('Pix')<0)return;const key=f+'|'+(OPT.font|0)+'|'+z;let r=FC[key];if(!r){const k=/([\d.]+)px/.exec(f),px=(k?+k[1]:12)*z;r=FC[key]=OPT.font?'600 '+Math.round(px*FONTK)+'px -apple-system,system-ui,"Segoe UI",Arial,sans-serif':px.toFixed(1)+'px Pix,monospace'}g.font=r};g.measureText=function(t){const f=g.font;cf();const v=MT(t);g.font=f;return v};g.fillText=function(t,x,y,m){const F0=g.font;cf();const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}const v=m!=null?FT(t,x,y,m):FT(t,x,y);g.font=F0;return v}}
-const BUILD=104,VERSION='0.104';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=105,VERSION='0.105';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -291,7 +291,8 @@ function sanitize(){const num=(o,k,d)=>{if(typeof o[k]!=='number'||!isFinite(o[k
  if(!Array.isArray(S.guards))S.guards=[];S.guards=S.guards.filter(u=>u&&typeof u.slot==='number'&&B.guardians[u.type||'archer']).map(u=>({slot:u.slot,type:u.type||'archer',lv:Math.max(1,Math.min(B.maxLv||5,u.lv|0||1)),cd:0,evo:(u.evo===0||u.evo===1)?u.evo:undefined}));
  if(!Array.isArray(S.mons))S.mons=[];S.mons=S.mons.filter(m=>m&&B.monsters[m.k||'ronceMonstre']&&isFinite(m.hp));S.mons.forEach(m=>{if(!m.k)m.k='ronceMonstre'});
  if(S.hp>S.maxhp)S.hp=S.maxhp}
-function save(){try{S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+let BKT=0,RESTORED=0;function save(){try{S.t=Date.now();const j=JSON.stringify(S);localStorage.setItem(SAVE,j);if(!S.over&&S.wave>0&&Date.now()-BKT>60000){localStorage.setItem(SAVE+'b',j);BKT=Date.now()}}catch(e){}}
+function loadSave(k){try{const o=JSON.parse(localStorage.getItem(k));return o&&typeof o==='object'&&('sap' in o)?o:null}catch(e){return null}}
 function pickType(bi){const bm=B.biomes[bi],ok=Object.entries(B.monsters).filter(([k,m])=>!m.boss&&S.wave>=m.from&&(m.minBiome||0)<=bi);const wt=([k,m])=>m.weight*((bm.weights&&bm.weights[k]!=null)?bm.weights[k]:1);
  let w=ok.reduce((a,e)=>a+wt(e),0),r=Math.random()*w;for(const e of ok){r-=wt(e);if(r<=0)return e[0]}return ok[0][0]}
 function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();weeklyCheck();mileCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
@@ -388,7 +389,7 @@ function drawAmb(bi,dt,T){if(AMB.length<40)for(let i=AMB.length;i<40;i++)AMB.pus
   if(a.y>H+4)a.y=-4;if(a.y<-4)a.y=H+4;if(a.x<-4)a.x=W+4;if(a.x>W+4)a.x=-4})}
 function drawErr(){g.fillStyle='#200';g.fillRect(0,0,W,H);g.fillStyle='#ff8a80';g.font='16px Pix,monospace';g.textAlign='center';g.fillText('Oups, une erreur est survenue',180,120);
  g.font='11px Pix,monospace';g.fillStyle='#fff';const t=String(ERR);for(let i=0;i*42<t.length&&i<10;i++)g.fillText(t.slice(i*42,i*42+42),180,160+i*16);
- g.fillStyle='#f2d649';g.font='14px Pix,monospace';g.fillText('Touche pour reinitialiser',180,400);g.fillStyle='#aaa';g.font='11px Pix,monospace';g.fillText('Version '+VERSION,180,430);g.textAlign='left'}
+ g.fillStyle='#f2d649';g.font='14px Pix,monospace';g.fillText(''+(localStorage.getItem(SAVE+'b')&&!sessionStorage.getItem('bk')?'Touche pour charger la copie de secours':'Touche pour reinitialiser'),180,400);g.fillStyle='#aaa';g.font='11px Pix,monospace';g.fillText('Version '+VERSION,180,430);g.textAlign='left'}
 function nextGoal(){const st=stage(),Sg=B.stages;if(st<Sg.length-1){const a=Sg[st].sap,z=Sg[st+1].sap,gs=Object.values(B.guardians).filter(G=>G.unlock==st+1).map(G=>G.label);
   return{t:'Arbre : '+Sg[st+1].name+' (+1 socle'+(gs.length?', '+gs.join(', '):'')+')',p:(S.total-a)/(z-a),v:fmtI(S.total)+'/'+fmtI(z)+' seve'}}
  const nb=B.biomes.find(x=>x.from>S.wave);if(nb){const pb=B.biomes.filter(x=>x.from<=S.wave).pop();return{t:'Prochain monde : '+nb.name,p:(S.wave-pb.from)/(nb.from-pb.from),v:'vague '+S.wave+'/'+nb.from}}
@@ -532,7 +533,7 @@ function drawMenu(){
  menuRects().forEach(r=>{if(r.big&&((r.id==='xp'&&S.xp&&xpLeft()<=0)||(r.id==='herb'&&S.herb&&S.herb.cur&&Date.now()>=S.herb.cur.end))){g.fillStyle='#e04040';g.fillRect(r.x+r.w-16,r.y+6,10,10);g.fillStyle='#fff';g.fillRect(r.x+r.w-12,r.y+8,2,4);g.fillRect(r.x+r.w-12,r.y+13,2,2)}})
 }
 function tap(e){
- if(ERR){try{localStorage.removeItem(SAVE)}catch(x){}sessionStorage.removeItem('rl');location.reload();return}
+ if(ERR){try{const b=localStorage.getItem(SAVE+'b');if(b&&!sessionStorage.getItem('bk')){sessionStorage.setItem('bk','1');localStorage.setItem(SAVE,b)}else{localStorage.removeItem(SAVE);localStorage.removeItem(SAVE+'b')}}catch(x){}sessionStorage.removeItem('rl');location.reload();return}
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  auInit();
  if(S.title){S.title=false;sfx('up');if((S.newsV||0)<NEWSV){if(S.tutDone)S.news=1;else S.newsV=NEWSV}if(REPAIRED){REPAIRED=0;toast('Sauvegarde reparee : record ramene a '+B.portal.repairCap+' (bug corrige)')}return}
@@ -609,9 +610,9 @@ cv.addEventListener('pointercancel',()=>{if(LP){clearTimeout(LP.to);LP=null}INFO
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});window.addEventListener('pagehide',()=>{if(S)save()});
 fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=>{B=b;
  if(B.build!==BUILD){if(!sessionStorage.getItem('rl')){sessionStorage.setItem('rl','1');location.reload();return}ERR='Version incoherente (jeu '+BUILD+', donnees '+B.build+'). Vide le cache Safari.'}
- try{S=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
- if(S&&typeof S!=='object')S=null;
- if(S)sanitize();
+ let raw=null;try{raw=localStorage.getItem(SAVE)}catch(e){}
+ S=loadSave(SAVE);if(!S&&raw){S=loadSave(SAVE+'b');if(S)RESTORED=1}
+ if(S){try{sanitize()}catch(e){S=loadSave(SAVE+'b');RESTORED=1;if(S)sanitize()}}
  if(S&&!S.up)S.up=UP0();if(S&&!Array.isArray(S.relics))S.relics=[];
  if(S&&!S.texts)S.texts=[];
  if(S&&!S.stats&&S.over){S=Object.assign(fresh(S),{best:S.wave||0});S.tutDone=true}
@@ -619,7 +620,7 @@ fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=
  if(S&&!S.maxhp)S.maxhp=B.treeHp;
  if(!S)S=fresh(null);else if(S.over)S=fresh(S);
  else{S.pick=null;S.menu=false;const O=B.offline,away=Math.min(offCap()*3600,Math.max(0,(Date.now()-(S.t||Date.now()))/1000)),lv=S.guards.reduce((a,u)=>a+u.lv,0),gain=Math.floor((1+relSum('offline'))*(1+hbV('reveil'))*(1+rtV('memoire'))*away*O.rate*(1+stage())*(1+O.perLevel*lv)*sapM());S.sap+=gain;S.total+=gain;S.mons=[];if(away>=O.minSeconds&&gain>0)S.away={s:Math.round(away),sap:gain,capped:away>=offCap()*3600-1}}
- S.title=true;
+ S.title=true;if(RESTORED)toast('Sauvegarde abîmée : copie de secours chargée');
  let last=performance.now(),acc=0;
  (function loop(n){const dt=Math.min(0.1,(n-last)/1000);last=n;
   try{if(!ERR){for(let k=0;k<(S.speed||1);k++)update(dt);draw();acc+=dt;if(acc>5){save();acc=0}}else drawErr()}catch(e){ERR=String(e&&e.message||e)+' @'+String((e&&e.stack||'').split('\n')[0]).slice(-60);drawErr()}
