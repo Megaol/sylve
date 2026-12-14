@@ -17,7 +17,8 @@ const MUS=[
  {bpm:76,root:261.63,sc:[0,2,4,7,9],prog:[0,-3,-7,-5],type:'triangle',oct:[1,2],p:0.55,pad:'sine'},
  {bpm:62,root:293.66,sc:[0,3,5,7,10],prog:[0,-2,-5,-2],type:'sine',oct:[1,2],p:0.45,pad:'triangle'},
  {bpm:54,root:440,sc:[0,3,5,7,10],prog:[0,-4,-7,-2],type:'sine',oct:[2,4],p:0.35,pad:'sine'},
- {bpm:46,root:130.81,sc:[0,1,5,7,8],prog:[0,1,-4,-2],type:'sawtooth',oct:[1,2],p:0.3,pad:'sawtooth'}];
+ {bpm:46,root:130.81,sc:[0,1,5,7,8],prog:[0,1,-4,-2],type:'sawtooth',oct:[1,2],p:0.3,pad:'sawtooth'},
+ {bpm:40,root:110,sc:[0,1,3,6,7],prog:[0,-1,-6,-5],type:'triangle',oct:[1,2],p:0.25,pad:'sawtooth'}];
 function mnote(f,t,d,type,vol){const c=AU.ctx,o=c.createOscillator(),gn=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=type==='sawtooth'?500:2400;
  o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.08,d/3));gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
  o.connect(lp);lp.connect(gn);gn.connect(c.destination);o.start(t);o.stop(t+d+0.05)}

@@ -410,11 +410,12 @@
   }
  ],
  "seedGain": 1.3,
- "build": 35,
+ "build": 36,
  "biomes": [
   {
    "name": "Foret",
-   "from": 0
+   "from": 0,
+   "lore": "Une clairiere paisible. Une graine s'eveille."
   },
   {
    "name": "Marais",
@@ -424,7 +425,8 @@
    "weights": {
     "limace": 2,
     "ronceMonstre": 0.5
-   }
+   },
+   "lore": "Le sol devient boue. Quelque chose rampe dans l'eau."
   },
   {
    "name": "Hiver",
@@ -435,7 +437,8 @@
     "corbeau": 0.5,
     "ronceMonstre": 0.3,
     "limace": 0.3
-   }
+   },
+   "lore": "Le froid mord les racines. L'arbre doit tenir."
   },
   {
    "name": "Nuit sans fin",
@@ -447,7 +450,23 @@
     "corbeau": 0.2,
     "limace": 0.2,
     "crapaud": 0.3
-   }
+   },
+   "lore": "La lumiere s'est eteinte. Seule la seve brille encore."
+  },
+  {
+   "name": "Cendres",
+   "from": 75,
+   "hpMul": 1.75,
+   "speedMul": 1.15,
+   "weights": {
+    "ronceMonstre": 0.2,
+    "corbeau": 0.3,
+    "limace": 0.1,
+    "crapaud": 0.2,
+    "scarabee": 1.5,
+    "champignon": 1.2
+   },
+   "lore": "Tout a brule autour. L'arbre est le dernier."
   }
  ],
  "ringAdd": 0.25,
