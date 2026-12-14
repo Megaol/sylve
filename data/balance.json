@@ -568,7 +568,7 @@
   }
  ],
  "seedGain": 1.3,
- "build": 64,
+ "build": 65,
  "biomes": [
   {
    "name": "Foret",
@@ -1084,6 +1084,18 @@
   "eliteSap": 3,
   "eliteSeeds": 2
  },
+ "synergies": [
+  {"a": "archer", "b": "chouette", "name": "Chasseurs", "dmg": 0.2, "txt": "+20% degats", "color": "#e8c070"},
+  {"a": "luciole", "b": "givre", "name": "Lumiere froide", "dmg": 0.2, "txt": "+20% degats", "color": "#a0e0ff"},
+  {"a": "ronce", "b": "herisson", "name": "Epines", "dmg": 0.25, "txt": "+25% degats", "color": "#c080e0"},
+  {"a": "abeille", "b": "fee", "name": "Pollen", "rate": 0.15, "txt": "+15% cadence", "color": "#f2d649"},
+  {"a": "archer", "b": "abeille", "name": "Nuee", "rate": 0.12, "txt": "+12% cadence", "color": "#f0a040"},
+  {"a": "chouette", "b": "givre", "name": "Nuit d'hiver", "dmg": 0.2, "txt": "+20% degats", "color": "#8090ff"},
+  {"a": "luciole", "b": "ronce", "name": "Feu follet", "dmg": 0.2, "txt": "+20% degats", "color": "#b8f080"},
+  {"a": "fee", "b": "herisson", "name": "Protecteurs", "dmg": 0.25, "only": "herisson", "txt": "+25% degats au Herisson", "color": "#ffb0e0"},
+  {"a": "archer", "b": "archer", "name": "Duo", "dmg": 0.1, "txt": "+10% degats", "color": "#ffffff"},
+  {"a": "luciole", "b": "luciole", "name": "Essaim", "dmg": 0.1, "txt": "+10% degats", "color": "#ffffff"}
+ ],
  "auto": {
   "from": 25,
   "buys": 3,
