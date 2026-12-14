@@ -1,118 +1,118 @@
 {
- "date": "2026-12-14T18:48:56.368Z",
+ "date": "2026-12-14T18:52:45.396Z",
  "resultat": "OK",
  "echecs": [],
  "erreursPage": [],
  "detail": {
   "normal_1h": {
-   "graines": 1554,
+   "graines": 1474,
    "anneaux": 0,
    "parties": 19
   },
   "abandon_apres_1": {
-   "graines": 1264,
+   "graines": 1254,
    "anneaux": 0,
-   "parties": 114
+   "parties": 113
   },
   "abandon_apres_3": {
-   "graines": 1342,
+   "graines": 1363,
    "anneaux": 0,
    "parties": 81
   },
   "abandon_apres_8": {
-   "graines": 1473,
+   "graines": 1542,
    "anneaux": 0,
    "parties": 47
   },
   "abandon_apres_15": {
-   "graines": 1845,
+   "graines": 1789,
    "anneaux": 0,
-   "parties": 30
+   "parties": 29
   },
   "abandon_apres_16": {
-   "graines": 1789,
+   "graines": 1731,
    "anneaux": 0,
    "parties": 27
   },
   "abandon_apres_25": {
-   "graines": 1626,
+   "graines": 1609,
    "anneaux": 0,
    "parties": 20
   },
   "trans_normal_1h": {
-   "graines": 493,
-   "anneaux": 44,
-   "parties": 22
+   "graines": 478,
+   "anneaux": 40,
+   "parties": 21
   },
   "trans_abandon_apres_1": {
-   "graines": 329,
+   "graines": 327,
    "anneaux": 0,
-   "parties": 114
+   "parties": 113
   },
   "trans_abandon_apres_3": {
-   "graines": 542,
+   "graines": 545,
    "anneaux": 0,
-   "parties": 81
+   "parties": 82
   },
   "trans_abandon_apres_8": {
-   "graines": 800,
+   "graines": 880,
    "anneaux": 0,
    "parties": 47
   },
   "trans_abandon_apres_15": {
-   "graines": 559,
-   "anneaux": 64,
+   "graines": 555,
+   "anneaux": 59,
    "parties": 28
   },
   "trans_abandon_apres_16": {
-   "graines": 533,
-   "anneaux": 51,
+   "graines": 541,
+   "anneaux": 49,
    "parties": 26
   },
   "trans_abandon_apres_25": {
-   "graines": 521,
-   "anneaux": 64,
+   "graines": 492,
+   "anneaux": 47,
    "parties": 22
   },
   "max_normal_1h": {
-   "graines": 9249,
+   "graines": 8624,
    "anneaux": 0,
-   "parties": 9
+   "parties": 8
   },
   "max_abandon_apres_1": {
-   "graines": 9066,
+   "graines": 9488,
    "anneaux": 0,
    "parties": 124
   },
   "max_abandon_apres_8": {
-   "graines": 10234,
+   "graines": 10205,
    "anneaux": 0,
-   "parties": 42
+   "parties": 43
   },
   "max_abandon_apres_15": {
-   "graines": 13240,
+   "graines": 13529,
    "anneaux": 0,
    "parties": 28
   },
   "max_abandon_apres_25": {
-   "graines": 14655,
+   "graines": 14249,
    "anneaux": 0,
    "parties": 19
   },
   "max_trans_normal_1h": {
-   "graines": 2604,
-   "anneaux": 205,
+   "graines": 2626,
+   "anneaux": 201,
    "parties": 11
   },
   "max_trans_abandon_apres_1": {
-   "graines": 1368,
+   "graines": 1375,
    "anneaux": 0,
-   "parties": 124
+   "parties": 125
   },
   "max_trans_abandon_apres_8": {
-   "graines": 3728,
+   "graines": 3607,
    "anneaux": 0,
-   "parties": 43
+   "parties": 41
   },
   "max_trans_abandon_apres_15": {
    "graines": 3260,
@@ -120,9 +120,9 @@
    "parties": 28
   },
   "max_trans_abandon_apres_25": {
-   "graines": 3389,
-   "anneaux": 277,
-   "parties": 19
+   "graines": 3503,
+   "anneaux": 279,
+   "parties": 20
   },
   "offrandes_seve_1e30": {
    "achats": 76,
