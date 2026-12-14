@@ -6,7 +6,9 @@ const ICOS={sap:['..o..','.oGo.','oGGGo','oGHGo','oGGGo','.ooo.'],seed:['.oo..',
 function ICO(k,x,y){const P=ICOS[k];if(!P)return;P.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=r[i];if(c!=='.'){g.fillStyle=PXPAL[c]||'#2b1d2a';g.fillRect(x+i*3,y+j*3,3,3)}}})}
 function menuDot(){return !!((S.xp&&xpLeft()<=0)||(S.herb&&['cur','cur2'].some(q=>S.herb[q]&&Date.now()>=S.herb[q].end)))}
 function wxO(){return S.wx&&B.weather?B.weather.list.find(q=>q.key===S.wx):null}
-function wxV(f){const w=wxO();return w&&w[f]||1}
+// Variantes de monde (v1.41) : une regle tiree en entrant dans un monde, valable tout le monde
+function varO(){return S.var&&B.variants?B.variants.list.find(q=>q.key===S.var):null}
+function wxV(f){const w=wxO(),v=varO();return ((w&&w[f])||1)*((v&&v[f])||1)}
 function sapM(){return (1+relSum('sap'))*Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()*(1+rtV('ancien'))*(1+mileV('sap'))*dmod('sapMul')*wxV('sap')*(1+snV('source'))*(1+fV('sap_f'))*(1+clV('sap'))}
 function seedGainN(w){return Math.max(0,Math.floor((w-2)*B.seedGain*(1+0.1*S.up.seedb)*(1+relSum('seeds'))*(1+rtV('or'))*(1+hbV('germe'))*(1+snV('grenier'))*(1+fV('seeds_f'))*(1+clV('seeds'))))}
 function biomeIdx(w){let b=0;B.biomes.forEach((x,i)=>{if(w>=x.from)b=i});return b}
