@@ -7,8 +7,16 @@ function tone(f1,f2,d,type,vol,delay){const c=AU.ctx,t=c.currentTime+(delay||0),
 const SFX={shoot:()=>tone(600,300,.06,'square',.04),luciole:()=>tone(900,1300,.1,'sine',.07),ronce:()=>tone(160,80,.1,'sawtooth',.05),
  kill:()=>tone(400,800,.08,'triangle',.07),hurt:()=>tone(130,55,.2,'sawtooth',.12),place:()=>tone(300,520,.12,'square',.06),
  up:()=>{tone(400,400,.08,'square',.05);tone(520,520,.08,'square',.05,.08);tone(680,680,.12,'square',.05,.16)},
- wave:()=>tone(180,320,.3,'sine',.1),over:()=>tone(300,50,.7,'sawtooth',.12)};
-function sfx(n){if(!AU.on||!AU.ctx)return;const now=performance.now();if(AU.last[n]&&now-AU.last[n]<70)return;AU.last[n]=now;SFX[n]()}
+ wave:()=>tone(180,320,.3,'sine',.1),over:()=>tone(300,50,.7,'sawtooth',.12),
+ boss:()=>{tone(90,55,.6,'sawtooth',.12);tone(120,70,.5,'square',.05,.12)},
+ bossMarais:()=>{for(let i=0;i<3;i++)tone(150,85,.12,'square',.09,i*.16)},
+ bossHiver:()=>{tone(210,70,.7,'sawtooth',.11);tone(1300,500,.5,'sine',.03,.1)},
+ bossNuit:()=>{tone(620,280,.9,'sine',.07);tone(628,270,.9,'triangle',.05,.06)},
+ bossCendres:()=>{tone(700,1700,.25,'sawtooth',.06);tone(1700,450,.35,'square',.04,.22)},
+ summon:()=>tone(240,110,.12,'square',.06),ghost:()=>tone(900,200,.3,'sine',.05),
+ revive:()=>{tone(300,600,.15,'triangle',.07);tone(450,900,.15,'triangle',.07,.12);tone(600,1300,.3,'triangle',.07,.24)},
+ bossKill:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,f,.14,'square',.05,i*.1))}};
+function sfx(n){if(!AU.on||!AU.ctx)return;const now=performance.now();if(AU.last[n]&&now-AU.last[n]<70)return;AU.last[n]=now;if(SFX[n])SFX[n]()}
 function toggleSound(){AU.on=!AU.on;localStorage.setItem('sylveMute',AU.on?'0':'1');if(AU.on)sfx('up')}
 
 // Musique generative qui change avec le monde (foret, marais, hiver, nuit). Aucun fichier audio.

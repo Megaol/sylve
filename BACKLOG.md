@@ -20,7 +20,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Boss uniques par monde (v0.40) : Souche maudite (Foret), Reine Crapaud (appelle des crapauds), Yeti de givre (cuirasse, insensible au ralenti), Spectre (intangible par moments), Phenix de cendre (vole, renait une fois).
 - [x] Bilan de fin de partie (v0.42) : vague, duree, monstres, boss, graines, degats par gardien en barres + conseil automatique.
 - [x] Succes de collection (v0.43) : Naturaliste, Chasseur de legendes, Anneaux de maitre, Gardien des reliques, Toutes les formes. Ecran Succes compact (20 lignes) avec progression.
-- [ ] Sons propres aux boss (cri a l'arrivee, son de capacite : invocation, intangible, renaissance) dans audio.js.
+- [x] Sons propres aux boss (v0.44) : cri different par boss a l'arrivee, sons d'invocation, d'intangibilite, de renaissance et fanfare de victoire.
 - [ ] Monde 6 apres la vague 100 (nouveau sol, arbre, monstres) pour prolonger la fin de jeu.
 - [ ] 8e gardien debloque par les Anneaux (ex. Herisson : renvoie une partie des degats ou etourdit), dessine a la main.
 - [ ] Animations dessinees a la main pour l'archer, le loup et les boss (remplacer la 2e image calculee).
