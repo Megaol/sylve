@@ -71,3 +71,4 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.88 Test des 8 gardiens a niveau egal (vagues 25-90) : la Morille ecrasait tout en fin de partie (poison en % PV max : 143k contre 5-18k) -> partie % PV max plafonnee aux degats du tir (poisonCap). Herisson dans la norme. Chouette la plus forte par gardien mais la plus chere.
 - [ ] Idee : la sim 24 h finit tous les charmes au max (5x10) : ajouter de nouveaux charmes ou un niveau max plus haut pour le long terme.
 - [ ] Idee : meteo rare "Pluie d'etoiles" (plus de dores) et evenement "Migration" (vague bonus de monstres a seve).
+- [x] v0.91 Expeditions (record 30) : 3 expeditions en temps reel (30 min / 2 h / 8 h), graines + charme/relique.
