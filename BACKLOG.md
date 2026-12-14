@@ -36,6 +36,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Croissance de l'arbre (v0.58) : 4 ameliorations de partie sans plafond payees en seve (cout x sapM pour suivre l'inflation), toucher l'arbre. Sim 24 h : vague 100 en 16 h (avant 22 h).
 - [x] Gardiens evolues jusqu'au niveau 25 (v0.59) : +50% degats de base par niveau, cout x1.22 par niveau x multiplicateur de seve.
 - [x] v0.60 Offrande (sève -> graines, coût x2.2) + nombres abrégés partout (fmtI).
+- [x] v0.61 Colere de la foret : competence active (degats 25% PV max, 5% boss, ralentit 3 s, recharge 45 s), des la vague 5.
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
