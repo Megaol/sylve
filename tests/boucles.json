@@ -1,77 +1,77 @@
 {
- "date": "2026-12-14T17:45:18.802Z",
+ "date": "2026-12-14T17:51:09.661Z",
  "resultat": "OK",
  "echecs": [],
  "erreursPage": [],
  "detail": {
   "normal_1h": {
-   "graines": 1799,
+   "graines": 1767,
    "anneaux": 0,
    "parties": 20
   },
   "abandon_apres_1": {
-   "graines": 1706,
+   "graines": 1713,
    "anneaux": 0,
    "parties": 123
   },
   "abandon_apres_3": {
-   "graines": 1706,
+   "graines": 1692,
    "anneaux": 0,
    "parties": 83
   },
   "abandon_apres_8": {
-   "graines": 1662,
+   "graines": 1722,
    "anneaux": 0,
    "parties": 45
   },
   "abandon_apres_15": {
-   "graines": 1763,
+   "graines": 1818,
    "anneaux": 0,
    "parties": 29
   },
   "abandon_apres_16": {
-   "graines": 1852,
+   "graines": 1855,
    "anneaux": 0,
    "parties": 27
   },
   "abandon_apres_25": {
-   "graines": 1930,
+   "graines": 1808,
    "anneaux": 0,
    "parties": 21
   },
   "trans_normal_1h": {
-   "graines": 681,
-   "anneaux": 56,
+   "graines": 661,
+   "anneaux": 46,
    "parties": 22
   },
   "trans_abandon_apres_1": {
-   "graines": 706,
+   "graines": 703,
    "anneaux": 0,
    "parties": 123
   },
   "trans_abandon_apres_3": {
-   "graines": 900,
+   "graines": 887,
    "anneaux": 0,
-   "parties": 83
+   "parties": 82
   },
   "trans_abandon_apres_8": {
-   "graines": 1028,
+   "graines": 1044,
    "anneaux": 0,
-   "parties": 45
+   "parties": 46
   },
   "trans_abandon_apres_15": {
-   "graines": 725,
-   "anneaux": 59,
+   "graines": 702,
+   "anneaux": 64,
    "parties": 28
   },
   "trans_abandon_apres_16": {
-   "graines": 677,
-   "anneaux": 54,
+   "graines": 683,
+   "anneaux": 55,
    "parties": 27
   },
   "trans_abandon_apres_25": {
-   "graines": 692,
-   "anneaux": 60,
+   "graines": 693,
+   "anneaux": 51,
    "parties": 23
   },
   "offrandes_seve_1e30": {

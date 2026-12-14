@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 24,
+ "ecrans": 25,
  "erreursPage": [],
  "detail": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "ecran": "graines-onglet2",
-   "textes": 14,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -116,6 +116,13 @@
    "erreur": null
   },
   {
+   "ecran": "epreuves",
+   "textes": 54,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "forets-confirmer",
    "textes": 45,
    "hors": [],
@@ -131,7 +138,7 @@
   },
   {
    "ecran": "aide",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "erreur": null
