@@ -55,6 +55,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.77 Mode Auto pose aussi les gardiens sur les dalles vides (privilegie synergies entre types differents et variete).
 - [x] (v0.78) Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [x] v0.78 Animation de tir : recul du gardien vers l arriere + eclair a la bouche (couleur du gardien), la Ronce se gonfle quand elle frappe.
+- [x] v0.79 Portail : plus de montee infinie (depart = moitie de la meilleure vague des 5 dernieres parties, graines surtout sur les vagues jouees, 15 vagues jouees pour transcender), sauvegardes gonflees par le bug de l arbre immortel reparees (record ramene a 250).
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
 - [ ] Records par monde dans l'ecran Succes (meilleure vague atteinte dans chaque monde, temps du record).
 - [x] (v0.75) Equilibrage apres serie 6 : sim 24 h = vague 100 en 8 h (avant 16 h), 251 Anneaux, seve max 37M : portail + charmes + synergies accelerent trop la fin de jeu, verifier que l'Offrande sert (robot : 0 offrande) et le cout de "Finir avec la seve" de l'Herbier.
