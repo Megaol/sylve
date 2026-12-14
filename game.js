@@ -3,7 +3,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let TSH=1;const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),LUM={};g.fillText=function(t,x,y,m){const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}return m!=null?FT(t,x,y,m):FT(t,x,y)}}
-const BUILD=76,VERSION='0.76';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=77,VERSION='0.77';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -176,7 +176,8 @@ function tapHerb(x,y){const c=S.herb.cur;if(c&&!S.over&&y>476&&y<506&&x>40&&x<32
  if(c){if(c.k!==t.key)toast('Une seule recherche a la fois');return}if(hbL(t.key)>=t.max)return;if(S.seeds<cost){toast('Il faut '+fmtI(cost)+' graines');return}
  S.seeds-=cost;S.herb.cur={k:t.key,end:Date.now()+hbTime(t)*1000};sfx('place');save()}
 function autoOk(){return B.auto&&((S.best||0)>=B.auto.from||S.rings>0)}
-function autoTick(){if(!S.auto||!autoOk()||S.over)return;for(let n=0;n<B.auto.buys;n++){const C=[];S.guards.forEach(u=>{if(u.lv<5||(u.evo!=null&&u.lv<(B.maxLv||5)))C.push({c:guCost(u),f:()=>{u.lv++}})});
+function autoTick(){if(!S.auto||!autoOk()||S.over)return;{const n=B.stages[stage()].slots,GK=Object.keys(B.guardians);for(let i=0;i<n;i++){if(S.guards.some(q=>q.slot==i))continue;const ok=GK.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);if(!ok.length)break;const used=S.guards.map(q=>q.type);
+ const sc=k=>synPick(i,k).filter(r=>r.a!==r.b).length*2+synPick(i,k).length+(used.includes(k)?0:3)+B.guardians[k].cost/100,k=ok.sort((a,b)=>sc(b)-sc(a))[0];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1+rtL('racines'),cd:0});const p=slotPos(i);burst(p.x,p.y,'#8cc76a',8);sfx('place')}}for(let n=0;n<B.auto.buys;n++){const C=[];S.guards.forEach(u=>{if(u.lv<5||(u.evo!=null&&u.lv<(B.maxLv||5)))C.push({c:guCost(u),f:()=>{u.lv++}})});
  if(B.growth&&S.tutDone)B.growth.forEach(q=>{if(grL(q.key)<q.max)C.push({c:grCost(q),f:()=>{S.gr[q.key]=grL(q.key)+1;if(q.key==='hp'){const a=S.maxhp/(1+q.per*(grL('hp')-1))*q.per;S.maxhp+=a;S.hp+=a}}})});
  const o=C.sort((a,b)=>a.c-b.c)[0];if(!o||S.sap<o.c)break;S.sap-=o.c;o.f();S.stats.autoBuys=(S.stats.autoBuys||0)+1}
  if(wrathOk()&&!(S.wrathCd>0)&&(S.mons.length>=B.auto.wrathMons||S.mons.some(m=>B.monsters[m.k].boss)))wrath()}
@@ -247,7 +248,7 @@ const CODEX=[
  ['Charmes',"Trouves rarement sur les boss et les vagues d'elite. Donne chaque charme a un type de gardien (menu Graines > Charmes). Un doublon le fait monter de niveau."],
  ['Dores et elites',"Un monstre DORE court vite : tue-le pour des graines et beaucoup de seve. Une vague d'ELITE a des monstres plus solides mais rapporte plus, et des graines si tu la vaincs."],
  ['Portail',"Des le record vague 40 : renais directement a la moitie de ton record, avec la seve qu'auraient rapporte les vagues sautees."],
- ['Mode Auto',"Record 25 ou 1 Anneau : menu Graines > Options > Mode Auto. Achete tout seul les ameliorations les moins cheres et lance la Colere."],
+ ['Mode Auto',"Record 25 ou 1 Anneau : menu Graines > Options > Mode Auto. Pose tout seul les gardiens sur les dalles vides (en cherchant les synergies), achete les ameliorations les moins cheres et lance la Colere."],
  ['Hors-ligne',"Quand tu reviens, l'arbre a recolte de la seve pendant ton absence (limite de temps, augmentee par les talents et l'Herbier)."]];
 function cdxRects(){return CODEX.map((c,i)=>({i,x:20+(i%2)*164,y:84+Math.floor(i/2)*44,w:156,h:36}))}
 function drawCodex(){pbg('#141a12');pbanner('Aide',180,36);g.textAlign='center';g.font='11px Pix,monospace';g.fillStyle='#cfd8c0';g.fillText('Touche un sujet',180,62);g.textAlign='left';
@@ -497,7 +498,7 @@ function tap(e){
   if(hit.id==='col'){S.view='col';return}
   if(hit.id==='charm'){S.view='charm';return}
   if(hit.id==='herb'){hbCheck();S.view='herb';return}
-  if(hit.id==='oauto'){S.auto=S.auto?0:1;toast(S.auto?'Esprit de la foret : ameliorations et Colere automatiques':'Mode automatique coupe');return}
+  if(hit.id==='oauto'){S.auto=S.auto?0:1;toast(S.auto?'Esprit de la foret : pose, ameliorations et Colere automatiques':'Mode automatique coupe');return}
   if(hit.id==='onum'||hit.id==='ofx'){if(hit.id==='onum')OPT.nums=OPT.nums?0:1;else OPT.fx=OPT.fx?0:1;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}if(!OPT.fx){PART.length=0;FX.length=0}if(!OPT.nums)NUM.length=0;return}
   if(hit.id==='exp'){exportSave();return}
   if(hit.id==='imp'){importSave();return}
