@@ -3,7 +3,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let TSH=1,REPAIRED=0;const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),LUM={};g.fillText=function(t,x,y,m){const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}return m!=null?FT(t,x,y,m):FT(t,x,y)}}
-const BUILD=82,VERSION='0.82';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=83,VERSION='0.83';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -12,7 +12,7 @@ window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
 const UP0=()=>({dmg:0,sap:0,start:0,hp:0,crit:0,haste:0,seedb:0});
 function fresh(p){p=p||{};PROJ.length=0;FX.length=0;NUM.length=0;const up=Object.assign(UP0(),p.up||{}),mh=Math.round((B.treeHp+20*up.hp+relSum('hp',p.relics))*(1+hbV('ecorce',p)));return{wrathCd:0,sap:Math.round((20+15*up.start)*(1+rtV('pousse',p))),total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
- seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],rt:p.rt||{},gr:{},off:0,seen:p.seen||{},gifts:p.gifts||0,miles:p.miles||0,weekly:p.weekly||null,tips:p.tips||{},run:{dmg:{},k:0,b:0,t:0,sap:0},evoSeen:p.evoSeen||{},herb:p.herb||{lv:{},cur:null},pStart:0,recent:p.recent||[],fix79:p.fix79||0,charms:p.charms||{},chEq:p.chEq||{},auto:p.auto||0,portal:p.portal||0,t:Date.now()}}
+ seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],rt:p.rt||{},gr:{},off:0,seen:p.seen||{},gifts:p.gifts||0,miles:p.miles||0,weekly:p.weekly||null,tips:p.tips||{},run:{dmg:{},k:0,b:0,t:0,sap:0},evoSeen:p.evoSeen||{},herb:p.herb||{lv:{},cur:null},pStart:0,recent:p.recent||[],wRec:p.wRec||{},wTime:p.wTime||{},fix79:p.fix79||0,charms:p.charms||{},chEq:p.chEq||{},auto:p.auto||0,portal:p.portal||0,t:Date.now()}}
 let TOAST={s:'',until:0},LORE=null;function toast(s){TOAST={s,until:performance.now()+3500}}
 function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:a.type=='bestiary'?Object.keys(S.seen||{}).length:a.type=='bossTypes'?Object.keys(S.seen||{}).filter(k=>B.monsters[k]&&B.monsters[k].boss&&S.seen[k]>0).length:a.type=='rtMax'?(B.ringTalents||[]).filter(t=>rtL(t.key)>=t.max).length:a.type=='relics'?(S.relics||[]).length:a.type=='evo'?Object.keys(S.evoSeen||{}).length:a.type=='gifts'?(S.gifts||0):0}
 let TIP=null,TIPL=0;const TIPS=[
@@ -258,6 +258,13 @@ function drawCodex(){pbg('#141a12');pbanner('Aide',180,36);g.textAlign='center';
  else{const c=CODEX[S.cdx],L=wrapT(c[1],44);ppanel(14,80,332,60+L.length*16,'#1e2618');g.fillStyle='#f2d649';g.font='14px Pix,monospace';g.fillText(c[0],28,106);g.fillStyle='#fff';g.font='12px Pix,monospace';L.forEach((l,i)=>g.fillText(l,28,130+i*16))}
  pbtn(90,600,180,28,'#6a6a6a');g.fillStyle='#fff';g.font='13px Pix,monospace';g.textAlign='center';g.fillText(S.cdx==null?'Retour':'Sujets',180,619);g.textAlign='left'}
 function tapCodex(x,y){if(y>596&&x>86&&x<274){if(S.cdx==null)S.view=null;else S.cdx=null;return}if(S.cdx==null){const h=cdxRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(h)S.cdx=h.i}}
+function drawRecords(){const st=S.stats,fm=t=>t>=3600?Math.floor(t/3600)+' h '+String(Math.floor(t%3600/60)).padStart(2,'0'):Math.floor(t/60)+' min';
+ ppanel(14,88,332,118,'#1a1a26');g.font='12px Pix,monospace';const L=[['Meilleure vague',S.best||0],['Monstres tues',fmtI(st.kills)],['Boss vaincus',st.bosses],['Renaissances',st.rebirths],['Transcendances',st.transc||0],['Temps de jeu',fm(st.time)]];
+ L.forEach(([a,b],i)=>{g.fillStyle='#cfd8e8';g.fillText(a,28,110+i*16);g.textAlign='right';g.fillStyle='#f2d649';g.fillText(String(b),332,110+i*16);g.textAlign='left'});
+ ppanel(14,216,332,40+B.biomes.length*30,'#1a1a26');g.fillStyle='#e8c8a0';g.font='12px Pix,monospace';g.fillText('Monde',28,238);g.textAlign='right';g.fillText('Record',236,238);g.fillText('Plus rapide',332,238);g.textAlign='left';
+ B.biomes.forEach((b,i)=>{const y=264+i*30,r=(S.wRec||{})[i],t=(S.wTime||{})[i];g.fillStyle=r?'#2a3a2a':'#222';g.fillRect(22,y-16,316,24);g.fillStyle=r?'#fff':'#666';g.font='12px Pix,monospace';g.fillText(r?b.name:'???',30,y);g.textAlign='right';g.fillStyle=r?'#f2d649':'#666';g.fillText(r?'vague '+r:'-',236,y);g.fillStyle=r?'#8cc76a':'#666';g.fillText(i===0?'-':t?fm(t):'-',332,y);g.textAlign='left'});
+ g.fillStyle='#8a8a7a';g.font='10px Pix,monospace';g.fillText('Plus rapide : partie sans portail',20,290+B.biomes.length*30);
+ g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche pour revenir',180,H-12);g.textAlign='left'}
 function sanitize(){const num=(o,k,d)=>{if(typeof o[k]!=='number'||!isFinite(o[k]))o[k]=d};
  num(S,'sap',20);num(S,'total',0);num(S,'wave',0);num(S,'seeds',0);num(S,'timer',3);num(S,'hp',100);num(S,'maxhp',Math.max(100,S.hp));num(S,'best',S.wave||0);
  if(S.up&&typeof S.up==='object')B.seedUpgrades.forEach(u=>num(S.up,u.key,0));num(S,'rings',0);if(!S.gr||typeof S.gr!=='object')S.gr={};if(!S.herb||typeof S.herb!=='object')S.herb={lv:{},cur:null};if(!S.herb.lv||typeof S.herb.lv!=='object')S.herb.lv={};if(S.herb.cur&&!(S.herb.cur.end>0))S.herb.cur=null;num(S,'miles',0);num(S,'auto',0);num(S,'portal',0);num(S,'pStart',0);if(!Array.isArray(S.recent))S.recent=[];S.recent=S.recent.filter(v=>typeof v==='number'&&isFinite(v));if(!S.fix79){S.fix79=1;const cap=B.portal&&B.portal.repairCap;if(cap&&S.best>cap){S.best=cap;if(B.milestones)S.miles=Math.min(S.miles||0,Math.floor(cap/B.milestones.every));S.recent=[];REPAIRED=1}}if(!S.charms||typeof S.charms!=='object')S.charms={};if(!S.chEq||typeof S.chEq!=='object')S.chEq={};if(B.milestones&&S.miles===0&&S.best>=B.milestones.every)S.miles=Math.floor(S.best/B.milestones.every);if(!S.tips||typeof S.tips!=='object')S.tips={};if(!S.run||typeof S.run!=='object'||typeof S.run.dmg!=='object')S.run={dmg:{},k:0,b:0,t:0};if(!S.seen||typeof S.seen!=='object'){S.seen={};Object.entries(B.monsters).forEach(([k,m])=>{if(!m.boss&&m.from<=(S.best||0))S.seen[k]=0})}if(!S.evoSeen||typeof S.evoSeen!=='object')S.evoSeen={};(S.guards||[]).forEach(u=>{if(u&&(u.evo===0||u.evo===1))S.evoSeen[u.type+'_'+u.evo]=1});if(!S.rt||typeof S.rt!=='object')S.rt={};(B.ringTalents||[]).forEach(t=>{S.rt[t.key]=Math.max(0,Math.min(t.max,S.rt[t.key]|0))});
@@ -270,6 +277,7 @@ function pickType(bi){const bm=B.biomes[bi],ok=Object.entries(B.monsters).filter
  let w=ok.reduce((a,e)=>a+wt(e),0),r=Math.random()*w;for(const e of ok){r-=wt(e);if(r<=0)return e[0]}return ok[0][0]}
 function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();weeklyCheck();mileCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
  Object.values(B.monsters).forEach(m=>{if(m.label&&m.from===S.wave)toast('Nouveau : '+m.label)});
+ S.wRec=S.wRec||{};S.wRec[bi]=Math.max(S.wRec[bi]||0,S.wave);if(bi!==biomeIdx(S.wave-1)&&!S.pStart&&S.run){S.wTime=S.wTime||{};if(!S.wTime[bi]||S.run.t<S.wTime[bi])S.wTime[bi]=Math.round(S.run.t)}
  if(bi!==biomeIdx(S.wave-1)){toast('Nouveau monde : '+bm.name);if(bm.lore)LORE={s:bm.lore,t:6};S.texts.push({x:180,y:140,t:3,s:bm.name.toUpperCase()})}
  const X=B.special;if(X&&S.eliteW===S.wave-1&&S.wave>1){const es=X.eliteSeeds+Math.floor(S.wave/50)+hbL('elite');S.seeds+=es;S.stats.elites=(S.stats.elites||0)+1;chDrop(B.charms&&B.charms.elite);S.texts.push({x:180,y:0,t:2,s:'Elite vaincue ! +'+es+' graines'});sfx('bossKill')}S.eliteW=0;
  const EL=X&&S.wave>=X.eliteFrom&&S.wave%B.bossEvery!=0&&Math.random()<X.eliteP;if(EL){S.eliteW=S.wave;S.texts.push({x:180,y:0,t:2.5,s:"VAGUE D'ELITE"});SHAKE=0.3}
@@ -397,9 +405,9 @@ function menuRects(){const r=[];
  L.forEach((id,i)=>r.push({id,x:20+(i%3)*110,y:y+Math.floor(i/3)*38,w:100,h:30}));return r}
 function drawAch(){
  pbg('#0e0e12');g.textAlign='center';g.fillStyle='#fff';g.font='20px Pix,monospace';pbanner('Succes',180,36);
- const st=S.stats;g.font='11px Pix,monospace';g.fillStyle='#cfd8e8';g.fillText('Monstres '+st.kills+'  Boss '+st.bosses+'  Renaiss. '+st.rebirths+'  Anneaux '+S.rings,180,58);
- g.fillText('Meilleure vague '+S.best+'  Temps '+Math.floor(st.time/60)+' min',180,74);g.textAlign='left';
- const n=B.achievements.length,rh=Math.min(34,Math.floor((H-112)/n)),big=rh>=32;B.achievements.forEach((a,i)=>{const y=86+i*rh,done=S.ach[a.id];g.fillStyle=done?'#2a5a34':'#2a2a2a';g.fillRect(16,y,328,rh-3);
+ const st=S.stats;[['Succes',0],['Records',1]].forEach(([t,k])=>{const x=70+k*120,on=(S.achTab||0)===k;pbtn(x,52,100,24,on?'#4f6a8a':'#2a2a3a');g.fillStyle=on?'#fff':'#aaa';g.font='12px Pix,monospace';g.fillText(t,x+50,68)});g.textAlign='left';
+ if(S.achTab===1){drawRecords();return}
+ const n=B.achievements.length,rh=Math.min(34,Math.floor((H-120)/n)),big=rh>=32;B.achievements.forEach((a,i)=>{const y=86+8+i*rh,done=S.ach[a.id];g.fillStyle=done?'#2a5a34':'#2a2a2a';g.fillRect(16,y,328,rh-3);
   g.fillStyle=done?'#9fe8a8':'#aaa';g.font=''+(big?12:11)+'px Pix,monospace';g.fillText((done?'[x] ':'[ ] ')+a.label,24,y+(big?13:10));g.font=(big?11:10)+'px Pix,monospace';g.fillStyle=done?'#cfe8d4':'#888';g.fillText(a.desc,24,y+(big?26:20));
   g.textAlign='right';g.fillStyle='#f2d649';g.fillText('+'+a.seeds,336,y+(big?13:10));if(!done){g.fillStyle='#888';g.fillText(Math.floor(Math.min(achVal(a),a.val))+'/'+a.val,336,y+(big?26:20))}g.textAlign='left'});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche pour revenir',180,H-12);g.textAlign='left'}
@@ -496,6 +504,7 @@ function tap(e){
  if(S.view==='charm'){tapCharm(x,y);return}
  if(S.view==='col'&&x>246&&y<42){S.view='gard';return}
  if(S.view==='gard'){tapGard(x,y);return}
+ if(S.view==='ach'&&y>48&&y<80){S.achTab=x<180?0:1;return}
  if(S.view==='ach'||S.view==='col'||S.view==='run'){S.view=null;return}
  if(S.view==='rt'){const h=rtRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h){S.view=null;return}const t=h.t,c=rtCost(t);if(!rtOpen(t)){toast('2e cercle : '+B.ringRow2+' niveaux du 1er cercle requis');return}if(rtL(t.key)<t.max&&ringFree()>=c){S.rt[t.key]=rtL(t.key)+1;if(t.key==='pousse'&&!S.wave)S.sap=Math.round(S.sap*(1+t.per*rtL(t.key))/(1+t.per*(rtL(t.key)-1)));sfx('up');save()}else toast(rtL(t.key)>=t.max?'Deja au maximum':'Il faut '+c+' anneaux libres');return}
  if(S.over||S.menu){const wasT=S.confirmT;S.confirmT=false;const hit=menuRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);
