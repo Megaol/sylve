@@ -44,6 +44,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.66 Portail de depart (record 40) : renaitre a la moitie du record avec 80 % de la seve correspondante.
 - [x] v0.67 Charmes (5 : degats, cadence, portee, critique, anti-boss), trouves sur boss/elites (rares), niveau max 10, equipes par type de gardien.
 - [x] v0.68 Retours Corentin : couts (niv 5+, croissance, offrande, herbier) ne montent plus avec l amelioration Seve (costM), soin de la Fee +50%/niv, menu Graines allege (Options a part, fond opaque), Fiches des gardiens dans la Collection, synergies expliquees. Bug corrige : Collection plantait (v0.67).
+- [x] v0.69 Textes nets : canvas haute definition (x2/x3 selon l ecran), police pixel Tiny5 (OFL), ombre portee sur les textes clairs.
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
