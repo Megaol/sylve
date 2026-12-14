@@ -83,10 +83,16 @@ const NEWS=[['Boss a 2 phases','Sous 50 % de vie, chaque boss gagne un nouveau p
 function drawNews(T){g.fillStyle='rgba(10,6,20,.8)';g.fillRect(0,0,W,H);ppanel(20,70,320,500,'#1c1a2c');g.textAlign='center';g.fillStyle='#f2d649';g.font='20px Pix,monospace';pbanner('Mise a jour '+VERSION,180,96);g.fillStyle='#c8c0e0';g.font='12px Pix,monospace';g.fillText("L'arbre grandit encore...",180,126);
  NEWS.forEach((n,i)=>{const y=150+i*66;g.textAlign='left';g.fillStyle=n[2];g.fillRect(40,y+2,8,8);g.font='15px Pix,monospace';g.fillText(n[0],56,y+12);g.fillStyle='#ddd';g.font='12px Pix,monospace';const w=n[1].split(' ');let l='',yy=y+32;w.forEach(t=>{if(g.measureText(l+t).width>270){g.fillText(l,56,yy);yy+=16;l=''}l+=t+' '});g.fillText(l,56,yy)});
  g.textAlign='center';g.fillStyle=0.5+0.5*Math.sin(T*4)>0.5?'#9fe8a8':'#7fc888';g.font='14px Pix,monospace';g.fillText('Touche pour jouer',180,552);g.textAlign='left'}
-function drawAway(){const a=S.away,h=Math.floor(a.s/3600),m=Math.floor(a.s%3600/60);g.fillStyle='rgba(10,6,20,.7)';g.fillRect(0,0,W,H);ppanel(36,196,288,208,'#221a2e');g.textAlign='center';
- g.fillStyle='#f2d649';g.font='16px Pix,monospace';g.fillText('Pendant ton absence',180,232);g.fillStyle='#ddd';g.font='12px Pix,monospace';g.fillText((h?h+' h ':'')+m+' min',180,256);
- g.fillStyle='#8cc76a';g.font='22px Pix,monospace';g.fillText('+'+fmtI(a.sap)+' seve',180,300);g.fillStyle='#bbb';g.font='11px Pix,monospace';g.fillText('Tes gardiens ont recolte pour toi',180,326);if(a.capped)g.fillText('(maximum '+offCap()+' h atteint)',180,344);
- g.fillStyle='#f2d649';g.font='13px Pix,monospace';g.fillText('Touche pour continuer',180,382);g.textAlign='left'}
+// Retour d'absence detaille (v1.27) : seve, herbier, expedition, defi du jour en une vue
+function drawAway(){const a=S.away,h=Math.floor(a.s/3600),m=Math.floor(a.s%3600/60),R=[];
+ if(S.herb&&S.herb.cur){const t=hbT(S.herb.cur.k),l=hbLeft();R.push(['Herbier',(t?t.name:'')+(l<=0?' : prete !':' : '+fmtT(l)),l<=0?'#8cdc8c':'#ddd'])}else if(hbOk&&hbOk())R.push(['Herbier','libre : lance une recherche','#e8c8a0']);
+ if(S.xp){const t=xpT(S.xp.k),l=xpLeft();R.push(['Expedition',(t?t.name:'')+(l<=0?' : de retour !':' : '+fmtT(l)),l<=0?'#8cdc8c':'#ddd'])}else if(xpOk&&xpOk())R.push(['Expedition','troupe au repos','#e8c8a0']);
+ {const d=daily();if(d){const n=d.t?d.t.length:1,lv=d.lv||0;R.push(['Defi du jour',lv>=n?'3 medailles':'medailles '+lv+'/'+n+' (vague '+(d.t?d.t[lv]:d.target)+')',lv>=n?'#8cdc8c':'#f2d649'])}}
+ const ph=170+R.length*20,py=Math.round(320-ph/2);g.fillStyle='rgba(10,6,20,.7)';g.fillRect(0,0,W,H);ppanel(30,py,300,ph,'#221a2e');g.textAlign='center';
+ g.fillStyle='#f2d649';g.font='16px Pix,monospace';g.fillText('Pendant ton absence',180,py+32);g.fillStyle='#ddd';g.font='12px Pix,monospace';g.fillText((h?h+' h ':'')+m+' min',180,py+54);
+ g.fillStyle='#8cc76a';g.font='22px Pix,monospace';g.fillText('+'+fmtI(a.sap)+' seve',180,py+90);g.fillStyle='#bbb';g.font='11px Pix,monospace';g.fillText(a.capped?'Recolte des gardiens (maximum '+offCap()+' h atteint)':'Tes gardiens ont recolte pour toi',180,py+110);
+ g.font='12px Pix,monospace';R.forEach((r,i)=>{const y=py+138+i*20;g.textAlign='left';g.fillStyle='#9ab0a0';g.fillText(r[0],46,y);g.textAlign='right';g.fillStyle=r[2];g.fillText(r[1],314,y)});
+ g.textAlign='center';g.fillStyle='#f2d649';g.font='13px Pix,monospace';g.fillText('Touche pour continuer',180,py+ph-14);g.textAlign='left'}
 function drawTitle(T){
  g.fillStyle='rgba(8,14,10,.7)';g.fillRect(0,0,W,H);g.fillStyle='rgba(8,14,10,.85)';g.fillRect(0,0,W,70);g.fillRect(0,H-60,W,60);g.textAlign='center';
  for(let i=0;i<14;i++){const x=(i*53+T*12*(1+i%3))%380-10,y=(i*97+T*(18+i%4*6))%(H+20)-10;g.fillStyle=i%2?'#8cc76a':'#e8b04a';g.fillRect(Math.round(x+Math.sin(T+i)*6),Math.round(y),4,2);g.fillRect(Math.round(x+Math.sin(T+i)*6)+1,Math.round(y)-1,2,4)}
