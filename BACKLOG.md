@@ -10,7 +10,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Lisibilite : defi + quetes regroupes dans un bandeau "Objectifs" repliable.
 - [x] Evolution niveau 5 : chaque gardien choisit entre 2 specialisations (debloque au record vague 30).
 - [ ] Formes evoluees dessinees a la main pour les 14 specialisations (aujourd'hui : halo dore + etoile).
-- [ ] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
+- [x] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
 - [ ] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
 - [ ] Animations 2 images pour gardiens et monstres (meme palette, dessinees a la main).
 - [ ] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
