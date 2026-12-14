@@ -54,7 +54,8 @@ function tap(e){
  if(S.evo!=null){const u=S.guards.find(q=>q.slot==S.evo);S.evo=null;if(u&&y>530&&y<604){const k=x<180?0:1,c=evoCost();if(S.sap>=c&&u.evo==null){S.sap-=c;u.evo=k;S.evoSeen[u.type+'_'+k]=1;sfx('up');burst(slotPos(u.slot).x,slotPos(u.slot).y,'#f2d649',20);toast(B.evolution.paths[u.type][k].name+' !');save()}else if(u.evo==null)toast('Il faut '+fmtI(c)+' seve')}return}
  if(!S.menu&&!S.over&&S.tutDone&&x<214&&y>64&&y<(S.qOpen?166:88)){S.qOpen=!S.qOpen;return}
  if(!S.menu&&x>232&&x<354&&y<38){S.menu=true;S.pick=null;return}
- if(S.grow&&B.offering&&y>506&&y<531&&x>190){const c=offCost();if(S.sap>=c){S.sap-=c;S.off=(S.off||0)+1;const n=offGain();S.seeds+=n;S.texts.push({x:CX,y:CY-70,t:1.6,s:'+'+n+' graines'});burst(CX,CY-40,'#ffe680',14);sfx('up')}else toast('Offrande : il faut '+fmtN(c)+' seve');return}
+ if(S.grow&&B.offering&&y>506&&y<531&&x>320){const L=offList();S.offK=L[(L.indexOf(offK())+1)%L.length];toast('Offrande : '+offTxt(S.offK));sfx('ui');return}
+ if(S.grow&&B.offering&&y>506&&y<531&&x>190){const c=offCost();if(S.sap>=c){S.sap-=c;const t=offDo();S.texts.push({x:CX,y:CY-70,t:1.6,s:t});burst(CX,CY-40,'#ffe680',14);sfx('up')}else toast('Offrande : il faut '+fmtN(c)+' seve');return}
  if(S.grow){const i=Math.floor((x-6)/88);if(y>530&&y<604&&i>=0&&i<4&&B.growth[i]){const q=B.growth[i],c=grCost(q);if(grL(q.key)>=q.max)toast('Maximum atteint');else if(S.sap>=c){S.sap-=c;S.gr[q.key]=grL(q.key)+1;if(q.key==='hp'){const a=S.maxhp/(1+q.per*(grL('hp')-1))*q.per;S.maxhp+=a;S.hp+=a}sfx('up');burst(CX,CY-30,'#8cc76a',6)}else toast('Il faut '+fmtN(c)+' seve');return}S.grow=false;return}
  if(S.pick===null&&!S.over&&!S.menu&&S.tutDone&&B.growth&&S.chal!=='calme'&&Math.hypot(x-CX,y-(CY-30))<38){S.grow=true;return}
  if(S.pick!==null){let bh=false;Object.keys(B.guardians).forEach((k,i)=>{const b=btn(i),G=B.guardians[k];if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h)bh=true;

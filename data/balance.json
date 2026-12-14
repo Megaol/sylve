@@ -360,7 +360,7 @@
   },
   "golem": {"color": "#8a8a98", "hp": 3.2, "speed": 13, "sap": 18, "damage": 16, "from": 125, "weight": 1, "label": "Golem de cristal (armure 40%)", "armor": 0.4, "minBiome": 6},
   "follet": {"color": "#9ae8c8", "hp": 0.9, "speed": 30, "sap": 10, "damage": 10, "from": 125, "weight": 1, "label": "Feu follet (se teleporte)", "blink": {"every": 3, "dist": 45}, "minBiome": 6},
-  "bossAurore": {"color": "#9ae8c8", "hp": 16, "speed": 10, "sap": 220, "damage": 80, "from": 999, "weight": 0, "boss": 1, "p2": {"speed": 13, "shield": {"every": 3.5, "frac": 0.15}, "blink": {"every": 4, "dist": 35}, "desc2": "se brise en eclats de lumiere"}, "label": "Colosse d'aurore", "shield": {"every": 6, "frac": 0.12}, "desc": "se couvre d'un bouclier de cristal toutes les 6 s"}
+  "bossAurore": {"color": "#9ae8c8", "hp": 16, "speed": 10, "sap": 220, "damage": 80, "from": 999, "weight": 0, "boss": 1, "p2": {"speed": 13, "shield": {"every": 3.5, "frac": 0.15, "charmP": 0.35, "herbMin": 10}, "blink": {"every": 4, "dist": 35}, "desc2": "se brise en eclats de lumiere"}, "label": "Colosse d'aurore", "shield": {"every": 6, "frac": 0.12}, "desc": "se couvre d'un bouclier de cristal toutes les 6 s"}
  },
  "monsterBaseHp": 10,
  "monsterHpGrowth": 1.12,
@@ -610,7 +610,7 @@
   {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6}
  ],
  "seedGain": 1.3,
- "build": 132,
+ "build": 133,
  "biomes": [
   {
    "name": "Foret",
@@ -1109,7 +1109,9 @@
  "offering": {
   "base": 300,
   "growth": 2.2,
-  "frac": 0.15
+  "frac": 0.15,
+  "charmP": 0.35,
+  "herbMin": 10
  },
  "wrath": {
   "from": 5,
