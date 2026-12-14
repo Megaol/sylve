@@ -28,7 +28,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Effets d'impact (v0.49) : eclats, anneaux lumineux/givre, flash de la chouette, epines de la ronce qui sortent du sol, trainees ; particules plafonnees a 400.
 - [x] Chiffres flottants (v0.50) : degats (blancs, cumules par monstre), critiques (jaunes, gros, !), soins de l'arbre (verts), soins des champignons, 'esquive' sur le Spectre intangible.
 - [x] Fee (v0.51) : liens pointilles roses animes vers les gardiens renforces, etincelles, soins visibles (croix vertes volant vers l'arbre, halo vert au pied de l'arbre).
-- [ ] Options d'affichage (chiffres, effets) + limites de particules pour l'iPhone.
+- [x] Options (v0.52) : boutons Chiffres oui/non et Effets oui/non dans le menu (sauves a part) ; mesure : ~0,9 ms par image avec 8 gardiens et 22 monstres.
 - [ ] Talents d'Anneaux, 2e rangee : la sim 24 h donne 160 Anneaux et tous les talents presque au max -> ajouter 4-5 talents plus chers (ex. 2e evolution par gardien, +1 socle, vitesse x3, boss donnent +1 graine).
 - [ ] Petites bulles d'aide la 1re fois qu'une fonction se debloque (Anneaux, Collection, evolutions, Herisson) pour que le joueur les remarque.
 - [ ] Defi de la semaine : regle plus dure + recompense (relique garantie ou Anneau) une fois par semaine.
