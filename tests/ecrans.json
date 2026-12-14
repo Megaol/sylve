@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 21,
+ "ecrans": 24,
  "erreursPage": [],
  "detail": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "ecran": "graines-onglet2",
-   "textes": 12,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -102,6 +102,27 @@
    "erreur": null
   },
   {
+   "ecran": "sanctuaire",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "forets",
+   "textes": 45,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "forets-confirmer",
+   "textes": 45,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "expeditions",
    "textes": 19,
    "hors": [],
@@ -110,7 +131,7 @@
   },
   {
    "ecran": "aide",
-   "textes": 19,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "erreur": null
