@@ -48,5 +48,11 @@ const SC=[
   await p.screenshot({path:path.join(OUT,name+'.png')});
   if(out.length||err)bad++;rep.push({ecran:name,textes:T.length,hors:out,chevauche:[...new Set(ov)].slice(0,8),erreur:err||null});
   console.log((out.length||err?'KO ':ov.length?'!  ':'ok ')+name+(out.length?' hors: '+out.join(' | '):'')+(ov.length?' chevauche: '+ov.length:'')+(err?' ERR '+err:''))}
+ // Vrais touchers : poser un gardien (apercu puis confirmation, puis sans apercu)
+ const taps={};for(const conf of [1,0]){await p.evaluate(`OPT.conf=${conf};S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,sap:200,over:false,menu:false})`);await p.waitForTimeout(100);
+  const P=await p.evaluate(()=>({s:slotPos(0),b:btn(0)}));const c=async(x,y)=>{await p.mouse.click(x,y);await p.waitForTimeout(120)};
+  await c(P.s.x,P.s.y);await c(P.b.x+P.b.w/2,P.b.y+P.b.h/2);if(conf)await c(P.b.x+P.b.w/2,P.b.y+P.b.h/2);
+  const n=await p.evaluate(()=>S.guards.length);taps['pose_apercu_'+(conf?'oui':'non')]=n;if(n!==1){bad++;console.log('KO toucher : gardien non pose (apercu '+(conf?'oui':'non')+')')}}
+ await p.evaluate('OPT.conf=1');rep.push({touchers:taps});
  const res={resultat:bad||errs.length?'ECHEC':'OK',ecrans:rep.length,erreursPage:errs,detail:rep};
  fs.writeFileSync(path.join(__dirname,'ecrans.json'),JSON.stringify(res,null,1));console.log('resultat',res.resultat,'captures',OUT);await b.close();srv.close();process.exit(bad?1:0)})();
