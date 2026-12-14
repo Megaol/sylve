@@ -47,8 +47,8 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.69 Textes nets : canvas haute definition (x2/x3 selon l ecran), police pixel Tiny5 (OFL), ombre portee sur les textes clairs.
 - [x] v0.70 DA des boutons : relief pixel (contour, reflet, ombre, coins coupes) via pbtn(), icones des gardiens dans le choix.
 - [x] v0.71 DA des menus : fonds texturés avec cadre bois et coins feuilles (pbg), bandeaux de titre (pbanner), panneaux bois pour astuces, messages et croissance (ppanel).
+- [x] v0.72 Moteur son : compresseur + reverberation, instruments (cloche FM, corde pincee, bruit filtre), bruitages refaits, son de tir propre a chaque gardien.
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
-- [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
 - [ ] Records par monde dans l'ecran Succes (meilleure vague atteinte dans chaque monde, temps du record).
 - [ ] Equilibrage apres serie 6 : sim 24 h = vague 100 en 8 h (avant 16 h), 251 Anneaux, seve max 37M : portail + charmes + synergies accelerent trop la fin de jeu, verifier que l'Offrande sert (robot : 0 offrande) et le cout de "Finir avec la seve" de l'Herbier.
