@@ -26,10 +26,10 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    for(const k of [1,3,8,15,16,25]){const E=avg(k,tr);out[(tr?'trans_':'')+'abandon_apres_'+k]=E;
     if(E[key]>Math.max(N[key]*(tr?1.5:1.3),N[key]+(tr?8:200)))fails.push((tr?'anneaux':'graines')+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key]+' en jouant')}}
   // B2. meme comparaison avec tous les bonus de fin de jeu au maximum (Sanctuaire, Forets, Epreuves)
-  // Note : relancer tous les 15-25 vagues rapporte ~+50 % de graines/h (vagues faciles plus rapides) : borne, toleree jusqu'a x2.5 (profil max : jouer jusqu'a la mort dans les vagues lentes est volontairement moins rentable ; le test vise les boucles infinies, x5 et plus)
+  // Note : relancer tous les 15-25 vagues rapporte ~+50 % de graines/h (vagues faciles plus rapides) : borne, toleree jusqu'a x2 (endurance v1.24 : ~x1.4 mesure ; profil max : jouer jusqu'a la mort dans les vagues lentes est volontairement moins rentable ; le test vise les boucles infinies, x5 et plus)
   FULL=1;for(const tr of [0,1]){const N=avg(0,tr),key=tr?'anneaux':'graines';out['max_'+(tr?'trans_':'')+'normal_1h']=N;
    for(const k of [1,8,15,25]){const E=avg(k,tr);out['max_'+(tr?'trans_':'')+'abandon_apres_'+k]=E;
-    if(E[key]>Math.max(N[key]*2.5,N[key]+(tr?8:200)))fails.push('bonus max, '+key+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key])}}FULL=0;
+    if(E[key]>Math.max(N[key]*2,N[key]+(tr?8:200)))fails.push('bonus max, '+key+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key])}}FULL=0;
   // C. offrandes en boucle avec une sève enorme
   base();S.sap=1e30;let n=0;while(n<5000&&S.sap>=offCost()){S.sap-=offCost();S.off=(S.off||0)+1;S.seeds+=offGain();n++}
   out.offrandes_seve_1e30={achats:n,graines:S.seeds};if(n>=1000)fails.push('offrandes sans limite');

@@ -607,7 +607,7 @@
   {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6}
  ],
  "seedGain": 1.3,
- "build": 123,
+ "build": 124,
  "biomes": [
   {
    "name": "Foret",
@@ -1230,5 +1230,6 @@
   {"key": "solo", "name": "Solitaire", "rule": "Un seul type de gardien", "type": "seeds", "per": 0.03},
   {"key": "fragile", "name": "Arbre fragile", "rule": "L'arbre commence a 50 % de PV", "type": "hp", "per": 0.04},
   {"key": "calme", "name": "Calme plat", "rule": "Sans Colere ni Croissance", "type": "dmg", "per": 0.04}
- ]}
+ ]},
+ "endurance": {"from": 25, "per": 0.02, "max": 2}
 }
