@@ -1,9 +1,9 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-let TSH=1,REPAIRED=0,NEWSV=95,FONTK=1.05;const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
-{const FT=g.fillText.bind(g),MT=g.measureText.bind(g),LUM={},FC={},cf=()=>{if(!OPT.font)return;const f=g.font;if(f.indexOf('Pix')<0)return;let r=FC[f];if(!r){const k=/([\d.]+)px/.exec(f);r=FC[f]='600 '+Math.round((k?+k[1]:12)*FONTK)+'px -apple-system,system-ui,"Segoe UI",Arial,sans-serif'}g.font=r};g.measureText=function(t){const f=g.font;cf();const v=MT(t);g.font=f;return v};g.fillText=function(t,x,y,m){const F0=g.font;cf();const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
+let TSH=1,REPAIRED=0,NEWSV=95,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
+{const FT=g.fillText.bind(g),MT=g.measureText.bind(g),LUM={},FC={},cf=()=>{const z=TSZ[OPT.tsz|0]||1;if(!OPT.font&&z===1)return;const f=g.font;if(f.indexOf('Pix')<0)return;const key=f+'|'+(OPT.font|0)+'|'+z;let r=FC[key];if(!r){const k=/([\d.]+)px/.exec(f),px=(k?+k[1]:12)*z;r=FC[key]=OPT.font?'600 '+Math.round(px*FONTK)+'px -apple-system,system-ui,"Segoe UI",Arial,sans-serif':px.toFixed(1)+'px Pix,monospace'}g.font=r};g.measureText=function(t){const f=g.font;cf();const v=MT(t);g.font=f;return v};g.fillText=function(t,x,y,m){const F0=g.font;cf();const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}const v=m!=null?FT(t,x,y,m):FT(t,x,y);g.font=F0;return v}}
-const BUILD=96,VERSION='0.96';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=97,VERSION='0.97';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -427,7 +427,7 @@ function drawTitle(T){
  g.fillStyle='#8a8a7a';g.font='11px Pix,monospace';g.fillText('Ajoute a l\'ecran d\'accueil pour jouer en plein ecran',180,H-22);g.fillText('Version '+VERSION,180,H-8);g.textAlign='left'
 }
 function menuRects(){const r=[];
- if(S.view==='opt'){const L=['vm','va','vs','ofont','onum','ofx'];if(autoOk())L.push('oauto');L.push('exp','imp','reset','back');L.forEach((id,i)=>r.push({id,x:60,y:92+i*46,w:240,h:38}));return r}
+ if(S.view==='opt'){const L=['vm','va','vs','ofont','otsz','onum','ofx'];if(autoOk())L.push('oauto');L.push('exp','imp','reset','back');L.forEach((id,i)=>r.push({id,x:60,y:88+i*44,w:240,h:36}));return r}
  B.seedUpgrades.forEach((u,i)=>r.push({id:u.key,x:20,y:96+i*40,w:320,h:36}));
  r.push({id:'main',x:40,y:384,w:280,h:40});let y=430;if(transGain()>0){r.push({id:'trans',x:40,y,w:280,h:30});y+=36}
  if(portalOk()){if(!S.over)r.push({id:'close',x:40,y,w:136,h:30},{id:'portal',x:184,y,w:136,h:30});else r.push({id:'portal',x:40,y,w:280,h:30})}else if(!S.over)r.push({id:'close',x:40,y,w:280,h:30});
@@ -512,6 +512,7 @@ function drawMenu(){
   if(r.id==='codex'){pbtn(r.x,r.y,r.w,r.h,'#6a5a2a');g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Aide',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='opt'||r.id==='back'){g.fillStyle='#4a4a4a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText(r.id==='opt'?'Options':'Retour',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='oauto'){g.fillStyle=S.auto?'#6a4a20':'#3a3a3a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle=S.auto?'#ffe680':'#fff';g.font='11px Pix,monospace';g.textAlign='center';g.fillText('Mode Auto : '+(S.auto?'oui':'non'),r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
+  if(r.id==='otsz'){g.fillStyle='#4a3a6a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Taille du texte : '+['normale','grande','petite'][OPT.tsz|0],r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='ofont'){g.fillStyle='#4a3a6a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Texte : '+(OPT.font?'classique (lisible)':'pixel'),r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='onum'||r.id==='ofx'){const on=r.id==='onum'?OPT.nums:OPT.fx;g.fillStyle=on?'#2f5a4a':'#3a3a3a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='11px Pix,monospace';g.textAlign='center';g.fillText((r.id==='onum'?'Chiffres de degats : ':'Effets visuels : ')+(on?'oui':'non'),r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='reset'){g.fillStyle=S.confirm?'#b03030':'#553';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';
@@ -553,6 +554,7 @@ function tap(e){
   if(hit.id==='herb'){hbCheck();S.view='herb';return}
   if(hit.id==='xp'){S.view='xp';return}
   if(hit.id==='oauto'){S.auto=S.auto?0:1;toast(S.auto?'Esprit de la foret : pose, ameliorations et Colere automatiques':'Mode automatique coupe');return}
+  if(hit.id==='otsz'){OPT.tsz=((OPT.tsz|0)+1)%3;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}
   if(hit.id==='ofont'){OPT.font=OPT.font?0:1;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}
   if(hit.id==='onum'||hit.id==='ofx'){if(hit.id==='onum')OPT.nums=OPT.nums?0:1;else OPT.fx=OPT.fx?0:1;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}if(!OPT.fx){PART.length=0;FX.length=0}if(!OPT.nums)NUM.length=0;return}
   if(hit.id==='exp'){exportSave();return}
