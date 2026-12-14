@@ -25,7 +25,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] 8e gardien Herisson (v0.46) : debloque au 1er Anneau (stade Pousse), pique les 3 monstres les plus proches et peut les etourdir ; evolutions Porc-epic d'acier (5 cibles) et Herisson de braise (etourdit plus).
 - [x] Animations dessinees a la main (v0.47) : 2e image a la main pour archer (pas), loup (course), Reine Crapaud (bouche), Devoreur (machoire), Spectre (traine) ; Phenix bat des ailes. Mecanisme : cle_f2 dans PXS, sinon image calculee.
 - [x] Projectiles visibles (v0.48) : fleche, orbe de luciole, dard, plume, eclat de givre, epine ; degats appliques a l'impact.
-- [ ] Effets d'impact propres a chaque gardien + trainees de projectiles.
+- [x] Effets d'impact (v0.49) : eclats, anneaux lumineux/givre, flash de la chouette, epines de la ronce qui sortent du sol, trainees ; particules plafonnees a 400.
 - [ ] Chiffres de degats et de soins flottants (critiques en gros).
 - [ ] Fee : liens de soutien vers les gardiens et soins visibles sur l'arbre.
 - [ ] Options d'affichage (chiffres, effets) + limites de particules pour l'iPhone.
