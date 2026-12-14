@@ -377,7 +377,7 @@
   }
  ],
  "seedGain": 1.3,
- "build": 31,
+ "build": 32,
  "biomes": [
   {
    "name": "Foret",
@@ -478,5 +478,103 @@
   "killPerBest": 4,
   "upBase": 4,
   "placeBase": 4
+ },
+ "evolution": {
+  "costMul": 8,
+  "paths": {
+   "archer": [
+    {
+     "name": "Sniper",
+     "desc": "degats x2.2, portee +25%",
+     "damage": 2.2,
+     "range": 1.25
+    },
+    {
+     "name": "Rafale",
+     "desc": "tire 2x plus vite",
+     "rate": 0.5
+    }
+   ],
+   "luciole": [
+    {
+     "name": "Brasier",
+     "desc": "zone +60%, degats x1.5",
+     "aoe": 1.6,
+     "damage": 1.5
+    },
+    {
+     "name": "Lueur froide",
+     "desc": "ralentit plus, degats x1.3",
+     "slow": 0.6,
+     "damage": 1.3
+    }
+   ],
+   "ronce": [
+    {
+     "name": "Ronce geante",
+     "desc": "portee +30%, degats x1.5",
+     "range": 1.3,
+     "damage": 1.5
+    },
+    {
+     "name": "Epines",
+     "desc": "degats x2.4",
+     "damage": 2.4
+    }
+   ],
+   "abeille": [
+    {
+     "name": "Essaim",
+     "desc": "pique 1.8x plus vite",
+     "rate": 0.55
+    },
+    {
+     "name": "Dard royal",
+     "desc": "degats x2.5",
+     "damage": 2.5
+    }
+   ],
+   "chouette": [
+    {
+     "name": "Grand-duc",
+     "desc": "degats x2.4",
+     "damage": 2.4
+    },
+    {
+     "name": "Oeil percant",
+     "desc": "portee +30%, cadence +33%",
+     "range": 1.3,
+     "rate": 0.75
+    }
+   ],
+   "fee": [
+    {
+     "name": "Reine des fees",
+     "desc": "aura de degats x1.8",
+     "support": 1.8
+    },
+    {
+     "name": "Fee guerisseuse",
+     "desc": "soigne l'arbre (1.5 PV/s)",
+     "support": 1.2,
+     "heal": 1.5
+    }
+   ],
+   "givre": [
+    {
+     "name": "Blizzard",
+     "desc": "zone +50%, degats x1.4",
+     "aoe": 1.5,
+     "damage": 1.4
+    },
+    {
+     "name": "Zero absolu",
+     "desc": "ralentit bien plus, degats x1.5",
+     "slow": 0.6,
+     "damage": 1.5
+    }
+   ]
+  },
+  "minBest": 30
  }
 }
