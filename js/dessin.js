@@ -170,7 +170,19 @@ function drawRun(){const R=S.run,E=Object.entries(R.dmg).filter(e=>e[1]>0).sort(
  let tip='';const pl=new Set(S.guards.map(u=>u.type));if(E.length&&E[0][1]/tot>0.6)tip='Ton '+((B.guardians[E[0][0]]||{}).label||E[0][0])+' fait presque tout : ameliore les autres.';else{const w=E.find(e=>e[1]/tot<0.05&&e[0]!=='givre');if(w)tip=((B.guardians[w[0]]||{}).label||w[0])+' aide peu : ameliore-le ou remplace-le.';else if(pl.size<3)tip='Varie tes gardiens : chacun a son role.'}
  if(S.guards.some(u=>B.guardians[u.type]&&B.guardians[u.type].support))tip=tip||'La Fee ne frappe pas : elle renforce les autres.';
  g.textAlign='center';g.fillStyle='#9fe8a8';g.font='11px Pix,monospace';if(tip){const c=tip.length>44?tip.lastIndexOf(' ',44):-1;g.fillText(c>0?tip.slice(0,c):tip,180,514);if(c>0)g.fillText(tip.slice(c+1),180,530)}
- g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche pour continuer',180,H-14);g.textAlign='left'}
+ pbtn(90,552,180,34,'#3f7a45');g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText('Partager l\'image',180,574);
+ g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche ailleurs pour continuer',180,H-14);g.textAlign='left'}
+// Image a partager (v1.28) : carte 720x900 du record, partagee par le menu du telephone ou telechargee
+function shareCard(){const c=document.createElement('canvas');c.width=720;c.height=900;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2,2);const bi=biomeIdx(S.wave),st=stage();
+ x.drawImage(BGS[bi]||BGS[0],0,40,360,450,0,0,360,450);x.fillStyle='rgba(12,8,20,.55)';x.fillRect(0,0,360,450);x.textAlign='center';
+ const T=(t,y,sz,c)=>{x.font=sz+'px Pix,monospace';x.fillStyle='#2b1d2a';x.fillText(t,180+2,y+2);x.fillStyle=c;x.fillText(t,180,y)};
+ T('SYLVE',52,40,'#9ad06e');T('Vague '+S.wave,104,30,'#f2d649');T(S.wave>=S.best?'Nouveau record !':'Record : vague '+S.best,128,14,'#f4ecd8');T(B.biomes[bi].name+'  -  '+(S.run?Math.floor(S.run.t/60)+' min':''),148,12,'#c8d8c0');
+ const t=treeImg(bi,st);if(t){const z=Math.max(1,Math.floor(Math.min(150/t.width,150/t.height)));x.drawImage(t,Math.round(180-t.width*z/2),Math.round(320-t.height*z),t.width*z,t.height*z)}
+ const ty=[...new Set(S.guards.map(u=>u.type))].slice(0,8);ty.forEach((k,i)=>{const im=SPR[k];if(!im)return;const z=2,px=Math.round(180+(i-(ty.length-1)/2)*Math.min(56,330/ty.length)-im.width*z/2);x.drawImage(im,px,Math.round(370-im.height*z/2),im.width*z,im.height*z)});
+ T((S.run?S.run.k:0)+' monstres  -  '+(S.run?S.run.b:0)+' boss',414,12,'#f4ecd8');T('megaol.github.io/sylve',438,11,'#9ad06e');
+ c.toBlob(b=>{if(!b){toast('Image impossible');return}const f=new File([b],'sylve-vague-'+S.wave+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Sylve',text:'Vague '+S.wave+' sur Sylve !'}).catch(()=>{});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Image telechargee')}},'image/png')}
 function drawMenu(){
  if(S.view==='ach'){drawAch();return}
  if(S.view==='rt'){drawRT();return}
