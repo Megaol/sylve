@@ -345,7 +345,10 @@
     "range": 90
    },
    "desc": "devore les monstres proches pour grossir"
-  }
+  },
+  "golem": {"color": "#8a8a98", "hp": 3.2, "speed": 13, "sap": 18, "damage": 16, "from": 125, "weight": 1, "label": "Golem de cristal (armure 40%)", "armor": 0.4, "minBiome": 6},
+  "follet": {"color": "#9ae8c8", "hp": 0.9, "speed": 30, "sap": 10, "damage": 10, "from": 125, "weight": 1, "label": "Feu follet (se teleporte)", "blink": {"every": 3, "dist": 45}, "minBiome": 6},
+  "bossAurore": {"color": "#9ae8c8", "hp": 16, "speed": 10, "sap": 220, "damage": 80, "from": 999, "weight": 0, "boss": 1, "label": "Colosse d'aurore", "shield": {"every": 6, "frac": 0.12}, "desc": "se couvre d'un bouclier de cristal toutes les 6 s"}
  },
  "monsterBaseHp": 10,
  "monsterHpGrowth": 1.12,
@@ -587,7 +590,7 @@
   }
  ],
  "seedGain": 1.3,
- "build": 92,
+ "build": 93,
  "biomes": [
   {
    "name": "Foret",
@@ -667,7 +670,8 @@
    },
    "lore": "Sous les racines, le vide. Il a faim.",
    "boss": "bossAbime"
-  }
+  },
+  {"name": "Aurore", "from": 125, "hpMul": 2.3, "speedMul": 1.2, "weights": {"ronceMonstre": 0.1, "corbeau": 0.2, "limace": 0.1, "crapaud": 0.1, "scarabee": 0.6, "champignon": 0.6, "chauvesouris": 0.8, "larve": 0.8, "golem": 1.5, "follet": 1.5}, "lore": "Au bout du vide, une lumiere. Les racines touchent le ciel.", "boss": "bossAurore"}
  ],
  "ringAdd": 0.25,
  "transcendWave": 25,

@@ -73,3 +73,4 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [ ] Idee : meteo rare "Pluie d'etoiles" (plus de dores) et evenement "Migration" (vague bonus de monstres a seve).
 - [x] v0.91 Expeditions (record 30) : 3 expeditions en temps reel (30 min / 2 h / 8 h), graines + charme/relique.
 - [x] v0.92 3 nouveaux charmes (Goutte de rosee, Pepite d'ambre, Coeur de chene), ecran Charmes compact (8 lignes).
+- [x] v0.93 Monde 7 Aurore (vague 125) : sol, feuillage, musique (lydien), ambiance, Golem de cristal (armure), Feu follet (teleportation), boss Colosse d'aurore (bouclier toutes les 6 s).
