@@ -12,7 +12,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Formes evoluees dessinees a la main pour les 14 specialisations (aujourd'hui : halo dore + etoile).
 - [x] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
 - [x] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
-- [ ] Animations 2 images pour gardiens et monstres (meme palette, dessinees a la main).
+- [x] Animations 2 images (v0.38) : 2e image calculee depuis le dessin (ailes qui battent pour luciole/abeille/fee/chauve-souris, accroupi pour les autres). Ameliorable a la main.
 - [x] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
 - [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
 - [ ] Ecran Collection (reliques, monstres rencontres, evolutions debloquees) accessible depuis le menu.

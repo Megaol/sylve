@@ -8,6 +8,12 @@ const LEAF=[null,{E:'#8aa860',Q:'#b0c880',F:'#5a7a44',f:'#46663a',d:'#30482c',D:
 function build(rows,sw){const h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w*SC;c.height=h*SC;const x=c.getContext('2d');
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ch=rows[j][i];if(ch==='.')continue;x.fillStyle=(sw&&sw[ch])||PXPAL[ch];x.fillRect(i*SC,j*SC,SC,SC)}return c}
 for(const k in PXS)if(k[0]!=='t'||k.length>2)SPR[k]=build(PXS[k]);
+// Animation : 2e image calculee (battement d'ailes pour les volants, accroupi pour les autres).
+const WING=/^(luciole|abeille|fee|chauvesouris)/;
+function frame2(r,k){const h=r.length,w=r[0].length,B='.'.repeat(w);
+ if(WING.test(k)){const m=Math.floor(h*0.6),out=r.map(x=>x.split(''));for(let j=0;j<=m;j++)for(let i=0;i<w;i++)if(i<w*0.3||i>=w*0.7)out[j][i]=j?r[j-1][i]:'.';return out.map(x=>x.join(''))}
+ const c=Math.floor(h*0.45);return [B].concat(r.slice(0,c),r.slice(c+1))}
+for(const k in PXS)if(SPR[k]&&k!=='slot'&&!/^t\d$/.test(k))SPR[k].f2=build(frame2(PXS[k],k));
 const TR=[0,1,2,3,4].map(b=>[0,1,2,3,4].map(n=>build(PXS['t'+n],LEAF[b])));
 drawTree=function(g,cx,cy,st,bi){const t=TR[bi||0][Math.min(st,4)];shadow(g,cx+3,cy+9,t.width*0.42,t.height*0.06+3);g.drawImage(t,Math.round(cx-t.width/2),Math.round(cy+11-t.height))};
 const GB=[{b:['#4f8c44','#4b8641','#538f47'],t:'#3c7238',l:'#6aa652',D:['#a8744a','#9a6a42','#b07c50'],e:'#6a4430',fl:['#f4ecd8','#f2d649','#f0a8c0']},
