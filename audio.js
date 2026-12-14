@@ -23,6 +23,7 @@ function pluck(f,d,vol,delay,bus,type){const c=AU.ctx,t=c.currentTime+(delay||0)
  lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*8),t);lp.frequency.exponentialRampToValueAtTime(Math.max(200,f*1.2),t+d*0.7);lp.Q.value=2;env(gn,t,0.003,d,vol);o.connect(lp);lp.connect(gn);gn.connect(bus||AU.sfxB);o.start(t);o.stop(t+d+0.05)}
 const SFX={
  shoot:()=>{nz(.07,.05,'highpass',2500,6000,1);tone(900,500,.05,'triangle',.025)},
+ ui:()=>{tone(1200,1500,.04,'square',.02)},
  shoot_archer:()=>{nz(.08,.06,'bandpass',3500,1200,3);pluck(330,.12,.05)},
  shoot_abeille:()=>{tone(220,260,.06,'sawtooth',.018);nz(.04,.02,'bandpass',1800,2400,6)},
  shoot_chouette:()=>{nz(.16,.06,'bandpass',900,300,2);tone(500,260,.12,'triangle',.03)},
