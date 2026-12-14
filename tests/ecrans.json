@@ -1,0 +1,154 @@
+{
+ "resultat": "OK",
+ "ecrans": 21,
+ "erreursPage": [],
+ "detail": [
+  {
+   "ecran": "jeu",
+   "textes": 14,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "graines",
+   "textes": 32,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "graines-onglet2",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "graines-onglet3",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "options",
+   "textes": 15,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "succes-1",
+   "textes": 49,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "succes-2",
+   "textes": 49,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "succes-3",
+   "textes": 33,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "records",
+   "textes": 41,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "talents-anneaux",
+   "textes": 35,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "collection",
+   "textes": 38,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "collection-reliques",
+   "textes": 38,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "gardiens",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "herbier",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "expeditions",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "aide",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "charmes",
+   "textes": 20,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "nouveautes",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fin-de-partie",
+   "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "texte-grand",
+   "textes": 32,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "texte-classique",
+   "textes": 15,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  }
+ ]
+}

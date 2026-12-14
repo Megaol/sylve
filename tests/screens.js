@@ -1,0 +1,48 @@
+// Tests d'ecrans : node tests/screens.js [dossier_captures]
+// Ouvre chaque ecran, capture une image et repere les textes qui sortent de l'ecran (erreur)
+// ou qui se chevauchent (avertissement). Rapport : tests/ecrans.json
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..');
+const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
+const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
+// Etat de milieu de partie, puis chaque ecran
+const BASE=`S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+ Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
+const SC=[
+ ['jeu',''],
+ ['graines','S.menu=true;S.view=null;S.mtab=0'],
+ ['graines-onglet2','S.menu=true;S.view=null;S.mtab=1'],
+ ['graines-onglet3','S.menu=true;S.view=null;S.mtab=2'],
+ ['options','S.menu=true;S.view="opt"'],
+ ['succes-1','S.menu=true;S.view="ach";S.achTab=0;S.achP=0'],
+ ['succes-2','S.menu=true;S.view="ach";S.achTab=0;S.achP=1'],
+ ['succes-3','S.menu=true;S.view="ach";S.achTab=0;S.achP=2'],
+ ['records','S.menu=true;S.view="ach";S.achTab=1'],
+ ['talents-anneaux','S.menu=true;S.view="rt"'],
+ ['collection','S.menu=true;S.view="col"'],
+ ['collection-reliques','S.menu=true;S.view="col";S.relics=B.relics.list.slice(0,6).map(r=>r.id)'],
+ ['gardiens','S.menu=true;S.view="gard"'],
+ ['herbier','S.menu=true;S.view="herb"'],
+ ['expeditions','S.menu=true;S.view="xp"'],
+ ['aide','S.menu=true;S.view="codex";S.cdx=null'],
+ ['charmes','S.menu=true;S.view="charm"'],
+ ['nouveautes','S.news=1'],
+ ['fin-de-partie','S.over=true;S.menu=true;S.view=null'],
+ ['texte-grand','OPT.tsz=1;S.menu=true;S.view=null;S.mtab=0'],
+ ['texte-classique','OPT.font=1;OPT.tsz=0;S.menu=true;S.view="opt"'],
+];
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{const f=g.fillText;window.__T=null;g.fillText=function(t,x,y,...a){if(window.__T&&String(t).trim()){const w=g.measureText(t).width,al=g.textAlign,x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,fs=parseFloat(g.font)||10;__T.push({t:String(t).slice(0,40),x0,x1:x0+w,y0:y-fs*0.75,y1:y})}return f.call(this,t,x,y,...a)};const fr=g.fillRect;g.fillRect=function(x,y,w,h){if(window.__T&&x<=0&&y<=0&&w>=W&&h>=H)__T.length=0;return fr.apply(this,arguments)};const pb=window.pbg;window.pbg=function(){if(window.__T)__T.length=0;return pb.apply(this,arguments)}});
+ const rep=[];let bad=0;
+ for(const [name,code] of SC){
+  await p.evaluate(`OPT.font=0;OPT.tsz=0;S=fresh(S);${BASE}S.over=false;S.menu=false;S.view=null;${code}`);await p.waitForTimeout(250);
+  const T=await p.evaluate(()=>{__T=[];draw();const r=__T;__T=null;return r});
+  const out=T.filter(o=>o.x0<-1||o.x1>361||o.y0<-1||o.y1>641).map(o=>o.t);
+  const ov=[];for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],c=T[j];if(a.t===c.t&&Math.abs(a.x0-c.x0)<3&&Math.abs(a.y1-c.y1)<3)continue;// ombre/contour
+   const ix=Math.min(a.x1,c.x1)-Math.max(a.x0,c.x0),iy=Math.min(a.y1,c.y1)-Math.max(a.y0,c.y0);if(ix>2&&iy>3)ov.push(a.t+' / '+c.t)}
+  const err=await p.evaluate(()=>ERR);
+  await p.screenshot({path:path.join(OUT,name+'.png')});
+  if(out.length||err)bad++;rep.push({ecran:name,textes:T.length,hors:out,chevauche:[...new Set(ov)].slice(0,8),erreur:err||null});
+  console.log((out.length||err?'KO ':ov.length?'!  ':'ok ')+name+(out.length?' hors: '+out.join(' | '):'')+(ov.length?' chevauche: '+ov.length:'')+(err?' ERR '+err:''))}
+ const res={resultat:bad||errs.length?'ECHEC':'OK',ecrans:rep.length,erreursPage:errs,detail:rep};
+ fs.writeFileSync(path.join(__dirname,'ecrans.json'),JSON.stringify(res,null,1));console.log('resultat',res.resultat,'captures',OUT);await b.close();srv.close();process.exit(bad?1:0)})();
