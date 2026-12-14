@@ -33,6 +33,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Bulles Astuce (v0.54) : 7 aides affichees une seule fois (graines, objectifs, evolution, transcendance, Anneaux+Herisson, Collection, reliques), non bloquantes, 9 s ou toucher pour fermer.
 - [x] Defi de la semaine (v0.55) : contrainte par semaine (4 gardiens max, niv. 3 max, un seul type, moins de 25 min), vague cible 60% du record, recompense 1 Anneau + relique manquante (ou 10 graines). Dans le bandeau Objectifs.
 - [x] Paliers (v0.56) : toutes les 25 vagues de record, +5% degats et seve permanents + graines, celebration ; barre 'Prochain palier' apres le dernier monde. Textes du centre empiles (3 max) et titre du haut reduit s'il deborde.
+- [x] Croissance de l'arbre (v0.58) : 4 ameliorations de partie sans plafond payees en seve (cout x sapM pour suivre l'inflation), toucher l'arbre. Sim 24 h : vague 100 en 16 h (avant 22 h).
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Sons de tir distincts par gardien (arc, bourdonnement, hululement, cristal, epines), volume doux.
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
