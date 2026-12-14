@@ -26,7 +26,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Animations dessinees a la main (v0.47) : 2e image a la main pour archer (pas), loup (course), Reine Crapaud (bouche), Devoreur (machoire), Spectre (traine) ; Phenix bat des ailes. Mecanisme : cle_f2 dans PXS, sinon image calculee.
 - [x] Projectiles visibles (v0.48) : fleche, orbe de luciole, dard, plume, eclat de givre, epine ; degats appliques a l'impact.
 - [x] Effets d'impact (v0.49) : eclats, anneaux lumineux/givre, flash de la chouette, epines de la ronce qui sortent du sol, trainees ; particules plafonnees a 400.
-- [ ] Chiffres de degats et de soins flottants (critiques en gros).
+- [x] Chiffres flottants (v0.50) : degats (blancs, cumules par monstre), critiques (jaunes, gros, !), soins de l'arbre (verts), soins des champignons, 'esquive' sur le Spectre intangible.
 - [ ] Fee : liens de soutien vers les gardiens et soins visibles sur l'arbre.
 - [ ] Options d'affichage (chiffres, effets) + limites de particules pour l'iPhone.
 - [ ] Talents d'Anneaux, 2e rangee : la sim 24 h donne 160 Anneaux et tous les talents presque au max -> ajouter 4-5 talents plus chers (ex. 2e evolution par gardien, +1 socle, vitesse x3, boss donnent +1 graine).
