@@ -12,3 +12,9 @@ Corentin a choisi (14/12/2026) : une amelioration par nuit, mise en ligne automa
 8. Fusion : si `node tests/check.js 8` affiche OK et que les objectifs de l'etape 5 sont tenus, fusionner la PR soi-meme (`gh api -X PUT repos/Megaol/sylve/pulls/N/merge -f merge_method=squash`). Le jeu en ligne est mis a jour ~1 min apres. Sinon : ne pas fusionner, laisser la PR ouverte et expliquer l'echec.
 9. Apercu (facultatif) : `sh tests/preview.sh`, copier /tmp/sylve-preview/* dans preview/ sur main (commit "apercu nuit"). https://megaol.github.io/sylve/preview/
 10. Jamais de fusion si un test echoue, jamais de suppression de champ de sauvegarde, une seule amelioration par nuit.
+
+## Astuces (apprises le 14/12)
+- Capture d'une scene : `node tests/shot.js sortie.png "code apres chargement" ["code avant rechargement"]` (mettre S=null en fin de code avant rechargement pour eviter que la sauvegarde soit reecrite).
+- La simulation desactive le defi du jour (window.NODAILY) pour rester comparable d'une nuit a l'autre. Elle est bruitee : la lancer 2 fois si un chiffre est limite.
+- Fusion refusee "Base branch was modified" (HTTP 405) juste apres creation de la PR : attendre 5-10 s et refaire la fusion.
+- Le robot de simulation doit utiliser toute nouvelle mecanique (comme l'evolution) sinon l'equilibrage n'est pas teste.
