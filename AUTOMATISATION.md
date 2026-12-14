@@ -1,0 +1,13 @@
+# Amelioration automatique de nuit
+Corentin a choisi (14/12/2026) : une amelioration par nuit, soumise a sa validation avant mise en ligne.
+
+## Procedure (session de nuit)
+1. `git pull origin main`. Lire CLAUDE.md, BACKLOG.md, puis seulement les fichiers utiles.
+2. Si une PR "Nuit" precedente est encore ouverte et non fusionnee : ne rien coder, sauf si elle a des commentaires de Corentin a traiter (alors les traiter sur sa branche). Fin.
+3. Branche `nuit/AAAA-MM-JJ` depuis main. Prendre le premier element non coche de BACKLOG.md. Une seule amelioration, petite et finie.
+4. Regles : equilibrage dans data/balance.json ; sprites dessines a la main dans pixel.js (palette PXPAL, grille 2 px, contour #2b1d2a, jamais d'images IA) ; bump de version complet (voir CLAUDE.md) ; sauvegardes existantes compatibles (ajouter des champs avec valeurs par defaut, jamais en supprimer).
+5. Tests : `node tests/check.js 8` doit afficher OK (NODE_PATH=$(npm root -g) si besoin). Comparer la simulation a tests/rapport.json de main. Objectifs : vague 10 en moins de 8 min, vague 30 entre 40 et 120 min, progression qui continue sur 8 h sans explosion (pas plus de +30 vagues en 1 h apres 4 h). Corriger si hors cible.
+6. Capture : screenshot Playwright 360x640 d'une scene montrant la nouveaute, ajoutee dans la PR (tests/captures/).
+7. Commit sur la branche, push, PR vers main avec : ce qui change pour le joueur (2-3 phrases simples, en francais), resultats de simulation avant/apres, lien d'apercu.
+8. Apercu jouable : `sh tests/preview.sh`, puis sur main UNIQUEMENT le dossier preview/ (copier /tmp/sylve-preview/* dans preview/, commit "apercu nuit", push). Le jeu en ligne n'est pas touche. Apercu : https://megaol.github.io/sylve/preview/
+9. Ne jamais fusionner la PR soi-meme, ne jamais modifier les fichiers du jeu sur main. Corentin fusionne s'il valide.

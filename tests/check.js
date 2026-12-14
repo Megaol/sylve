@@ -1,0 +1,28 @@
+// Tests automatiques Sylve : node tests/check.js [heures simulees]
+// 1) smoke : le jeu charge et dessine chaque biome sans erreur
+// 2) simulation : un joueur-robot joue N heures (temps simule), on mesure la progression
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const ROOT=path.join(__dirname,'..'),HOURS=+(process.argv[2]||3);
+const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));
+ fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'text/html'});r.end(d)})}).listen(0);
+(async()=>{const port=srv.address().port,b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});
+ const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(`http://localhost:${port}/index.html`);await p.waitForTimeout(1500);
+ const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}return {ERR,out,version:VERSION}});
+ const sim=await p.evaluate((H)=>{
+  S=fresh(null);S.title=false;S.tutDone=true;const dt=0.05,steps=Math.round(H*3600/dt),firsts={},runs=[];let t=0,runBest=0;
+  const keys=Object.keys(B.guardians);
+  const act=()=>{if(S.over){runs.push(S.wave);const last=runs.slice(-6);if(last.length==6&&Math.max(...last.slice(3))<=Math.max(...last.slice(0,3))&&transGain()>0){S.rings+=transGain();S.stats.transc++;S.seeds=0;S.up=UP0();runs.push('T')}S.stats.rebirths++;S=fresh(S);S.title=false;S.tutDone=true;
+     let bought=true;while(bought){bought=false;const ups=B.seedUpgrades.filter(u=>S.up[u.key]<u.max).map(u=>({u,c:upCost(u)})).sort((a,b)=>a.c-b.c);if(ups.length&&S.seeds>=ups[0].c){S.seeds-=ups[0].c;S.up[ups[0].u.key]++;bought=true}}return}
+   const st=stage(),n=B.stages[st].slots;
+   for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>stage()>=B.guardians[k].unlock&&S.sap>=B.guardians[k].cost);
+     if(ok.length){const used=S.guards.map(g=>g.type);const k=ok.find(k=>!used.includes(k))||ok[ok.length-1];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1,cd:0})}}
+   const up=S.guards.filter(u=>u.lv<5).map(u=>({u,c:Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1))})).sort((a,b)=>a.c-b.c)[0];
+   if(up&&S.sap>=up.c){S.sap-=up.c;up.u.lv++}};
+  for(let s=0;s<steps;s++){t+=dt;if(s%20==0)act();update(dt);for(const w of [5,10,15,20,25,30,40,50,60,75,100])if(S.wave>=w&&!(w in firsts))firsts[w]=Math.round(t/60)}
+  return {heures:H,minutes_pour_atteindre_vague:firsts,parties:runs.length,vagues_par_partie:runs.slice(0,30),vague_actuelle:S.wave,graines:S.seeds,anneaux:S.rings,ERR};
+ },HOURS);
+ await b.close();srv.close();
+ const fail=errs.length||smoke.ERR||smoke.out.some(x=>x!=='ok')||sim.ERR;
+ const rep={date:new Date().toISOString(),version:smoke.version,smoke,erreurs_page:errs,simulation:sim,resultat:fail?'ECHEC':'OK'};
+ fs.writeFileSync(path.join(__dirname,'rapport.json'),JSON.stringify(rep,null,1));console.log(JSON.stringify(rep,null,1));process.exit(fail?1:0)})();

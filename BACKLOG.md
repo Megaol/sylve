@@ -1,0 +1,16 @@
+# Backlog Sylve (classe par impact sur l'addiction et la duree de vie)
+La session de nuit prend le PREMIER element non coche, le fait, puis le coche dans sa PR.
+Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
+
+- [ ] Equilibrage prestige : la simulation montre que les Anneaux font exploser la progression (36 anneaux, vague 50 -> 100 en 3 h). Viser une progression reguliere sur plusieurs jours.
+- [ ] Retour apres absence : gains hors-ligne plus genereux (selon le stade et les gardiens) + ecran "Pendant ton absence..." avec le detail.
+- [ ] Defi du jour : une regle speciale par jour (graine de date), recompense en graines, compteur de jours d'affilee.
+- [ ] Quetes courtes : 3 objectifs actifs (tuer X corbeaux, atteindre vague Y...) qui se renouvellent, recompense graines.
+- [ ] Barre "prochain deblocage" toujours visible (prochain stade, prochain gardien, prochain biome).
+- [ ] Evolution niveau 5 : chaque gardien choisit entre 2 specialisations (nouvelle forme dessinee a la main).
+- [ ] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
+- [ ] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
+- [ ] Animations 2 images pour gardiens et monstres (meme palette, dessinees a la main).
+- [ ] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
+- [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
+- [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
