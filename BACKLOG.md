@@ -6,7 +6,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Retour apres absence : gains hors-ligne plus genereux (selon le stade et les gardiens) + ecran "Pendant ton absence..." avec le detail.
 - [x] Defi du jour : une regle speciale par jour (graine de date), recompense en graines, compteur de jours d'affilee.
 - [x] Quetes courtes : 3 objectifs actifs (tuer X corbeaux, atteindre vague Y...) qui se renouvellent, recompense graines.
-- [ ] Barre "prochain deblocage" toujours visible (prochain stade, prochain gardien, prochain biome).
+- [x] Barre "prochain deblocage" toujours visible (prochain stade, prochain gardien, prochain biome).
 - [ ] Evolution niveau 5 : chaque gardien choisit entre 2 specialisations (nouvelle forme dessinee a la main).
 - [ ] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
 - [ ] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
