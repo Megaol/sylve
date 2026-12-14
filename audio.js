@@ -6,8 +6,11 @@ function auBus(){const c=AU.ctx;const comp=c.createDynamicsCompressor();comp.thr
  const len=Math.floor(c.sampleRate*2.4),ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-t,3.2)*(i<c.sampleRate*0.01?i/(c.sampleRate*0.01):1)}}
  const rev=c.createConvolver();rev.buffer=ir;const wet=c.createGain();wet.gain.value=0.55;rev.connect(wet);wet.connect(master);
  const mk=(dry,send)=>{const gn=c.createGain();gn.gain.value=dry;gn.connect(master);const s=c.createGain();s.gain.value=send;gn.connect(s);s.connect(rev);return gn};
- AU.sfxB=mk(1,0.18);AU.musB=mk(0.6,0.45);AU.ambB=mk(1.4,0.35);
+ AU.sfxB=mk(1,0.18);AU.musB=mk(0.6,0.45);AU.ambB=mk(1.4,0.35);auVol();
  const nl=c.sampleRate*2,nb=c.createBuffer(1,nl,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nl;i++)nd[i]=Math.random()*2-1;AU.noise=nb}
+const VOLS=[0,0.35,0.7,1],VBASE={s:1,m:0.6,a:1.4};AU.vol=(()=>{try{return Object.assign({s:3,m:3,a:3},JSON.parse(localStorage.getItem('sylveVol')||'{}'))}catch(e){return {s:3,m:3,a:3}}})();
+function auVol(){const B2={s:AU.sfxB,m:AU.musB,a:AU.ambB};for(const k in B2)if(B2[k])B2[k].gain.value=VBASE[k]*VOLS[AU.vol[k]]}
+function auVolStep(k){AU.vol[k]=(AU.vol[k]+3)%4;try{localStorage.setItem('sylveVol',JSON.stringify(AU.vol))}catch(e){}auVol();if(k==='s')sfx('up')}
 function auInit(){if(!AU.ctx){try{AU.ctx=new(window.AudioContext||window.webkitAudioContext)();auBus()}catch(e){}}if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();if(AU.ctx)musicStart()}
 function env(gn,t,a,d,vol){gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+a);gn.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
 function tone(f1,f2,d,type,vol,delay,bus){const c=AU.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(),gn=c.createGain();
