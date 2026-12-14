@@ -282,6 +282,38 @@
    "fly": 1,
    "revive": 0.5,
    "desc": "vole et renait une fois"
+  },
+  "larve": {
+   "color": "#6a4a90",
+   "hp": 1.6,
+   "speed": 20,
+   "sap": 14,
+   "damage": 12,
+   "from": 100,
+   "weight": 1,
+   "label": "Larve du neant",
+   "split": {
+    "k": "ombre",
+    "n": 2,
+    "hp": 0.35
+   },
+   "minBiome": 5
+  },
+  "bossAbime": {
+   "color": "#8ccbf0",
+   "hp": 14,
+   "speed": 11,
+   "sap": 160,
+   "damage": 60,
+   "from": 999,
+   "weight": 0,
+   "boss": 1,
+   "label": "Devoreur",
+   "devour": {
+    "every": 5,
+    "range": 90
+   },
+   "desc": "devore les monstres proches pour grossir"
   }
  },
  "monsterBaseHp": 10,
@@ -476,7 +508,7 @@
    "label": "Naturaliste",
    "desc": "Rencontrer tous les monstres et boss",
    "type": "bestiary",
-   "val": 15,
+   "val": 17,
    "seeds": 6
   },
   {
@@ -513,7 +545,7 @@
   }
  ],
  "seedGain": 1.3,
- "build": 44,
+ "build": 45,
  "biomes": [
   {
    "name": "Foret",
@@ -575,6 +607,24 @@
    },
    "lore": "Tout a brule autour. L'arbre est le dernier.",
    "boss": "bossCendres"
+  },
+  {
+   "name": "Abime",
+   "from": 100,
+   "hpMul": 2.0,
+   "speedMul": 1.18,
+   "weights": {
+    "ronceMonstre": 0.1,
+    "corbeau": 0.3,
+    "limace": 0.1,
+    "crapaud": 0.2,
+    "scarabee": 1,
+    "champignon": 1,
+    "chauvesouris": 1,
+    "larve": 1.6
+   },
+   "lore": "Sous les racines, le vide. Il a faim.",
+   "boss": "bossAbime"
   }
  ],
  "ringAdd": 0.25,

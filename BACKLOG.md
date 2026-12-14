@@ -21,7 +21,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Bilan de fin de partie (v0.42) : vague, duree, monstres, boss, graines, degats par gardien en barres + conseil automatique.
 - [x] Succes de collection (v0.43) : Naturaliste, Chasseur de legendes, Anneaux de maitre, Gardien des reliques, Toutes les formes. Ecran Succes compact (20 lignes) avec progression.
 - [x] Sons propres aux boss (v0.44) : cri different par boss a l'arrivee, sons d'invocation, d'intangibilite, de renaissance et fanfare de victoire.
-- [ ] Monde 6 apres la vague 100 (nouveau sol, arbre, monstres) pour prolonger la fin de jeu.
+- [x] Monde 6 Abime (v0.45, vague 100) : sol noir aux fissures bleues, arbre bleu, musique, poussiere aspiree vers l'arbre, Larve du neant (se divise en 2 ombres), boss Devoreur (mange les monstres proches pour grossir).
 - [ ] 8e gardien debloque par les Anneaux (ex. Herisson : renvoie une partie des degats ou etourdit), dessine a la main.
 - [ ] Animations dessinees a la main pour l'archer, le loup et les boss (remplacer la 2e image calculee).
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.

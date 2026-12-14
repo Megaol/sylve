@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
 (async()=>{const port=srv.address().port,b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${port}/index.html`);await p.waitForTimeout(1500);
- const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52,76]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}return {ERR,out,version:VERSION}});
+ const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52,76,101]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}return {ERR,out,version:VERSION}});
  const sim=await p.evaluate((H)=>{
   window.NODAILY=true;S=fresh(null);S.title=false;S.tutDone=true;const dt=0.05,steps=Math.round(H*3600/dt),firsts={},runs=[];let t=0,runBest=0;
   const keys=Object.keys(B.guardians);
