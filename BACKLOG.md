@@ -9,10 +9,14 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Barre "prochain deblocage" toujours visible (prochain stade, prochain gardien, prochain biome).
 - [x] Lisibilite : defi + quetes regroupes dans un bandeau "Objectifs" repliable.
 - [x] Evolution niveau 5 : chaque gardien choisit entre 2 specialisations (debloque au record vague 30).
-- [ ] Formes evoluees dessinees a la main pour les 14 specialisations (aujourd'hui : halo dore + etoile).
+- [x] Formes evoluees dessinees a la main pour les 14 specialisations (aujourd'hui : halo dore + etoile).
 - [x] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
 - [x] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
 - [ ] Animations 2 images pour gardiens et monstres (meme palette, dessinees a la main).
 - [x] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
 - [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
+- [ ] Ecran Collection (reliques, monstres rencontres, evolutions debloquees) accessible depuis le menu.
+- [ ] Talents d'Anneaux : un petit arbre de bonus achete avec les Anneaux (2e monnaie de prestige qui sert enfin a quelque chose).
+- [ ] Boss uniques par monde (sprite et capacite propres) au lieu du meme boss.
+- [ ] Statistiques de session sur l'ecran de fin de partie (degats par gardien) pour aider les choix.
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
