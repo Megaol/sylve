@@ -1,6 +1,6 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=34,VERSION='0.34';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=35,VERSION='0.35';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
@@ -38,6 +38,7 @@ function gEff(u){const G=B.guardians[u.type],P=evoP(u);if(!P)return G;const m=k=
 function evoCost(){return Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,4)*B.evolution.costMul)}
 function relSum(k,L){L=L||(S&&S.relics)||[];if(!B.relics)return 0;return B.relics.list.filter(x=>L.includes(x.id)).reduce((a,x)=>a+(x[k]||0),0)}
 function dropRelic(x,y){if(!B.relics||S.wave<(B.relics.minWave||0)||Math.random()>B.relics.dropChance/(1+S.relics.length))return;const free=B.relics.list.filter(r=>!S.relics.includes(r.id));if(!free.length)return;const R=free[Math.floor(Math.random()*free.length)];S.relics.push(R.id);if(R.hp){S.maxhp+=R.hp;S.hp+=R.hp}S.texts.push({x:180,y:170,t:3.5,s:'RELIQUE : '+R.name});toast(R.desc+' (permanent)');burst(x,y,'#ffe680',30);sfx('up');save()}
+function hurt(m,d){m.hp-=d*(1-(B.monsters[m.k].armor||0))}
 function dmgM(){return (1+relSum('dmg'))*Math.pow(B.seedUpgrades[0].mult,S.up.dmg)*ringM()*dmod('dmgMul')}
 function sapM(){return (1+relSum('sap'))*Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()*dmod('sapMul')}
 function seedGainN(w){return Math.max(0,Math.floor((w-2)*B.seedGain*(1+0.1*S.up.seedb)*(1+relSum('seeds'))))}
@@ -58,6 +59,7 @@ function save(){try{S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}
 function pickType(bi){const bm=B.biomes[bi],ok=Object.entries(B.monsters).filter(([k,m])=>!m.boss&&S.wave>=m.from&&(m.minBiome||0)<=bi);const wt=([k,m])=>m.weight*((bm.weights&&bm.weights[k]!=null)?bm.weights[k]:1);
  let w=ok.reduce((a,e)=>a+wt(e),0),r=Math.random()*w;for(const e of ok){r-=wt(e);if(r<=0)return e[0]}return ok[0][0]}
 function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
+ Object.values(B.monsters).forEach(m=>{if(m.label&&m.from===S.wave)toast('Nouveau : '+m.label)});
  if(bi!==biomeIdx(S.wave-1)){toast('Nouveau monde : '+bm.name);S.texts.push({x:180,y:140,t:3,s:bm.name.toUpperCase()})}
  const n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt=S.wave%B.bossEvery==0?Math.ceil(n/2):n;
  for(let i=0;i<cnt;i++){const a=Math.random()*6.283,d=260+Math.random()*60,k=pickType(bi),t=B.monsters[k];
@@ -73,10 +75,10 @@ function update(dt){
  S.guards.forEach(u=>{const G=gEff(u);if(G.heal)S.hp=Math.min(S.maxhp,S.hp+G.heal*dt);if(G.support)return;u.cd-=dt;if(u.cd>0)return;const p=slotPos(u.slot);let best=null,bd=G.range;
   S.mons.forEach(m=>{const d=Math.hypot(m.x-p.x,m.y-p.y);if(d<bd){bd=d;best=m}});
   if(!best)return;u.cd=G.rate*Math.pow(0.94,S.up.haste);let dmg=G.damage*(1+0.5*(u.lv-1))*dmgM()*aura;if(S.up.crit&&Math.random()<0.04*S.up.crit)dmg*=2;
-  if(G.all){S.mons.forEach(m=>{if(Math.hypot(m.x-p.x,m.y-p.y)<G.range)m.hp-=dmg});S.shots.push({x1:p.x,y1:p.y,r:G.range,t:0.12,c:G.color});sfx('ronce')}
-  else if(G.aoe){S.mons.forEach(m=>{if(Math.hypot(m.x-best.x,m.y-best.y)<G.aoe){m.hp-=dmg;m.slowF=m.slow>0?Math.min(m.slowF||1,G.slow||0.5):(G.slow||0.5);m.slow=1.5}});S.shots.push({x1:best.x,y1:best.y,r:G.aoe,t:0.15,c:G.color});sfx('luciole')}
-  else{best.hp-=dmg;S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color});sfx('shoot')}});
- S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);
+  if(G.all){S.mons.forEach(m=>{if(!B.monsters[m.k].fly&&Math.hypot(m.x-p.x,m.y-p.y)<G.range)hurt(m,dmg)});S.shots.push({x1:p.x,y1:p.y,r:G.range,t:0.12,c:G.color});sfx('ronce')}
+  else if(G.aoe){S.mons.forEach(m=>{if(Math.hypot(m.x-best.x,m.y-best.y)<G.aoe){hurt(m,dmg);m.slowF=m.slow>0?Math.min(m.slowF||1,G.slow||0.5):(G.slow||0.5);m.slow=1.5}});S.shots.push({x1:best.x,y1:best.y,r:G.aoe,t:0.15,c:G.color});sfx('luciole')}
+  else{hurt(best,dmg);S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color});sfx('shoot')}});
+ S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);if(T.heal){m.hc=(m.hc||0)+dt;if(m.hc>1){m.hc=0;S.mons.forEach(o=>{if(o!==m&&o.hp>0&&o.hp<o.max&&Math.hypot(o.x-m.x,o.y-m.y)<70){o.hp=Math.min(o.max,o.hp+o.max*T.heal);burst(o.x,o.y,'#8cc76a',3)}})}}
   if(d<26){S.hp-=T.damage;m.hp=-1;m.hit=1;sfx('hurt');burst(CX,CY-20,'#e04040',10);SHAKE=m.k=='boss'?0.5:0.25;FLASH=0.5}else{const sp=T.speed*(m.sm||1)*(m.slow>0?(m.slowF||0.5):1);m.x+=(CX-m.x)/d*sp*dt;m.y+=(CY-m.y)/d*sp*dt}});
  S.mons=S.mons.filter(m=>{if(m.hp<=0){if(!m.hit){const s=B.monsters[m.k].sap*sapM();S.sap+=s;S.total+=s;S.stats.kills++;qEv('kill');sfx('kill');burst(m.x,m.y,B.monsters[m.k].color,m.k=='boss'?30:7);if(m.k=='boss'){S.stats.bosses++;qEv('boss');dropRelic(m.x,m.y);const bs=Math.max(1,Math.round(B.bossSeeds*(1+0.1*S.up.seedb)));S.seeds+=bs;S.texts.push({x:m.x,y:m.y,t:2,s:'+'+bs+' graines'});sfx('up')}}return false}return true});
  S.texts.forEach(s=>{s.t-=dt;s.y-=12*dt});S.texts=S.texts.filter(s=>s.t>0);S.shots.forEach(s=>s.t-=dt);S.shots=S.shots.filter(s=>s.t>0);
@@ -111,7 +113,7 @@ function draw(){
  g.fillStyle='rgba(255,255,255,.35)';g.font='9px monospace';g.fillText('v'+VERSION,6,H-6);
  if(S.over||S.menu)drawMenu();
  if(S.title)drawTitle(T);else if(S.away)drawAway();
- if(performance.now()<TOAST.until){g.fillStyle='rgba(0,0,0,.75)';g.fillRect(20,120,320,30);g.strokeStyle='#f2d649';g.strokeRect(20,120,320,30);g.fillStyle='#f2d649';g.font='bold 13px monospace';g.textAlign='center';g.fillText(TOAST.s,180,140);g.textAlign='left'}
+ if(performance.now()<TOAST.until){g.fillStyle='rgba(0,0,0,.75)';g.fillRect(20,120,320,30);g.strokeStyle='#f2d649';g.strokeRect(20,120,320,30);g.fillStyle='#f2d649';let fs=13;g.font='bold 13px monospace';while(fs>8&&g.measureText(TOAST.s).width>310){fs--;g.font='bold '+fs+'px monospace'}g.textAlign='center';g.fillText(TOAST.s,180,140);g.textAlign='left'}
 }
 function drawAmb(bi,dt,T){if(AMB.length<40)for(let i=AMB.length;i<40;i++)AMB.push({x:Math.random()*W,y:Math.random()*H,v:8+Math.random()*14,ph:Math.random()*6.283});
  AMB.forEach(a=>{
