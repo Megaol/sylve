@@ -1,13 +1,13 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=35,VERSION='0.35';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=36,VERSION='0.36';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
 const UP0=()=>({dmg:0,sap:0,start:0,hp:0,crit:0,haste:0,seedb:0});
 function fresh(p){p=p||{};const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp+relSum('hp',p.relics);return{sap:20+15*up.start,total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
  seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],t:Date.now()}}
-let TOAST={s:'',until:0};function toast(s){TOAST={s,until:performance.now()+3500}}
+let TOAST={s:'',until:0},LORE=null;function toast(s){TOAST={s,until:performance.now()+3500}}
 function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:0}
 function checkAch(){B.achievements.forEach(a=>{if(!S.ach[a.id]&&achVal(a)>=a.val){S.ach[a.id]=1;S.seeds+=a.seeds;toast('Succes : '+a.label+' (+'+a.seeds+' graine'+(a.seeds>1?'s':'')+')');sfx('up')}})}
 const TUT=[["Touche une dalle de pierre vide","puis choisis un gardien (15 seve)."],["Touche un gardien pour l'ameliorer,","ou pose-en un deuxieme."],["Les monstres tues donnent de la seve :","elle fait grandir l'arbre."],["Si l'arbre tombe, tes graines (en haut","a droite) te rendent plus fort."]];
@@ -60,7 +60,7 @@ function pickType(bi){const bm=B.biomes[bi],ok=Object.entries(B.monsters).filter
  let w=ok.reduce((a,e)=>a+wt(e),0),r=Math.random()*w;for(const e of ok){r-=wt(e);if(r<=0)return e[0]}return ok[0][0]}
 function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
  Object.values(B.monsters).forEach(m=>{if(m.label&&m.from===S.wave)toast('Nouveau : '+m.label)});
- if(bi!==biomeIdx(S.wave-1)){toast('Nouveau monde : '+bm.name);S.texts.push({x:180,y:140,t:3,s:bm.name.toUpperCase()})}
+ if(bi!==biomeIdx(S.wave-1)){toast('Nouveau monde : '+bm.name);if(bm.lore)LORE={s:bm.lore,t:6};S.texts.push({x:180,y:140,t:3,s:bm.name.toUpperCase()})}
  const n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt=S.wave%B.bossEvery==0?Math.ceil(n/2):n;
  for(let i=0;i<cnt;i++){const a=Math.random()*6.283,d=260+Math.random()*60,k=pickType(bi),t=B.monsters[k];
   const hp=B.monsterBaseHp*Math.pow(B.monsterHpGrowth,S.wave)*t.hp*(bm.hpMul||1)*dmod('hpMul');
@@ -86,7 +86,7 @@ function update(dt){
 }
 function btn(i){return{x:6+(i%4)*88,y:534+Math.floor(i/4)*40,w:84,h:36}}
 function draw(){
- const st=stage(),bi=biomeIdx(S.wave),dark=[0,0.12,0.06,0.3][bi];
+ const st=stage(),bi=biomeIdx(S.wave),dark=[0,0.12,0.06,0.3,0.22][bi]||0;
  g.imageSmoothingEnabled=false;const T=performance.now()/1000,ddt=Math.min(0.1,T-lastDraw);lastDraw=T;AU.bi=bi;
  g.fillStyle='#000';g.fillRect(0,0,W,H);g.save();if(SHAKE>0)g.translate((Math.random()-.5)*SHAKE*24,(Math.random()-.5)*SHAKE*24);g.drawImage(BGS[bi],0,0);g.fillStyle=`rgba(20,0,40,${dark.toFixed(2)})`;g.fillRect(0,0,W,H);
  drawTree(g,CX,CY,st,bi);
@@ -113,6 +113,7 @@ function draw(){
  g.fillStyle='rgba(255,255,255,.35)';g.font='9px monospace';g.fillText('v'+VERSION,6,H-6);
  if(S.over||S.menu)drawMenu();
  if(S.title)drawTitle(T);else if(S.away)drawAway();
+ if(LORE){LORE.t-=1/60;if(LORE.t<=0)LORE=null;else{g.globalAlpha=Math.min(1,LORE.t);g.fillStyle='rgba(10,6,20,.7)';g.fillRect(0,156,W,30);g.fillStyle='#e8d9a0';g.font='italic 11px monospace';g.textAlign='center';g.fillText(LORE.s,180,175);g.textAlign='left';g.globalAlpha=1}}
  if(performance.now()<TOAST.until){g.fillStyle='rgba(0,0,0,.75)';g.fillRect(20,120,320,30);g.strokeStyle='#f2d649';g.strokeRect(20,120,320,30);g.fillStyle='#f2d649';let fs=13;g.font='bold 13px monospace';while(fs>8&&g.measureText(TOAST.s).width>310){fs--;g.font='bold '+fs+'px monospace'}g.textAlign='center';g.fillText(TOAST.s,180,140);g.textAlign='left'}
 }
 function drawAmb(bi,dt,T){if(AMB.length<40)for(let i=AMB.length;i<40;i++)AMB.push({x:Math.random()*W,y:Math.random()*H,v:8+Math.random()*14,ph:Math.random()*6.283});
@@ -120,6 +121,7 @@ function drawAmb(bi,dt,T){if(AMB.length<40)for(let i=AMB.length;i<40;i++)AMB.pus
   if(bi==0){a.y+=a.v*0.6*dt;a.x+=Math.sin(T*1.5+a.ph)*10*dt;g.fillStyle=a.ph>3?'#e8b04a':'#8fd070';g.fillRect(a.x|0,a.y|0,3,2)}
   else if(bi==1){a.x+=Math.sin(T*.7+a.ph)*8*dt;a.y+=Math.cos(T*.5+a.ph)*6*dt;g.globalAlpha=0.4+0.6*Math.abs(Math.sin(T*2+a.ph));g.fillStyle='#c8f080';g.fillRect(a.x|0,a.y|0,3,3);g.globalAlpha=1}
   else if(bi==2){a.y+=a.v*dt*1.6;a.x+=Math.sin(T+a.ph)*12*dt;g.fillStyle='#fff';const z=a.v>14?3:2;g.fillRect(a.x|0,a.y|0,z,z)}
+  else if(bi==4){a.y-=a.v*0.9*dt;a.x+=Math.sin(T*2+a.ph)*6*dt;g.globalAlpha=0.5+0.5*Math.sin(T*4+a.ph);g.fillStyle=a.ph>3?'#f2d649':'#e08a3a';g.fillRect(a.x|0,a.y|0,2,2);g.globalAlpha=1}
   else{a.y-=a.v*0.5*dt;a.x+=Math.sin(T*.8+a.ph)*8*dt;g.globalAlpha=0.5+0.5*Math.sin(T*3+a.ph);g.fillStyle='#b080ff';g.fillRect(a.x|0,a.y|0,3,3);g.globalAlpha=1}
   if(a.y>H+4)a.y=-4;if(a.y<-4)a.y=H+4;if(a.x<-4)a.x=W+4;if(a.x>W+4)a.x=-4})}
 function drawErr(){g.fillStyle='#200';g.fillRect(0,0,W,H);g.fillStyle='#ff8a80';g.font='bold 16px monospace';g.textAlign='center';g.fillText('Oups, une erreur est survenue',180,120);

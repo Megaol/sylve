@@ -13,6 +13,6 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
 - [x] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
 - [ ] Animations 2 images pour gardiens et monstres (meme palette, dessinees a la main).
-- [ ] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
+- [x] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
 - [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
