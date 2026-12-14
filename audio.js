@@ -62,17 +62,18 @@ function padChord(fs,dl,d,vol){const c=AU.ctx,t=c.currentTime+dl,lp=c.createBiqu
  fs.forEach(f=>[-6,6].forEach(cents=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=cents;o.connect(lp);o.start(t);o.stop(t+d+0.05)}))}
 function newMotif(M){const L=[];let d=Math.floor(Math.random()*5);for(let i=0;i<8;i++){if(Math.random()>M.den&&i>0){L.push(null);continue}d+=[-2,-1,-1,0,1,1,2,3][Math.floor(Math.random()*8)];d=Math.max(-2,Math.min(9,d));L.push(d)}return L}
 function lead(M,f,dl,d){const v=M.lv;if(M.lead==='pluck')pluck(f,d*1.6,v,dl,AU.musB);else if(M.lead==='flute')flute(f,dl,d*1.8,v);else if(M.lead==='bell')bell(f*2,d*3,v*0.8,dl,AU.musB);else if(M.lead==='bell2')bell(f*2,d*4,v*0.8,dl,AU.musB,1.41);else pluck(f,d*1.4,v*0.8,dl,AU.musB,'sawtooth')}
-function musicTick(){if(!AU.ctx||!AU.on||!AU.mus||AU.ctx.state!=='running')return;const M=MUS[AU.bi]||MUS[0],c=AU.ctx,beat=60/M.bpm/2;
+function musicTick(){if(!AU.ctx||!AU.on||!AU.mus||AU.ctx.state!=='running')return;const M0=MUS[AU.bi]||MUS[0],M=AU.boss?Object.assign({},M0,{bpm:M0.bpm*1.35,perc:'both',bass:2,den:.85,lv:M0.lv*1.1}):M0,c=AU.ctx,beat=60/M.bpm/2;
  if(AU.mbi!==AU.bi){AU.mbi=AU.bi;AU.step=0;AU.motif=null}
  if(AU.nextT<c.currentTime)AU.nextT=c.currentTime+0.05;
  while(AU.nextT<c.currentTime+0.6){const dl=AU.nextT-c.currentTime,st=AU.step++,bar=(st>>3)&3,pos=st&7,ch=M.prog[bar];
   if((st&31)===0&&(!AU.motif||Math.random()<0.5))AU.motif=newMotif(M);
   if(pos===0)padChord([deg(M,ch)/2,deg(M,ch+2)/2,deg(M,ch+4)/2],dl,beat*8.4,M.pad);
-  if(M.bass&&(pos===0||(pos===4&&Math.random()<0.6)))pluck(deg(M,ch)/4,beat*3,0.09,dl,AU.musB,'triangle');
+  if(M.bass&&(pos===0||(M.bass===2&&pos%2===0)||(pos===4&&Math.random()<0.6)))pluck(deg(M,ch)/4,beat*3,0.09,dl,AU.musB,'triangle');
   const mo=AU.motif;if(mo&&bar<3){let d=mo[pos];if(d!=null){if(bar===2&&pos>4)d+=Math.random()<0.5?2:-1;lead(M,deg(M,d+ch%2),dl,beat)}}
   else if(bar===3&&pos%2===0&&Math.random()<0.5)lead(M,deg(M,ch+4+pos/2),dl,beat);
   if(M.perc==='shaker'||M.perc==='both'){if(pos%2===1)nz(0.05,pos===3||pos===7?0.025:0.012,'highpass',6000,8000,1,dl,AU.musB)}
   if(M.perc==='kick'||M.perc==='both'){if(pos===0||(M.perc==='both'&&pos===4))tone(110,45,0.25,'sine',0.08,dl,AU.musB)}
+  if(AU.boss&&pos===6)tone(160,70,0.18,'triangle',0.07,dl,AU.musB);
   if(M.perc==='drip'&&Math.random()<0.15)bell(1400+Math.random()*900,0.3,0.012,dl,AU.musB,2.01);
   AU.nextT+=beat}}
 // Ambiance sonore par monde : un fond continu (vent, marais, bourdon) + des evenements (oiseaux, grenouilles, grillons, crepitements).

@@ -63,6 +63,6 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] (v0.77) Mode Auto : option pour aussi poser les gardiens sur les socles vides (en suivant les synergies).
 - [ ] Bilan de fin de partie : afficher synergies actives, charmes portes et seve depensee par poste (croissance, niveaux, offrande).
 - [x] (v0.80) Ecran titre et ecran d'absence avec la nouvelle DA (bandeau Sylve, panneau bois, police pixel).
-- [ ] Musique de boss : la musique change (tempo, percussions) tant qu'un boss est en vie.
+- [x] (v0.81) Musique de boss : la musique change (tempo, percussions) tant qu'un boss est en vie.
 - [ ] Options son : volumes separes musique / ambiance / bruitages (3 niveaux chacun).
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
