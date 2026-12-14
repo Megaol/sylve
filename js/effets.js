@@ -1,5 +1,5 @@
 // Sylve - Projectiles, impacts, effets visuels, chiffres flottants (decoupe de game.js, v1.23 ; ordre de chargement dans index.html)
-const PSP={archer:520,luciole:360,abeille:520,chouette:600,givre:380,herisson:460,morille:340};
+const PSP={archer:520,luciole:360,abeille:520,chouette:600,givre:380,herisson:460,morille:340,renard:560};
 function shoot(u,G,p,m,dmg,fn){u.fire=1;u.fa=Math.atan2(m.y-p.y,m.x-p.x);PROJ.push({k:u.type,x:p.x,y:p.y-6,m,tx:m.x,ty:m.y,sp:PSP[u.type]||400,fn,a:0,t:0})}
 function impact(k,x,y){if(!OPT.fx)return;if(k==='archer'){FX.push({k:'flash',x,y,r:12,t:0,T:0.12,c:'#f4ecd8'});spark(x,y,'#c98d4a',6,80,80,3,0.4);spark(x,y,'#f4ecd8',3,50,0,2,0.25)}
  else if(k==='luciole'){FX.push({k:'ring',x,y,r:6,R:34,t:0,T:0.35,c:'#f2d649',f:'rgba(242,214,73,.25)'});spark(x,y,'#fff6b0',10,90,-30,3,0.5)}
