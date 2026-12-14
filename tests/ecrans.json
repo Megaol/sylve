@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 28,
+ "ecrans": 29,
  "erreursPage": [],
  "detail": [
   {
@@ -67,6 +67,13 @@
    "erreur": null
   },
   {
+   "ecran": "retour-absence",
+   "textes": 11,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "fiche-monstre",
    "textes": 22,
    "hors": [],
@@ -110,7 +117,7 @@
   },
   {
    "ecran": "herbier",
-   "textes": 22,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -145,7 +152,7 @@
   },
   {
    "ecran": "expeditions",
-   "textes": 19,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "erreur": null
