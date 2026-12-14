@@ -1,5 +1,5 @@
 // Style "jaquette" : images Recraft reduites (art.js). ARTON=false pour revenir aux sprites dessines en code.
-const ARTON=true;
+const ARTON=false;
 (function(){if(!ARTON||typeof ART==='undefined')return;
 const px=(im,s,cell)=>{const cw=Math.max(2,Math.round(im.width*s/cell)),ch=Math.max(2,Math.round(im.height*s/cell));const h=document.createElement('canvas');h.width=cw;h.height=ch;const hg=h.getContext('2d');hg.imageSmoothingQuality='high';hg.drawImage(im,0,0,cw,ch);
  const d=hg.getImageData(0,0,cw,ch),p=d.data;for(let i=0;i<p.length;i+=4){p[i+3]=p[i+3]>110?255:0;for(let j=0;j<3;j++)p[i+j]=Math.min(255,Math.round(p[i+j]/24)*24)}hg.putImageData(d,0,0);
