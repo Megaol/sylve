@@ -14,6 +14,10 @@ function auraM(){let a=1;S.guards.forEach(u=>{const G=gEff(u);if(G.support)a+=G.
 function transGain(){if(S.pStart&&B.portal&&S.wave-S.pStart<B.portal.minPlay)return 0;return S.wave>=B.transcendWave?Math.floor((Math.floor((S.wave-10)/5)+rtL('halo'))*(1+fV('rings_f'))):0}
 function upCost(u){return Math.ceil(u.cost*Math.pow(u.growth,S.up[u.key]))}
 const ANG=[0,180,60,120,-60,-120];
+// Socles speciaux (v1.35) : a chaque partie, quelques socles tires au sort donnent un bonus au gardien pose dessus
+function rollSlotFx(p){const X=B.slotFx,b=(p&&p.best)||0;if(!X||b<X.from)return {};const n=X.n+(b>=X.from2?1:0),ids=[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,n),o={};ids.forEach(i=>o[i]=X.list[Math.floor(Math.random()*X.list.length)].key);return o}
+function slotX(i){const k=S.slotFx&&S.slotFx[i];return k&&B.slotFx?B.slotFx.list.find(q=>q.key===k):null}
+function slotV(u,k){const q=slotX(u.slot);return q&&q.key===k?q.v:0}
 function slotPos(i){const a=ANG[i]*Math.PI/180;return{x:CX+Math.cos(a)*118,y:CY+15+Math.sin(a)*105}}
 function wrathOk(){return !!(B.wrath&&S.tutDone&&S.wave>=B.wrath.from&&S.chal!=='calme')}
 function wrath(){const Q=B.wrath;S.wrathCd=Q.cd*(1-hbV('colere'));S.mons.forEach(m=>{const bo=B.monsters[m.k].boss,h0=m.hp;hurt(m,m.max*(bo?Q.boss:Q.pct)*(1+grV('dmg')),null,false);if(h0>m.hp)num(m.x,m.y-12,h0-m.hp,'#b8f080',true);if(!bo||!B.monsters[m.k].noSlow){m.slowF=Q.slowF;m.slow=Q.slow}burst(m.x,m.y,'#8cc76a',6)});FX.push({k:'thorn',x:CX,y:CY-10,r:150,t:0,T:0.6});SHAKE=0.4;S.texts.push({x:180,y:0,t:1.5,s:'Colere de la foret !'});sfx('ronce');sfx('up');S.stats.wrath=(S.stats.wrath||0)+1}
