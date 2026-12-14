@@ -15,7 +15,7 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Animations 2 images (v0.38) : 2e image calculee depuis le dessin (ailes qui battent pour luciole/abeille/fee/chauve-souris, accroupi pour les autres). Ameliorable a la main.
 - [x] Biome 5 apres la Nuit sans fin + courts textes d'ambiance a chaque biome.
 - [ ] Evenement saisonnier (hiver/Noel) limite dans le temps.
-- [ ] Ecran Collection (reliques, monstres rencontres, evolutions debloquees) accessible depuis le menu.
+- [x] Ecran Collection (v0.41) : bestiaire (silhouettes + nombre tues), 14 formes evoluees, 10 reliques. Bouton Collection dans le menu.
 - [x] Talents d'Anneaux (v0.39) : 5 talents permanents (degats, graines, seve de depart, hors-ligne, reliques) achetes avec les Anneaux, sans baisser leur bonus. Bouton 'Anneaux' dans le menu.
 - [x] Boss uniques par monde (v0.40) : Souche maudite (Foret), Reine Crapaud (appelle des crapauds), Yeti de givre (cuirasse, insensible au ralenti), Spectre (intangible par moments), Phenix de cendre (vole, renait une fois).
 - [ ] Statistiques de session sur l'ecran de fin de partie (degats par gardien) pour aider les choix.
