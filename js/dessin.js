@@ -134,7 +134,7 @@ function drawCol(){
  const MK=Object.keys(B.monsters),nm=MK.filter(k=>S.seen[k]!=null).length,EV=[];Object.entries(B.evolution.paths).forEach(([t,p])=>p.forEach((q,i)=>EV.push({k:t+'_'+i,n:q.name})));
  const ne=EV.filter(e=>S.evoSeen[e.k]).length,nr=(S.relics||[]).length,RL=B.relics.list;
  g.font='11px Pix,monospace';g.fillStyle='#cfd8e8';g.fillText('Monstres '+nm+'/'+MK.length+'  Formes '+ne+'/'+EV.length+'  Reliques '+nr+'/'+RL.length,180,52);
- g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Bestiaire',180,74);
+ g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Bestiaire (touche un monstre)',180,74);
  MK.forEach((k,i)=>{const cx=30+(i%6)*60,cy=104+Math.floor(i/6)*62,ok=S.seen[k]!=null,M=B.monsters[k];g.fillStyle=M.boss?'#3a2430':'#1e2a26';g.fillRect(cx-28,cy-26,56,58);
   fitImg(ok?SPR[k]:sil(k),cx,cy-2,52,40);g.font='10px Pix,monospace';g.fillStyle=ok?'#ddd':'#666';g.fillText(ok?String(S.seen[k]):'?',cx,cy+28)});
  let y=104+Math.ceil(MK.length/6)*62-14;g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Formes evoluees',180,y);
@@ -143,6 +143,16 @@ function drawCol(){
  g.fillStyle='#8a8a7a';g.font='10px Pix,monospace';g.textAlign='right';g.fillText(nr+'/'+RL.length+' - touche pour l\'effet',346,y);g.textAlign='left';RLY=y;
  RL.forEach((r,i)=>{const ok=(S.relics||[]).includes(r.id),xx=i<5?14:186,yy=y+17+(i%5)*15;g.font='11px Pix,monospace';g.fillStyle=ok?'#ffe680':'#555';g.fillText(ok?r.name:'???',xx,yy)});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche pour revenir',180,H-10);g.textAlign='left'}
+// Fiche d'un monstre (v1.26) : Collection > touche un monstre vu
+function monWorld(k){const M=B.monsters[k];if(M.boss){const i=B.biomes.findIndex(b=>b.boss===k);return i<0?'Foret (tous les 10)':B.biomes[i].name}const i=Math.max(M.minBiome||0,biomeIdx(M.from));return B.biomes[i].name}
+function monAb(M){const a=[];if(M.heal)a.push('soigne les monstres proches');if(M.pulse)a.push('impulsion de soin en zone');if(M.prio)a.push('vise en priorite par tes gardiens');if(M.hold)a.push('reste en retrait');if(M.armor)a.push('blinde : -'+Math.round(M.armor*100)+'% degats');if(M.fly)a.push('vole : la Ronce ne le touche pas');if(M.blink)a.push('se teleporte vers l\'arbre');if(M.split)a.push('se divise en mourant');if(M.summon)a.push('invoque des allies');if(M.shield)a.push('bouclier toutes les '+M.shield.every+' s');if(M.devour)a.push('devore les monstres proches');if(M.phase)a.push('devient intangible');if(M.revive)a.push('renait une fois');if(M.noSlow)a.push('insensible au ralenti');return a}
+function drawMon(){const k=S.mSel,M=B.monsters[k];if(!M){S.view='col';return}pbg('#0c1412');const nm=(M.label||k).split(' (')[0];pbanner(nm,180,32,M.boss?'#6a2a3a':null);
+ g.fillStyle='#1e2a26';g.fillRect(110,56,140,120);{const im=SPR[k]||SPR.boss,z=Math.max(1,Math.floor(Math.min(120/im.width,104/im.height)));g.drawImage(im,Math.round(180-im.width*z/2),Math.round(116-im.height*z/2),im.width*z,im.height*z)}g.textAlign='center';
+ const base=B.monsterBaseHp,L=[['Points de vie','x'+M.hp+' (base)'],['Vitesse',String(M.speed)],['Degats a l\'arbre',String(M.damage)],['Seve',String(M.sap)],['Monde',monWorld(k)],['Apparait',M.boss?'boss, toutes les 10 vagues':'des la vague '+M.from],['Vaincus',fmtI(S.seen[k]||0)]];
+ g.font='12px Pix,monospace';L.forEach((l,i)=>{g.textAlign='left';g.fillStyle='#9ab0a0';g.fillText(l[0],40,200+i*20);g.textAlign='right';g.fillStyle='#fff';g.fillText(l[1],320,200+i*20)});
+ const ab=M.desc?[M.desc]:monAb(M);if(M.desc&&M.prio)ab.push('vise en priorite par tes gardiens');if(M.p2)ab.push('sous 50 % : '+M.p2.desc2);let y=354;g.textAlign='left';g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Capacites',40,y);y+=18;g.font='11px Pix,monospace';g.fillStyle='#ddd';
+ if(!ab.length)ab.push('aucune : simple et direct');ab.forEach(t=>wrapT2(t,44).forEach((l,j)=>{g.fillText((j?'  ':'- ')+l,40,y);y+=15}));
+ g.textAlign='center';pbtn(20,564,90,32,'#2f5a4a');pbtn(250,564,90,32,'#2f5a4a');g.fillStyle='#fff';g.font='12px Pix,monospace';g.fillText('< Prec.',65,585);g.fillText('Suiv. >',295,585);g.fillStyle='#8a8a7a';g.fillText('Touche ailleurs pour revenir',180,H-10);g.textAlign='left'}
 function drawRun(){const R=S.run,E=Object.entries(R.dmg).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]),tot=E.reduce((a,e)=>a+e[1],0)||1;
  pbg('#120c16');g.textAlign='center';g.fillStyle='#f2c79b';g.font='20px Pix,monospace';pbanner('Bilan de la partie',180,36);
  const mm=Math.floor(R.t/60),ss=String(Math.floor(R.t%60)).padStart(2,'0'),L=[['Vague atteinte',S.wave+(S.wave>=S.best?' (record !)':'  (record '+S.best+')')],['Duree',mm+' min '+ss+' s'],['Monstres tues',R.k],['Boss vaincus',R.b],['Graines gagnees','+'+S.gained+(endurM()>1.005?' (endurance +'+Math.round((endurM()-1)*100)+'%)':'')],['Seve recoltee',fmtN(R.sap||0)],['Synergies / charmes',Math.round(S.guards.reduce((a,u)=>a+synPick(u.slot,u.type).length,0)/2)+' / '+Object.values(S.chEq||{}).filter(v=>v).length]];
@@ -159,7 +169,7 @@ function drawMenu(){
  if(S.view==='ach'){drawAch();return}
  if(S.view==='rt'){drawRT();return}
  if(S.view==='col'){drawCol();return}
- if(S.view==='gard'){drawGard();return}
+ if(S.view==='gard'){drawGard();return}if(S.view==='mon'){drawMon();return}
  if(S.view==='herb'){drawHerb();return}
  if(S.view==='sanct'){drawSanct();return}
  if(S.view==='forest'){drawForest();return}
