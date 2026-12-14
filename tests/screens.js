@@ -24,6 +24,7 @@ const SC=[
  ['herbier','S.menu=true;S.view="herb"'],
  ['sanctuaire','S.menu=true;S.view="sanct";S.sanct={autel:3}'],
  ['forets','S.menu=true;S.view="forest";S.best=131;S.rings=320;S.gold=7;S.ft={force_f:10,boss_f:5,auto_evo:1}'],
+ ['epreuves','S.menu=true;S.view="chal";S.chB={sansronce:64,trio:130};S.chalNext="solo"'],
  ['forets-confirmer','S.menu=true;S.view="forest";S.best=131;S.rings=320;S.confirmF=true'],
  ['expeditions','S.menu=true;S.view="xp"'],
  ['aide','S.menu=true;S.view="codex";S.cdx=null'],
