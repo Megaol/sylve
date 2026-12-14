@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 29,
+ "ecrans": 30,
  "erreursPage": [],
  "detail": [
   {
@@ -152,7 +152,14 @@
   },
   {
    "ecran": "expeditions",
-   "textes": 17,
+   "textes": 20,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "expeditions-en-cours",
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "erreur": null
