@@ -2,7 +2,7 @@
 La session de nuit prend le PREMIER element non coche, le fait, puis le coche dans sa PR.
 Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 
-- [ ] Equilibrage prestige : la simulation montre que les Anneaux font exploser la progression (36 anneaux, vague 50 -> 100 en 3 h). Viser une progression reguliere sur plusieurs jours.
+- [x] Equilibrage prestige : la simulation montre que les Anneaux font exploser la progression (36 anneaux, vague 50 -> 100 en 3 h). Viser une progression reguliere sur plusieurs jours.
 - [ ] Retour apres absence : gains hors-ligne plus genereux (selon le stade et les gardiens) + ecran "Pendant ton absence..." avec le detail.
 - [ ] Defi du jour : une regle speciale par jour (graine de date), recompense en graines, compteur de jours d'affilee.
 - [ ] Quetes courtes : 3 objectifs actifs (tuer X corbeaux, atteindre vague Y...) qui se renouvellent, recompense graines.
