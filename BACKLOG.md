@@ -31,6 +31,6 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Options (v0.52) : boutons Chiffres oui/non et Effets oui/non dans le menu (sauves a part) ; mesure : ~0,9 ms par image avec 8 gardiens et 22 monstres.
 - [x] 2e cercle de talents d'Anneaux (v0.53) : Arbre ancien (+5%/niv, 20 niv), Racines profondes, Trophees, Metamorphose, Halo d'anneaux ; debloque a 20 niveaux du 1er cercle. Sim 24 h : 2e cercle entame, vague 100 toujours vers 23 h.
 - [x] Bulles Astuce (v0.54) : 7 aides affichees une seule fois (graines, objectifs, evolution, transcendance, Anneaux+Herisson, Collection, reliques), non bloquantes, 9 s ou toucher pour fermer.
-- [ ] Defi de la semaine : regle plus dure + recompense (relique garantie ou Anneau) une fois par semaine.
+- [x] Defi de la semaine (v0.55) : contrainte par semaine (4 gardiens max, niv. 3 max, un seul type, moins de 25 min), vague cible 60% du record, recompense 1 Anneau + relique manquante (ou 10 graines). Dans le bandeau Objectifs.
 - [ ] Fin de jeu : la sim atteint la vague 100 vers 23 h de jeu ; verifier le rythme 50 -> 100 et ajouter un palier/recompense tous les 25 vagues.
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.

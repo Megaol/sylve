@@ -1,6 +1,6 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=54,VERSION='0.54';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=55,VERSION='0.55';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -9,7 +9,7 @@ window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
 const UP0=()=>({dmg:0,sap:0,start:0,hp:0,crit:0,haste:0,seedb:0});
 function fresh(p){p=p||{};PROJ.length=0;FX.length=0;NUM.length=0;const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp+relSum('hp',p.relics);return{sap:Math.round((20+15*up.start)*(1+rtV('pousse',p))),total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
- seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],rt:p.rt||{},seen:p.seen||{},tips:p.tips||{},run:{dmg:{},k:0,b:0,t:0,sap:0},evoSeen:p.evoSeen||{},t:Date.now()}}
+ seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],rt:p.rt||{},seen:p.seen||{},weekly:p.weekly||null,tips:p.tips||{},run:{dmg:{},k:0,b:0,t:0,sap:0},evoSeen:p.evoSeen||{},t:Date.now()}}
 let TOAST={s:'',until:0},LORE=null;function toast(s){TOAST={s,until:performance.now()+3500}}
 function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:a.type=='bestiary'?Object.keys(S.seen||{}).length:a.type=='bossTypes'?Object.keys(S.seen||{}).filter(k=>B.monsters[k]&&B.monsters[k].boss&&S.seen[k]>0).length:a.type=='rtMax'?(B.ringTalents||[]).filter(t=>rtL(t.key)>=t.max).length:a.type=='relics'?(S.relics||[]).length:a.type=='evo'?Object.keys(S.evoSeen||{}).length:0}
 let TIP=null,TIPL=0;const TIPS=[
@@ -49,6 +49,11 @@ function ringM(){return Math.pow(1+B.ringAdd*S.rings,B.ringPow||1)}
 function dayKey(o){const d=new Date(Date.now()+(o||0)*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function daily(){if(window.NODAILY||!B.daily)return null;const k=dayKey();if(!S.daily||S.daily.day!==k){const o=S.daily||{};let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;
  S.daily={day:k,mod:h%B.daily.mods.length,target:Math.max(B.daily.minTarget,Math.round((S.best||0)*B.daily.targetFrac)),done:false,streak:o.streak||0,last:o.last||''}}return S.daily}
+function weekKey(){return Math.floor((Date.now()/864e5+3)/7)}
+function weekly(){if(window.NODAILY||!B.weekly)return null;const k=weekKey();if(!S.weekly||S.weekly.wk!==k){const W=B.weekly;S.weekly={wk:k,kind:(k*7+3)%W.kinds.length,target:Math.max(W.minTarget,Math.round((S.best||0)*W.targetFrac)),done:false}}return S.weekly}
+function wOk(){const w=weekly();if(!w)return false;const K=B.weekly.kinds[w.kind];return K.id==='maxG'?S.guards.length<=K.n:K.id==='lowLv'?S.guards.every(u=>u.lv<=K.n):K.id==='mono'?new Set(S.guards.map(u=>u.type)).size<=K.n:K.id==='fast'?(S.run?S.run.t:0)<=K.n*60:false}
+function weeklyCheck(){const w=weekly();if(!w||w.done||S.wave<w.target||!wOk())return;w.done=true;const W=B.weekly;S.rings+=W.rings;let msg='+'+W.rings+' Anneau';if(B.relics){const free=B.relics.list.filter(r=>!S.relics.includes(r.id));if(free.length){const R=free[Math.floor(Math.random()*free.length)];S.relics.push(R.id);if(R.hp){S.maxhp+=R.hp;S.hp+=R.hp}msg+=' + relique '+R.name}else{S.seeds+=W.seeds;msg+=' + '+W.seeds+' graines'}}
+ toast('Defi de la semaine reussi ! '+msg);S.texts.push({x:180,y:170,t:3.5,s:'DEFI DE LA SEMAINE !'});sfx('bossKill');save()}
 function dmod(f){const d=daily();return d?(B.daily.mods[d.mod][f]||1):1}
 function dailyCheck(){const d=daily();if(!d||d.done||S.wave<d.target)return;d.streak=d.last===dayKey(-1)?d.streak+1:1;d.last=d.day;d.done=true;const r=B.daily.baseReward+Math.min(d.streak,B.daily.streakCap);S.seeds+=r;toast('Defi du jour reussi ! +'+r+' graines (serie '+d.streak+')');S.texts.push({x:180,y:150,t:3,s:'DEFI REUSSI'});sfx('up');save()}
 function newQuest(){const Q=B.quests,b=S.best||0,ty=['kill','wave','up','place'];if(b>=10)ty.push('boss');const have=(S.quests||[]).filter(q=>q).map(q=>q.t),free=ty.filter(x=>!have.includes(x)),pool=free.length?free:ty,t=pool[Math.floor(Math.random()*pool.length)];
@@ -120,7 +125,7 @@ function sanitize(){const num=(o,k,d)=>{if(typeof o[k]!=='number'||!isFinite(o[k
 function save(){try{S.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 function pickType(bi){const bm=B.biomes[bi],ok=Object.entries(B.monsters).filter(([k,m])=>!m.boss&&S.wave>=m.from&&(m.minBiome||0)<=bi);const wt=([k,m])=>m.weight*((bm.weights&&bm.weights[k]!=null)?bm.weights[k]:1);
  let w=ok.reduce((a,e)=>a+wt(e),0),r=Math.random()*w;for(const e of ok){r-=wt(e);if(r<=0)return e[0]}return ok[0][0]}
-function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
+function spawn(){S.wave++;S.best=Math.max(S.best||0,S.wave);dailyCheck();weeklyCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
  Object.values(B.monsters).forEach(m=>{if(m.label&&m.from===S.wave)toast('Nouveau : '+m.label)});
  if(bi!==biomeIdx(S.wave-1)){toast('Nouveau monde : '+bm.name);if(bm.lore)LORE={s:bm.lore,t:6};S.texts.push({x:180,y:140,t:3,s:bm.name.toUpperCase()})}
  const n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt=S.wave%B.bossEvery==0?Math.ceil(n/2):n;
@@ -209,9 +214,10 @@ function drawEvo(){const u=S.guards.find(q=>q.slot==S.evo);if(!u){S.evo=null;ret
 function drawGoals(){const qs=quests(),d=daily(),M=d&&B.daily.mods[d.mod];g.font='10px monospace';
  if(!S.qOpen){g.fillStyle='rgba(20,14,28,.6)';g.fillRect(8,68,206,16);g.fillStyle='#f2d649';g.fillText('▸ Objectifs',12,80);qs.forEach((q,i)=>{const x=92+i*26;g.fillStyle='#3a2a20';g.fillRect(x,73,22,6);g.fillStyle='#8cc76a';g.fillRect(x,73,22*Math.min(1,q.p/q.n),6)});
   if(d){g.fillStyle=d.done?'#8cc76a':'#f2d649';g.fillText(d.done?'Defi ✓':'Defi '+S.wave+'/'+d.target,172,80)}return}
- const h=44+qs.length*13;g.fillStyle='rgba(20,14,28,.85)';g.fillRect(8,68,344,h);g.fillStyle='#f2d649';g.fillText('▾ Objectifs',12,80);
+ const wk=weekly(),h=44+qs.length*13+(wk?13:0);g.fillStyle='rgba(20,14,28,.85)';g.fillRect(8,68,344,h);g.fillStyle='#f2d649';g.fillText('▾ Objectifs',12,80);
  if(d){g.fillStyle=d.done?'#8cc76a':'#e8d9a0';g.fillText(d.done?'Defi du jour reussi ! Serie : '+d.streak+' j':'Defi : vague '+d.target+' - '+M.name+' ('+M.desc+')',12,93)}
- if(B.relics){g.font='9px monospace';g.fillStyle='#ffe680';const nm=B.relics.list.filter(r=>S.relics.includes(r.id)).map(r=>r.name).join(', ');g.fillText(('Reliques '+S.relics.length+'/'+B.relics.list.length+(nm?' : '+nm:'')).slice(0,62),12,100+qs.length*13+6)}
+ if(wk){const K=B.weekly.kinds[wk.kind],ok=wOk(),y=100+qs.length*13+6;g.font='9px monospace';g.fillStyle=wk.done?'#8cc76a':'#c8a0ff';g.fillText(wk.done?'Semaine : defi reussi ! Prochain lundi.':('Semaine : vague '+wk.target+' '+K.text+(ok?'':' (rate)')+' +1 Anneau').slice(0,62),12,y)}
+ if(B.relics){g.font='9px monospace';g.fillStyle='#ffe680';const nm=B.relics.list.filter(r=>S.relics.includes(r.id)).map(r=>r.name).join(', ');g.fillText(('Reliques '+S.relics.length+'/'+B.relics.list.length+(nm?' : '+nm:'')).slice(0,62),12,100+qs.length*13+6+(wk?13:0))}
  g.font='9px monospace';qs.forEach((q,i)=>{const y=100+i*13,w=Math.min(1,q.p/q.n);g.fillStyle='#3a2a20';g.fillRect(12,y,30,6);g.fillStyle='#8cc76a';g.fillRect(12,y,30*w,6);g.fillStyle='#eee';g.fillText(qText(q)+' '+Math.min(q.p,q.n)+'/'+q.n+'  +'+q.r+' graines',46,y+6)})}
 function drawAway(){const a=S.away,h=Math.floor(a.s/3600),m=Math.floor(a.s%3600/60);g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.fillStyle='#2b1d2a';g.fillRect(40,200,280,200);g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(40,200,280,200);g.lineWidth=1;g.textAlign='center';
  g.fillStyle='#f2d649';g.font='bold 16px monospace';g.fillText('Pendant ton absence',180,232);g.fillStyle='#ddd';g.font='12px monospace';g.fillText((h?h+' h ':'')+m+' min',180,256);
@@ -330,7 +336,7 @@ function tap(e){
   if(S.seeds>=c&&S.up[u.key]<u.max){S.seeds-=c;S.up[u.key]++;sfx('up');save()}
   return}
  if(S.evo!=null){const u=S.guards.find(q=>q.slot==S.evo);S.evo=null;if(u&&y>530&&y<604){const k=x<180?0:1,c=evoCost();if(S.sap>=c&&u.evo==null){S.sap-=c;u.evo=k;S.evoSeen[u.type+'_'+k]=1;sfx('up');burst(slotPos(u.slot).x,slotPos(u.slot).y,'#f2d649',20);toast(B.evolution.paths[u.type][k].name+' !');save()}else if(u.evo==null)toast('Il faut '+c+' seve')}return}
- if(!S.menu&&!S.over&&S.tutDone&&x<214&&y>64&&y<(S.qOpen?150:88)){S.qOpen=!S.qOpen;return}
+ if(!S.menu&&!S.over&&S.tutDone&&x<214&&y>64&&y<(S.qOpen?166:88)){S.qOpen=!S.qOpen;return}
  if(!S.menu&&x>236&&x<350&&y<32){S.menu=true;S.pick=null;return}
  if(S.pick!==null){Object.keys(B.guardians).forEach((k,i)=>{const b=btn(i),G=B.guardians[k];
   if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h&&S.sap>=G.cost&&!glk(G)){S.sap-=G.cost;S.guards.push({slot:S.pick,type:k,lv:1+rtL('racines'),cd:0});qEv('place');S.pick=null;sfx('place')}});}
