@@ -100,5 +100,8 @@ function portalOk(){return B.portal&&(S.best||0)>=B.portal.from}
 function portalW(){const P=B.portal,R=S.recent&&S.recent.length?Math.max(...S.recent):Math.min(S.best||0,P.firstCap);return Math.max(P.min,Math.floor(R*P.frac/5)*5)}
 function portalSap(W){let a=0;for(let w=1;w<W;w++)a+=Math.min(B.maxPerWave,B.perWave+w);return Math.round(a*B.portal.avgSap*B.portal.keep*sapM())}
 function endRun(){if((S.wave||0)<2)return;if(S.chal){S.chB=S.chB||{};const o=clTier(S.chal);S.chB[S.chal]=Math.max(S.chB[S.chal]||0,S.wave);if(clTier(S.chal)>o)toast('Epreuve '+clT(S.chal).name+' : palier '+clTier(S.chal)+' !')}S.recent=(S.recent||[]).concat([S.wave]).slice(-5)}
-function runSeeds(){const s=seedGainN(S.wave);if(!S.pStart)return s;const sk=seedGainN(S.pStart),pl=Math.max(0,s-sk);const played=S.wave-S.pStart;return Math.floor(pl+(played>=B.portal.minPlay?Math.min(sk*B.portal.seedKeep,pl*(B.portal.keepCap||1)):0))}
+function runSeeds0(){const s=seedGainN(S.wave);if(!S.pStart)return s;const sk=seedGainN(S.pStart),pl=Math.max(0,s-sk);const played=S.wave-S.pStart;return Math.floor(pl+(played>=B.portal.minPlay?Math.min(sk*B.portal.seedKeep,pl*(B.portal.keepCap||1)):0))}
+// Endurance (v1.24) : les longues parties rapportent plus (bonus par vague jouee au-dela de 'from')
+function endurM(){const E=B.endurance;if(!E)return 1;const pl=S.wave-(S.pStart||0);return 1+Math.min(E.max,Math.max(0,pl-E.from)*E.per)}
+function runSeeds(){return Math.floor(runSeeds0()*endurM())}
 function rebirth(){endRun();S=fresh(S);if(S.portal&&portalOk()&&!S.chal){const W=portalW(),v=portalSap(W);S.wave=W-1;S.pStart=W;S.sap+=v;S.total+=v;S.timer=B.portal.delay;S.texts.push({x:180,y:0,t:3,s:'Portail : vague '+W});toast('Portail : depart vague '+W+' avec '+fmtI(v)+' seve')}}
