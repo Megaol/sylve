@@ -3,7 +3,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let TSH=1;const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),LUM={};g.fillText=function(t,x,y,m){const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}return m!=null?FT(t,x,y,m):FT(t,x,y)}}
-const BUILD=71,VERSION='0.71';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=72,VERSION='0.72';let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>400||!OPT.fx)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
@@ -266,8 +266,8 @@ function update(dt){
   if(!best)return;u.cd=G.rate*Math.pow(0.94,S.up.haste)/(1+grV('rate'))/synR(u)/(1+chV(u.type,'rate'));let dmg=G.damage*(1+0.5*(u.lv-1))*dmgM()*aura*synD(u)*(1+chV(u.type,'dmg'));let cr=false;const cc=0.04*S.up.crit+chV(u.type,'crit');if(cc>0&&Math.random()<cc){dmg*=2;cr=true}
   if(G.all){S.mons.forEach(m=>{if(!B.monsters[m.k].fly&&Math.hypot(m.x-p.x,m.y-p.y)<G.range)hurt(m,dmg,u,cr)});FX.push({k:'thorn',x:p.x,y:p.y,r:G.range,t:0,T:0.35});sfx('ronce')}
   else if(G.aoe){shoot(u,G,p,best,dmg,hit=>{S.mons.forEach(m=>{if(Math.hypot(m.x-hit.x,m.y-hit.y)<G.aoe){hurt(m,dmg,u,cr);m.slowF=m.slow>0?Math.min(m.slowF||1,G.slow||0.5):(G.slow||0.5);m.slow=1.5}});S.shots.push({x1:hit.x,y1:hit.y,r:G.aoe,t:0.15,c:G.color})});sfx('luciole')}
-  else if(G.multi){const L=S.mons.filter(m=>m.hp>0&&Math.hypot(m.x-p.x,m.y-p.y)<G.range).sort((a,c)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(c.x-p.x,c.y-p.y)).slice(0,G.multi);L.forEach(m=>shoot(u,G,p,m,dmg,hit=>{if(hit.m){hurt(hit.m,dmg,u,cr);if(G.stun&&!B.monsters[hit.m.k].boss&&Math.random()<G.stun)hit.m.stun=0.7}}));sfx('shoot')}
-  else{shoot(u,G,p,best,dmg,hit=>{if(hit.m)hurt(hit.m,dmg,u,cr)});sfx('shoot')}});
+  else if(G.multi){const L=S.mons.filter(m=>m.hp>0&&Math.hypot(m.x-p.x,m.y-p.y)<G.range).sort((a,c)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(c.x-p.x,c.y-p.y)).slice(0,G.multi);L.forEach(m=>shoot(u,G,p,m,dmg,hit=>{if(hit.m){hurt(hit.m,dmg,u,cr);if(G.stun&&!B.monsters[hit.m.k].boss&&Math.random()<G.stun)hit.m.stun=0.7}}));sfx('shoot_'+u.type)}
+  else{shoot(u,G,p,best,dmg,hit=>{if(hit.m)hurt(hit.m,dmg,u,cr)});sfx('shoot_'+u.type)}});
  healShots(dt);updProj(dt);updFX(dt);updNum(dt);if(HEALACC>=1&&(S.healT=(S.healT||0)+dt)>1){S.healT=0;const n=num(CX,CY-60,HEALACC,'#7dff7d',false);n.pre='+';n.z=13;HEALACC=0}
  S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);if(m.stun>0){m.stun-=dt}if(T.summon){m.sc=(m.sc||0)+dt;if(m.sc>T.summon.every){m.sc=0;const q=B.monsters[T.summon.k];for(let i=0;i<T.summon.n;i++){const hp=m.max/T.hp*q.hp*T.summon.hp;S.mons.push({k:T.summon.k,x:m.x+(i?14:-14),y:m.y+6,hp,max:hp,slow:0,sm:m.sm})}burst(m.x,m.y,'#6a9a40',8);sfx('summon')}}
   if(T.phase){m.pc=(m.pc||0)+dt;if(m.gh>0)m.gh-=dt;if(m.pc>T.phase.every){m.pc=0;m.gh=T.phase.dur;burst(m.x,m.y,'#9a7ac0',6);sfx('ghost')}}
