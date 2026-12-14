@@ -52,11 +52,12 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.74 Ambiance sonore par monde : fond continu (vent, marais, blizzard, bourdon) + evenements (oiseaux, grenouilles, gouttes, grillons, hibou, crepitements, murmures). Coupee avec la musique.
 - [x] v0.75 Fin de jeu : PV des monstres +3,5 %/vague apres la vague 40, degats des monstres sur l arbre +3 %/vague (corrige un arbre immortel : avec la Fee guerisseuse, la sim montait a la vague 2 465 sans rien tuer). Sim 24 h : vague 100 en ~10 h (avant ~4-5 h).
 - [x] v0.76 Aide : 14 sujets expliques (menu Graines > Aide).
+- [x] v0.77 Mode Auto pose aussi les gardiens sur les dalles vides (privilegie synergies entre types differents et variete).
 - [ ] Animation de tir des gardiens : petit recul + eclair au moment du tir (synchronise avec le projectile).
 - [ ] Equilibrage Herisson et 2e cercle : verifier avec la sim 24 h que le Herisson n'ecrase pas les autres (part de degats via S.run).
 - [ ] Records par monde dans l'ecran Succes (meilleure vague atteinte dans chaque monde, temps du record).
 - [x] (v0.75) Equilibrage apres serie 6 : sim 24 h = vague 100 en 8 h (avant 16 h), 251 Anneaux, seve max 37M : portail + charmes + synergies accelerent trop la fin de jeu, verifier que l'Offrande sert (robot : 0 offrande) et le cout de "Finir avec la seve" de l'Herbier.
 - [x] (v0.76) Ecran d'aide "Codex" : une page qui explique Croissance, Offrande, Colere, Herbier, Synergies, Charmes, Portail, Auto (trop de systemes pour de simples astuces).
-- [ ] Mode Auto : option pour aussi poser les gardiens sur les socles vides (en suivant les synergies).
+- [x] (v0.77) Mode Auto : option pour aussi poser les gardiens sur les socles vides (en suivant les synergies).
 - [ ] Bilan de fin de partie : afficher synergies actives, charmes portes et seve depensee par poste (croissance, niveaux, offrande).
 - [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
