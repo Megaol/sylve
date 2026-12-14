@@ -7,7 +7,8 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] Defi du jour : une regle speciale par jour (graine de date), recompense en graines, compteur de jours d'affilee.
 - [x] Quetes courtes : 3 objectifs actifs (tuer X corbeaux, atteindre vague Y...) qui se renouvellent, recompense graines.
 - [x] Barre "prochain deblocage" toujours visible (prochain stade, prochain gardien, prochain biome).
-- [ ] Evolution niveau 5 : chaque gardien choisit entre 2 specialisations (nouvelle forme dessinee a la main).
+- [x] Evolution niveau 5 : chaque gardien choisit entre 2 specialisations (debloque au record vague 30).
+- [ ] Formes evoluees dessinees a la main pour les 14 specialisations (aujourd'hui : halo dore + etoile).
 - [ ] Reliques : les boss laissent parfois une relique (bonus permanent), collection a completer.
 - [ ] Monstres a capacite : volant (ignore la ronce), blinde (resiste), guerisseur (soigne les autres).
 - [ ] Animations 2 images pour gardiens et monstres (meme palette, dessinees a la main).
