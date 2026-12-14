@@ -2,7 +2,7 @@
 function xpOk(){return B.expeditions&&(S.best||0)>=B.expeditions.from}
 function xpT(k){return B.expeditions.list.find(q=>q.key===k)}
 function trT(){return B.expeditions.troop}function trL(){return (S.troop&&S.troop.lv)||0}function trNeed(){const T=trT();return Math.round(T.base*Math.pow(T.growth,trL()))}
-function trS(){const T=trT();return (T?Math.max(T.speedMin,1-T.speed*trL()):1)*(1-hbV('xpv'))}function trCh(t){const T=trT();return (t.charm||0)+(T?T.charm*trL():0)}
+function trS(){const T=trT();return (T?Math.max(T.speedMin,1-T.speed*trL()):1)*(1-hbV('xpv'))*(1-relSum('xp'))}function trCh(t){const T=trT();return (t.charm||0)+(T?T.charm*trL():0)}
 function xpSeeds(t){return Math.max(1,Math.round(seedGainN(Math.max(S.best||0,10))*t.seeds*(1+(trT()?trT().seeds*trL():0))))}
 function xpLeft(){return S.xp?Math.max(0,(S.xp.end-Date.now())/1000):0}
 // Chef d'expedition (v1.37) : le gardien envoye change la recompense
