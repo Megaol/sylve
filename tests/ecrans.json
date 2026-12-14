@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 30,
+ "ecrans": 31,
  "erreursPage": [],
  "detail": [
   {
@@ -89,7 +89,14 @@
   },
   {
    "ecran": "talents-anneaux",
-   "textes": 35,
+   "textes": 23,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "talents-anneaux-3",
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "erreur": null

@@ -125,13 +125,15 @@ function drawAch(){
   g.fillStyle=done?'#9fe8a8':'#aaa';g.font='13px Pix,monospace';g.fillText((done?'+ ':'')+a.label,24,y+16);g.font='11px Pix,monospace';g.fillStyle=done?'#cfe8d4':'#999';g.fillText(a.desc,24,y+33);
   g.textAlign='right';g.fillStyle='#f2d649';g.fillText('+'+a.seeds+' gr.',336,y+16);if(!done){g.fillStyle='#999';g.fillText(Math.floor(Math.min(achVal(a),a.val))+'/'+a.val,336,y+33)}g.textAlign='left'});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche pour revenir',180,H-12);g.textAlign='left'}
-function rtRects(){return (B.ringTalents||[]).map((t,i)=>({t,x:16,y:88+i*52+((t.row||1)>1?14:0),w:328,h:47}))}
+function rtRects(){const P=S.rtP||1;return (B.ringTalents||[]).filter(t=>(t.row||1)===P).map((t,i)=>({t,x:16,y:132+i*56,w:328,h:50}))}
+function rtTabs(){return [1,2,3].filter(r=>(B.ringTalents||[]).some(t=>(t.row||1)===r)).map((r,i,a)=>({r,x:16+i*(336/a.length),y:84,w:336/a.length-6,h:28}))}
 function drawRT(){
  pbg('#140c20');g.textAlign='center';g.fillStyle='#e0c8ff';g.font='20px Pix,monospace';pbanner("Talents d'Anneaux",180,36);
  g.font='12px Pix,monospace';g.fillStyle='#fff';g.fillText('Anneaux libres : '+ringFree()+' / '+S.rings,180,58);g.fillStyle='#b8a8d0';g.font='11px Pix,monospace';g.fillText('Permanents : jamais remis a 0, meme en transcendant',180,76);g.textAlign='left';
- let hdr=false;rtRects().forEach(r=>{const t=r.t,lv=rtL(t.key),c=rtCost(t),mx=lv>=t.max,op=rtOpen(t),ok=op&&!mx&&ringFree()>=c;
-  if((t.row||1)>1&&!hdr){hdr=true;g.textAlign='center';g.font='11px Pix,monospace';g.fillStyle=op?'#ffd27a':'#8a7aa0';g.fillText(op?'- 2e cercle -':'- 2e cercle : '+rtLv1()+'/'+B.ringRow2+' niveaux du 1er cercle -',180,r.y-4);g.textAlign='left'}
-  g.globalAlpha=op?1:0.45;g.fillStyle=ok?((t.row||1)>1?'#5a3a2a':'#4a2f70'):'#2a2438';pbtn(r.x,r.y,r.w,r.h);g.strokeStyle=ok?((t.row||1)>1?'#ffd27a':'#c8a0ff'):'#555';g.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1);
+ const P=S.rtP||1,NM=['','1er cercle','2e cercle','3e cercle'];rtTabs().forEach(b=>{const op=b.r===1||rtLvR(b.r-1)>=rtNeed(b.r);pbtn(b.x,b.y,b.w,b.h,b.r===P?(b.r===3?'#2a5a6a':b.r===2?'#6a4a2a':'#4a2f70'):'#241c30');g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle=b.r===P?'#fff':op?'#b8a8d0':'#6a6080';g.fillText(NM[b.r],b.x+b.w/2,b.y+18);g.textAlign='left'});
+ {const op=P===1||rtLvR(P-1)>=rtNeed(P);g.textAlign='center';g.font='11px Pix,monospace';g.fillStyle=op?(P===3?'#9ae8c8':P===2?'#ffd27a':'#c8a0ff'):'#8a7aa0';g.fillText(op?(P===3?'Talents chers pour le monde 7 et plus':P===2?'Talents puissants':'Bases'):'Il faut '+rtLvR(P-1)+'/'+rtNeed(P)+' niveaux du '+NM[P-1],180,124);g.textAlign='left'}
+ rtRects().forEach(r=>{const t=r.t,lv=rtL(t.key),c=rtCost(t),mx=lv>=t.max,op=rtOpen(t),ok=op&&!mx&&ringFree()>=c;
+  g.globalAlpha=op?1:0.45;g.fillStyle=ok?((t.row||1)>2?'#1e4a52':(t.row||1)>1?'#5a3a2a':'#4a2f70'):'#2a2438';pbtn(r.x,r.y,r.w,r.h);g.strokeStyle=ok?((t.row||1)>2?'#9ae8c8':(t.row||1)>1?'#ffd27a':'#c8a0ff'):'#555';g.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1);
   g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText(t.name+'  '+lv+'/'+t.max,r.x+8,r.y+17);g.font='11px Pix,monospace';g.fillStyle='#cfc0e8';g.fillText(t.desc+' par niveau',r.x+8,r.y+34);
   g.textAlign='right';g.font='12px Pix,monospace';g.fillStyle=mx?'#8a8':'#e0c8ff';g.fillText(mx?'MAX':c+' anneau'+(c>1?'x':''),r.x+r.w-8,r.y+17);g.textAlign='left';g.globalAlpha=1});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche ailleurs pour revenir',180,H-12);g.textAlign='left'}
