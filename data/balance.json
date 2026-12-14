@@ -568,7 +568,7 @@
   }
  ],
  "seedGain": 1.3,
- "build": 62,
+ "build": 63,
  "biomes": [
   {
    "name": "Foret",
@@ -1083,5 +1083,19 @@
   "eliteCount": 0.6,
   "eliteSap": 3,
   "eliteSeeds": 2
+ },
+ "herb": {
+  "from": 10,
+  "costG": 1.7,
+  "timeG": 1.6,
+  "rush": 40,
+  "list": [
+   {"key": "germe", "name": "Germe d'or", "desc": "+#% graines a chaque renaissance", "per": 0.06, "cost": 5, "min": 3, "max": 10},
+   {"key": "ecorce", "name": "Ecorce ancienne", "desc": "+#% PV de l'arbre", "per": 0.05, "cost": 4, "min": 2, "max": 10},
+   {"key": "reveil", "name": "Sommeil fertile", "desc": "+#% gains hors-ligne", "per": 0.12, "cost": 6, "min": 4, "max": 10},
+   {"key": "colere", "name": "Racines furieuses", "desc": "-#% recharge de la Colere", "per": 0.05, "cost": 8, "min": 5, "max": 8},
+   {"key": "or", "name": "Pollen dore", "desc": "+#% monstres dores", "per": 0.25, "cost": 8, "min": 5, "max": 8},
+   {"key": "elite", "name": "Trophees d'elite", "desc": "+1 graine par elite vaincue (niv.)", "per": 1, "cost": 10, "min": 6, "max": 10}
+  ]
  }
 }
