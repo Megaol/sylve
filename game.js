@@ -1,12 +1,12 @@
 // Sylve - prototype v2 : 3 gardiens, 3 monstres, graines. Equilibrage: data/balance.json
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-const BUILD=47,VERSION='0.47';let B,S,ERR=null,PART=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+const BUILD=48,VERSION='0.48';let B,S,ERR=null,PART=[],PROJ=[],SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
 window.onerror=(m,s,l,c)=>{ERR=String(m)+' ('+l+':'+c+')'};
 const SAVE='sylve2';
 const UP0=()=>({dmg:0,sap:0,start:0,hp:0,crit:0,haste:0,seedb:0});
-function fresh(p){p=p||{};const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp+relSum('hp',p.relics);return{sap:Math.round((20+15*up.start)*(1+rtV('pousse',p))),total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
+function fresh(p){p=p||{};PROJ.length=0;const up=Object.assign(UP0(),p.up||{}),mh=B.treeHp+20*up.hp+relSum('hp',p.relics);return{sap:Math.round((20+15*up.start)*(1+rtV('pousse',p))),total:0,hp:mh,maxhp:mh,wave:0,timer:3,guards:[],mons:[],shots:[],texts:[],over:false,menu:false,view:null,confirm:false,gained:0,pick:null,
  seeds:p.seeds||0,up,best:p.best||0,stats:Object.assign({kills:0,bosses:0,time:0,rebirths:0,maxStage:0,transc:0},p.stats||{}),rings:p.rings||0,confirmT:false,ach:p.ach||{},speed:p.speed||1,tut:p.tut||0,tutDone:!!p.tutDone,daily:p.daily||null,quests:p.quests||null,relics:p.relics||[],rt:p.rt||{},seen:p.seen||{},run:{dmg:{},k:0,b:0,t:0,sap:0},evoSeen:p.evoSeen||{},t:Date.now()}}
 let TOAST={s:'',until:0},LORE=null;function toast(s){TOAST={s,until:performance.now()+3500}}
 function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:a.type=='bestiary'?Object.keys(S.seen||{}).length:a.type=='bossTypes'?Object.keys(S.seen||{}).filter(k=>B.monsters[k]&&B.monsters[k].boss&&S.seen[k]>0).length:a.type=='rtMax'?(B.ringTalents||[]).filter(t=>rtL(t.key)>=t.max).length:a.type=='relics'?(S.relics||[]).length:a.type=='evo'?Object.keys(S.evoSeen||{}).length:0}
@@ -45,6 +45,19 @@ function gEff(u){const G=B.guardians[u.type],P=evoP(u);if(!P)return G;const m=k=
 function evoCost(){return Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,4)*B.evolution.costMul)}
 function relSum(k,L){L=L||(S&&S.relics)||[];if(!B.relics)return 0;return B.relics.list.filter(x=>L.includes(x.id)).reduce((a,x)=>a+(x[k]||0),0)}
 function dropRelic(x,y){if(!B.relics||S.wave<(B.relics.minWave||0)||Math.random()>B.relics.dropChance*(1+rtV('chasse'))/(1+S.relics.length))return;const free=B.relics.list.filter(r=>!S.relics.includes(r.id));if(!free.length)return;const R=free[Math.floor(Math.random()*free.length)];S.relics.push(R.id);if(R.hp){S.maxhp+=R.hp;S.hp+=R.hp}S.texts.push({x:180,y:170,t:3.5,s:'RELIQUE : '+R.name});toast(R.desc+' (permanent)');burst(x,y,'#ffe680',30);sfx('up');save()}
+const PSP={archer:430,luciole:260,abeille:480,chouette:520,givre:300,herisson:400};
+function shoot(u,G,p,m,dmg,fn){PROJ.push({k:u.type,x:p.x,y:p.y-6,m,tx:m.x,ty:m.y,sp:PSP[u.type]||400,fn,a:0,t:0})}
+function updProj(dt){for(const q of PROJ){if(q.m&&q.m.hp>0&&S.mons.includes(q.m)){q.tx=q.m.x;q.ty=q.m.y}else q.m=null;const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy),st=q.sp*dt;q.t+=dt;q.a=Math.atan2(dy,dx);
+ if(d<=st+6||q.t>2){q.x=q.tx;q.y=q.ty;if(!q.m){let b=null,bd=22;S.mons.forEach(o=>{const e=Math.hypot(o.x-q.x,o.y-q.y);if(o.hp>0&&e<bd){bd=e;b=o}});q.m=b}q.fn({x:q.x,y:q.y,m:q.m});q.done=1}else{q.x+=dx/d*st;q.y+=dy/d*st}}
+ if(PROJ.some(q=>q.done))PROJ=PROJ.filter(q=>!q.done)}
+function drawProj(){for(const q of PROJ){g.save();g.translate(Math.round(q.x),Math.round(q.y));g.rotate(q.a);const k=q.k;
+ if(k==='archer'){g.fillStyle='#2b1d2a';g.fillRect(-7,-1.5,13,3);g.fillStyle='#c98d4a';g.fillRect(-6,-0.5,10,1);g.fillStyle='#d0d0d8';g.fillRect(4,-1.5,3,3);g.fillStyle='#f4ecd8';g.fillRect(-8,-2.5,3,2);g.fillRect(-8,0.5,3,2)}
+ else if(k==='luciole'){const f=0.6+0.4*Math.sin(performance.now()/60);g.globalAlpha=0.35*f;g.fillStyle='#f2d649';g.fillRect(-5,-5,10,10);g.globalAlpha=1;g.fillStyle='#fff6b0';g.fillRect(-2,-2,4,4);g.fillStyle='#f2d649';g.fillRect(-3,-1,1,2);g.fillRect(2,-1,1,2)}
+ else if(k==='abeille'){g.fillStyle='#2b1d2a';g.fillRect(-3,-1.5,7,3);g.fillStyle='#f2d649';g.fillRect(-2,-0.5,2,1);g.fillRect(1,-0.5,1,1);g.fillStyle='#d0d0d8';g.fillRect(4,-0.5,2,1)}
+ else if(k==='chouette'){g.fillStyle='#2b1d2a';g.fillRect(-7,-2,14,4);g.fillStyle='#8a5a3a';g.fillRect(-6,-1,12,2);g.fillStyle='#e0b070';g.fillRect(-4,-1,7,1);g.fillStyle='#f4ecd8';g.fillRect(5,-1,2,2)}
+ else if(k==='givre'){g.fillStyle='#2b1d2a';g.fillRect(-5,-3,10,6);g.fillStyle='#8ccbf0';g.fillRect(-4,-2,8,4);g.fillStyle='#d8f4ff';g.fillRect(-2,-1,5,2);g.fillStyle='#fff';g.fillRect(2,-1,2,1)}
+ else{g.fillStyle='#2b1d2a';g.fillRect(-5,-1,10,2);g.fillStyle='#e0b070';g.fillRect(2,-0.5,3,1)}
+ g.restore()}}
 function hurt(m,d,u){if(m.gh>0)return;const e=d*(1-(B.monsters[m.k].armor||0));if(u&&S.run&&m.hp>0){const R=S.run.dmg;R[u.type]=(R[u.type]||0)+Math.min(m.hp,e)}m.hp-=e}
 function dmgM(){return (1+relSum('dmg'))*Math.pow(B.seedUpgrades[0].mult,S.up.dmg)*ringM()*(1+rtV('force'))*dmod('dmgMul')}
 function sapM(){return (1+relSum('sap'))*Math.pow(B.seedUpgrades[1].mult,S.up.sap)*ringM()*dmod('sapMul')}
@@ -83,9 +96,10 @@ function update(dt){
   S.mons.forEach(m=>{const d=Math.hypot(m.x-p.x,m.y-p.y);if(d<bd){bd=d;best=m}});
   if(!best)return;u.cd=G.rate*Math.pow(0.94,S.up.haste);let dmg=G.damage*(1+0.5*(u.lv-1))*dmgM()*aura;if(S.up.crit&&Math.random()<0.04*S.up.crit)dmg*=2;
   if(G.all){S.mons.forEach(m=>{if(!B.monsters[m.k].fly&&Math.hypot(m.x-p.x,m.y-p.y)<G.range)hurt(m,dmg,u)});S.shots.push({x1:p.x,y1:p.y,r:G.range,t:0.12,c:G.color});sfx('ronce')}
-  else if(G.aoe){S.mons.forEach(m=>{if(Math.hypot(m.x-best.x,m.y-best.y)<G.aoe){hurt(m,dmg,u);m.slowF=m.slow>0?Math.min(m.slowF||1,G.slow||0.5):(G.slow||0.5);m.slow=1.5}});S.shots.push({x1:best.x,y1:best.y,r:G.aoe,t:0.15,c:G.color});sfx('luciole')}
-  else if(G.multi){const L=S.mons.filter(m=>m.hp>0&&Math.hypot(m.x-p.x,m.y-p.y)<G.range).sort((a,c)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(c.x-p.x,c.y-p.y)).slice(0,G.multi);L.forEach(m=>{hurt(m,dmg,u);if(G.stun&&!B.monsters[m.k].boss&&Math.random()<G.stun)m.stun=0.7;S.shots.push({x1:p.x,y1:p.y,x2:m.x,y2:m.y,t:0.08,c:G.color})});sfx('shoot')}
-  else{hurt(best,dmg,u);S.shots.push({x1:p.x,y1:p.y,x2:best.x,y2:best.y,t:0.1,c:G.color});sfx('shoot')}});
+  else if(G.aoe){shoot(u,G,p,best,dmg,hit=>{S.mons.forEach(m=>{if(Math.hypot(m.x-hit.x,m.y-hit.y)<G.aoe){hurt(m,dmg,u);m.slowF=m.slow>0?Math.min(m.slowF||1,G.slow||0.5):(G.slow||0.5);m.slow=1.5}});S.shots.push({x1:hit.x,y1:hit.y,r:G.aoe,t:0.15,c:G.color})});sfx('luciole')}
+  else if(G.multi){const L=S.mons.filter(m=>m.hp>0&&Math.hypot(m.x-p.x,m.y-p.y)<G.range).sort((a,c)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(c.x-p.x,c.y-p.y)).slice(0,G.multi);L.forEach(m=>shoot(u,G,p,m,dmg,hit=>{if(hit.m){hurt(hit.m,dmg,u);if(G.stun&&!B.monsters[hit.m.k].boss&&Math.random()<G.stun)hit.m.stun=0.7}}));sfx('shoot')}
+  else{shoot(u,G,p,best,dmg,hit=>{if(hit.m)hurt(hit.m,dmg,u)});sfx('shoot')}});
+ updProj(dt);
  S.mons.forEach(m=>{const T=B.monsters[m.k],d=Math.hypot(CX-m.x,CY-m.y);m.slow=Math.max(0,m.slow-dt);if(m.stun>0){m.stun-=dt}if(T.summon){m.sc=(m.sc||0)+dt;if(m.sc>T.summon.every){m.sc=0;const q=B.monsters[T.summon.k];for(let i=0;i<T.summon.n;i++){const hp=m.max/T.hp*q.hp*T.summon.hp;S.mons.push({k:T.summon.k,x:m.x+(i?14:-14),y:m.y+6,hp,max:hp,slow:0,sm:m.sm})}burst(m.x,m.y,'#6a9a40',8);sfx('summon')}}
   if(T.phase){m.pc=(m.pc||0)+dt;if(m.gh>0)m.gh-=dt;if(m.pc>T.phase.every){m.pc=0;m.gh=T.phase.dur;burst(m.x,m.y,'#9a7ac0',6);sfx('ghost')}}
   if(T.devour){m.dc=(m.dc||0)+dt;if(m.dc>T.devour.every){m.dc=0;let v=null,vd=T.devour.range;S.mons.forEach(o=>{if(o===m||o.hp<=0||B.monsters[o.k].boss)return;const e=Math.hypot(o.x-m.x,o.y-m.y);if(e<vd){vd=e;v=o}});if(v){m.hp+=v.hp;m.max+=v.hp;v.hp=-1;v.hit=1;burst(v.x,v.y,'#8ccbf0',10);S.texts.push({x:m.x,y:m.y-24,t:1.2,s:'DEVORE !'});sfx('summon')}}}
@@ -109,7 +123,7 @@ function draw(){
   if(u){const im=anim((u.evo!=null&&SPR[u.type+'_'+u.evo])||SPR[u.type],T*2.5+i*0.7);shadow(g,p.x,p.y+11,10,4);g.drawImage(im,Math.round(p.x-im.width/2),Math.round(p.y-im.height/2-2+Math.sin(T*3+i)*1.2));{const L=u.evo!=null?'★':u.lv;g.font='bold 11px monospace';g.fillStyle='#2b1d2a';g.fillText(L,p.x+10,p.y+15);g.fillStyle=u.evo!=null?'#ffe680':'#f2d649';g.fillText(L,p.x+9,p.y+14);if(u.evo!=null){if(!SPR[u.type+'_'+u.evo]){g.strokeStyle='rgba(255,230,128,.9)';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y-2,17+Math.sin(T*4)*2,0,6.283);g.stroke();g.lineWidth=1}}}}}
  S.mons.forEach(m=>{if(m.ph==null)m.ph=Math.random()*2;const im=anim(SPR[m.k]||SPR.boss,T*5+m.ph);if(m.gh>0)g.globalAlpha=0.35;shadow(g,m.x,m.y+im.height/2-2,im.width/2.2,3);g.drawImage(im,Math.round(m.x-im.width/2),Math.round(m.y-im.height/2+Math.sin(T*8+m.x)*1.5));g.globalAlpha=1;if(B.monsters[m.k].boss){g.fillStyle='#400';g.fillRect(m.x-24,m.y-im.height/2-8,48,5);g.fillStyle='#e04040';g.fillRect(m.x-24,m.y-im.height/2-8,48*Math.max(0,m.hp/m.max),5)}if(m.slow>0&&!B.monsters[m.k].noSlow){g.strokeStyle='#f2d649';g.strokeRect(m.x-im.width/2-2,m.y-im.height/2-2,im.width+4,im.height+4)}});
  drawAmb(bi,ddt,T);
- S.shots.forEach(s=>{g.strokeStyle=s.c;g.beginPath();if(s.r)g.arc(s.x1,s.y1,s.r,0,6.283);else{g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2)}g.stroke()});
+ S.shots.forEach(s=>{g.strokeStyle=s.c;g.beginPath();if(s.r)g.arc(s.x1,s.y1,s.r,0,6.283);else{g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2)}g.stroke()});drawProj();
  S.texts.forEach(s=>{g.globalAlpha=Math.min(1,s.t);g.fillStyle='#f2d649';g.font='bold 18px monospace';g.textAlign='center';g.fillText(s.s,s.x,s.y);g.textAlign='left';g.globalAlpha=1});
  PART.forEach(p=>{g.globalAlpha=Math.min(1,p.t*2);g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),3,3)});g.globalAlpha=1;g.restore();
  g.fillStyle='#fff';g.font='16px monospace';
