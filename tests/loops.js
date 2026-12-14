@@ -1,0 +1,32 @@
+// Test anti-boucle infinie : node tests/loops.js
+// Cherche les facons de gagner graines ou anneaux plus vite qu'en jouant normalement
+// (portail + abandon, offrandes en boucle...). Rapport : tests/boucles.json
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..');
+const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'text/html'});r.end(d)})}).listen(0);
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);
+ const res=await p.evaluate(()=>{window.NODAILY=true;const out={},fails=[];
+  // Etat de depart commun : joueur avance (record 160, 10 anneaux, portail actif)
+  const base=()=>{S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,best:160,recent:[160],rings:10,portal:1,auto:1,seeds:0});
+   B.seedUpgrades.forEach(u=>S.up[u.key]=Math.min(u.max,8));rebirth();S.title=false};
+  // Joue H heures simulees ; abandonne apres k vagues jouees depuis le portail (k=0 : jamais) ;
+  // tr : transcende a chaque fin de partie possible (anneaux), sinon on mesure les graines
+  const end=tr=>{if(tr&&transGain()>0){S.rings+=transGain();S.seeds=0;S.up=UP0()}rebirth();S.title=false};
+  const play=(H,k,tr)=>{base();const s0=S.seeds,r0=S.rings,dt=0.05;let runs=0,sd=0;
+   for(let t=0;t<H*3600;t+=dt){update(dt);
+    if(S.over){runs++;sd+=S.gained||0;end(tr);continue}
+    if(k&&S.pStart&&S.wave>=S.pStart+k){const g=runSeeds();S.seeds+=g;sd+=g;runs++;end(tr)}}
+   return {graines:tr?sd:S.seeds-s0,anneaux:S.rings-r0,parties:runs}};
+  // B. 1 h normal contre 1 h d'abandons apres k vagues, sans puis avec transcendance
+  for(const tr of [0,1]){const N=play(1,0,tr),key=tr?'anneaux':'graines';out[(tr?'trans_':'')+'normal_1h']=N;
+   for(const k of [1,3,8,15,16,25]){const E=play(1,k,tr);out[(tr?'trans_':'')+'abandon_apres_'+k]=E;
+    if(E[key]>Math.max(N[key]*1.25,N[key]+(tr?5:200)))fails.push((tr?'anneaux':'graines')+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key]+' en jouant')}}
+  // C. offrandes en boucle avec une sève enorme
+  base();S.sap=1e30;let n=0;while(n<5000&&S.sap>=offCost()){S.sap-=offCost();S.off=(S.off||0)+1;S.seeds+=offGain();n++}
+  out.offrandes_seve_1e30={achats:n,graines:S.seeds};if(n>=1000)fails.push('offrandes sans limite');
+  // D. valeurs numeriques saines
+  const bad=[];(function walk(o,pre){for(const k in o){const v=o[k];if(typeof v==='number'&&!isFinite(v))bad.push(pre+k);else if(v&&typeof v==='object'&&pre.length<40)walk(v,pre+k+'.')}})(S,'');
+  out.valeurs_invalides=bad;if(bad.length)fails.push('valeurs invalides : '+bad.join(','));
+  return {out,fails,ERR}});
+ const rep={date:new Date().toISOString(),resultat:res.fails.length||errs.length||res.ERR?'ECHEC':'OK',echecs:res.fails,erreursPage:errs,detail:res.out};
+ fs.writeFileSync(path.join(__dirname,'boucles.json'),JSON.stringify(rep,null,1));console.log(JSON.stringify(rep,null,1));await b.close();srv.close();process.exit(rep.resultat==='OK'?0:1)})();
