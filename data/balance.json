@@ -364,12 +364,12 @@
   "termite": {"color": "#c98d4a", "hp": 0.55, "speed": 27, "sap": 6, "damage": 6, "from": 150, "weight": 1, "minBiome": 7, "pack": 2, "label": "Termite (en essaim de 3)"},
   "bossCoeur": {"color": "#f2d649", "hp": 18, "speed": 9, "sap": 260, "damage": 90, "from": 999, "weight": 0, "boss": 1, "label": "Ver-roi", "regen": 0.012, "desc": "se regenere sans cesse, sauf s'il est empoisonne", "p2": {"speed": 11, "regen": 0.02, "summon": {"every": 4, "k": "termite", "n": 3, "hp": 1}, "desc2": "appelle ses termites"}}
  },
- "monsterBaseHp": 9.5,
+ "monsterBaseHp": 9,
  "monsterHpGrowth": 1.12,
  "favorite": {"dmg": 0.25},
  "worldEntry": {"waves": 5, "hp": 0.3, "sap": 0.5},
  "midFrom": 20,
- "midHpGrowth": 1.04,
+ "midHpGrowth": 1.045,
  "midTo": 30,
  "lateFrom": 40,
  "lateHpGrowth": 1.035,
@@ -612,6 +612,7 @@
   {"id": "w150", "label": "Coeur", "desc": "Atteindre la vague 150 (monde 8)", "type": "wave", "val": 150, "seeds": 12},
   {"id": "w200", "label": "Racines du monde", "desc": "Atteindre la vague 200", "type": "wave", "val": 200, "seeds": 15},
   {"id": "w300", "label": "Legende de Sylve", "desc": "Atteindre la vague 300", "type": "wave", "val": 300, "seeds": 25},
+  {"id": "ny1", "label": "Bonne annee !", "desc": "Vaincre un boss pendant le Nouvel An (31/12 - 2/01)", "type": "ny", "val": 1, "seeds": 5},
   {"id": "xp1", "label": "Premier voyage", "desc": "Finir une expedition", "type": "xps", "val": 1, "seeds": 2},
   {"id": "xp20", "label": "Grand explorateur", "desc": "Finir 20 expeditions", "type": "xps", "val": 20, "seeds": 8},
   {"id": "deer10", "label": "Ami des cerfs", "desc": "Toucher 10 cerfs de lumiere", "type": "deer", "val": 10, "seeds": 3},
@@ -627,7 +628,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 1.0,
- "build": 151,
+ "build": 152,
  "biomes": [
   {
    "name": "Foret",
@@ -1104,6 +1105,7 @@
   "big": [{"w": 150, "r": "ring", "n": 1}, {"w": 175, "r": "charm"}, {"w": 200, "r": "ring", "n": 2}, {"w": 225, "r": "relic"}, {"w": 250, "r": "ring", "n": 2}, {"w": 275, "r": "charm"}, {"w": 300, "r": "ring", "n": 3}],
   "after": {"from": 300, "every": 50, "r": "ring", "n": 1}
  },
+ "newYear": {"bossSeeds": 5, "rockets": 6},
  "winter": {
   "giftSeeds": 3
  },

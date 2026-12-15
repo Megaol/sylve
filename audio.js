@@ -32,7 +32,7 @@ const SFX={
  shoot_morille:()=>{tone(420,180,.14,'sine',.05);nz(.12,.025,'lowpass',900,300,2,.02)},
  luciole:()=>{nz(.18,.05,'bandpass',600,2200,1.5);tone(700,1200,.12,'sine',.04)},
  ronce:()=>{nz(.14,.07,'lowpass',1400,200,1);tone(140,70,.12,'triangle',.06)},
- kill:()=>{tone(520,1040,.06,'sine',.06);nz(.05,.04,'bandpass',3000,1500,2)},
+ kill:()=>{tone(520,1040,.06,'sine',.06);nz(.05,.04,'bandpass',3000,1500,2)},firework:()=>{tone(300,1400,.35,'sine',.025);nz(.5,.07,'lowpass',2400,300,1,.35);bell(1760+Math.random()*600,.8,.02,.38)},
  hurt:()=>{tone(110,45,.25,'sine',.2);nz(.18,.12,'lowpass',900,120,1)},
  place:()=>{tone(220,180,.08,'sine',.12);nz(.06,.06,'bandpass',900,700,4);pluck(440,.25,.04,.05)},
  up:()=>{[523,659,784].forEach((f,i)=>{pluck(f,.3,.05,i*.07);bell(f*2,.25,.012,i*.07)})},
