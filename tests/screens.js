@@ -36,6 +36,8 @@ const SC=[
  ['expeditions','S.menu=true;S.view="xp";S.rings=8;S.xpLead="chouette"'],
  ['expeditions-en-cours','S.menu=true;S.view="xp";S.xp={k:"marais",end:Date.now()+3e6,dur:7200,n:40,ld:"abeille"}'],
  ['aide','S.menu=true;S.view="codex";S.cdx=null'],
+ ['aide-objectifs','S.menu=true;S.view="codex";S.cdx=21'],
+ ['aide-paliers','S.menu=true;S.view="codex";S.cdx=22'],
  ['charmes','S.menu=true;S.view="charm"'],
  ['nouveautes','S.news=1'],
  ['fin-de-partie','S.over=true;S.menu=true;S.view=null'],
