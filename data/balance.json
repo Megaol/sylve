@@ -626,8 +626,8 @@
   {"id": "h_wrath", "hidden": 1, "label": "Fureur sylvestre", "desc": "Lancer 200 fois la Colere de la foret", "type": "wrath", "val": 200, "seeds": 5},
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
- "seedGain": 1.3,
- "build": 150,
+ "seedGain": 1.0,
+ "build": 151,
  "biomes": [
   {
    "name": "Foret",
