@@ -82,6 +82,6 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v1.44 Cadeau de connexion quotidienne (doc n.53) : 1 cadeau par jour (graines 2 a 8), serie de 7 jours, charme le jour 7, jour manque = retour au jour 1. Ecran "Cadeau du jour" apres l'ecran titre.
 - [x] v1.45 Rythme du debut (sim : vague 30 tombait a 36-38 min) : PV des monstres de base 10 -> 9,5 et +4 %/vague entre les vagues 20 et 30 (midFrom/midHpGrowth/midTo). Sim : vague 10 en ~6 min, vague 30 en ~42 min (37-45).
 - [x] v1.46 Succes caches (doc n.61) : 7 succes "???" (Sans epines, Loup solitaire, Sur le fil, Veilleur de nuit, Chercheur d or, Fureur sylvestre, Grand donateur), hidden:1 dans balance.json, suivis dans S.stats (noRonce, solo, close, night, gold, wrath, offer) via hidRun() a chaque vague.
-- [ ] Quetes de la semaine (doc n.63) : 3 quetes longues avec grosse recompense (Anneau, charme), dans le bandeau Objectifs.
+- [x] v1.47 Quetes de la semaine (doc n.63) : 3 quetes longues (monstres -> charme, boss -> 1 Anneau, vagues jouees -> graines), objectifs selon le record, des record 40 (B.wquests, S.wq, wqs/wqEv), lignes "Hebdo" dans le bandeau Objectifs.
 - [ ] Paliers jusqu'a la vague 300 (doc n.49) : verifier/etendre les recompenses toutes les 25 vagues au-dela de 125.
 - [ ] Courbe de difficulte par monde (doc n.51) : pic a l'entree de chaque monde puis plateau, mesure par la sim.

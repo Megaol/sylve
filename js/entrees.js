@@ -54,7 +54,7 @@ function tap(e){
   if(S.seeds>=c&&S.up[u.key]<u.max){S.seeds-=c;S.up[u.key]++;sfx('up');save()}
   return}
  if(S.evo!=null){const u=S.guards.find(q=>q.slot==S.evo);S.evo=null;if(u&&u.evo!=null&&!u.aw&&y>530&&y<604){const c=awCost(u),A=awT(u.type);if(S.sap>=c){S.sap-=c;u.aw=1;S.evoSeen[u.type+'_aw']=1;S.stats.awak=(S.stats.awak||0)+1;sfx('bossKill');const p=slotPos(u.slot);burst(p.x,p.y,'#ffe680',40);FX.push({k:'ring',x:p.x,y:p.y,r:8,R:60,c:'#ffe680',t:0,T:0.6});toast('Eveil : '+A.name+' !');save()}else toast('Il faut '+fmtN(c)+' seve');return}if(u&&y>530&&y<604){const k=x<180?0:1,c=evoCost();if(S.sap>=c&&u.evo==null){S.sap-=c;u.evo=k;S.evoSeen[u.type+'_'+k]=1;sfx('up');burst(slotPos(u.slot).x,slotPos(u.slot).y,'#f2d649',20);toast(B.evolution.paths[u.type][k].name+' !');save()}else if(u.evo==null)toast('Il faut '+fmtI(c)+' seve')}return}
- if(!S.menu&&!S.over&&S.tutDone&&x<214&&y>64&&y<(S.qOpen?166:88)){S.qOpen=!S.qOpen;return}
+ if(!S.menu&&!S.over&&S.tutDone&&x<214&&y>64&&y<(S.qOpen?166+wqs().length*13:88)){S.qOpen=!S.qOpen;return}
  if(!S.menu&&x>232&&x<354&&y<38){S.menu=true;S.pick=null;return}
  if(S.grow&&B.offering&&y>506&&y<531&&x>320){const L=offList();S.offK=L[(L.indexOf(offK())+1)%L.length];toast('Offrande : '+offTxt(S.offK));sfx('ui');return}
  if(S.grow&&B.offering&&y>506&&y<531&&x>190){const c=offCost();if(S.sap>=c){S.sap-=c;const t=offDo();S.texts.push({x:CX,y:CY-70,t:1.6,s:t});burst(CX,CY-40,'#ffe680',14);sfx('up')}else toast('Offrande : il faut '+fmtN(c)+' seve');return}

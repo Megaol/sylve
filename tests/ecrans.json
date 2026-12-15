@@ -1,11 +1,18 @@
 {
  "resultat": "OK",
- "ecrans": 33,
+ "ecrans": 34,
  "erreursPage": [],
  "detail": [
   {
    "ecran": "jeu",
    "textes": 14,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "objectifs",
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "erreur": null
