@@ -87,6 +87,6 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v1.49 Courbe de difficulte par monde (doc n.51) : seuil a l entree de chaque monde (5 vagues, PV +30% puis decroissant, seve +50%, B.worldEntry, entF), "(seuil)" en haut de l ecran. check.js mesure minutes_seuil_par_monde (temps pour passer les 5 premieres vagues de chaque monde) : tres bruite (Hiver ~30 min, Nuit 11-75 min).
 - [x] v1.50 Gardien du jour : un type de gardien tire au sort chaque jour (parmi ceux debloques par les Anneaux) fait +25% degats ; etoile sur son bouton, ligne dans le bandeau Objectifs (B.favorite, favT). Desactive dans la sim (NODAILY).
 - [x] v1.51 Fiabiliser le rythme : la vague 30 depend du nombre de parties (une partie = 3 a 6 vagues de record en plus, ~6 min), pas des PV des monstres (plus durs = Anneaux plus tot, meme resultat). Levier : seedGain 1.3 -> 1.0. Sim 7 essais : vague 30 en 42-56 min (mediane ~50), record 8 h inchange (77-89). check.js affiche debut_parties (vague@minute, rN = Anneaux).
-- [ ] Evenement du Nouvel An (31/12 au 2/01) : feux d'artifice sur les boss, bonus de graines.
+- [x] v1.52 Evenement du Nouvel An (31/12 au 2/01, window.NYEV pour tester) : feux d'artifice et +5 graines sur chaque boss, annonce sur l'ecran titre, succes Bonne annee. Retouche : PV de base 9, +4,5 %/vague de 20 a 30 (vague 10 restait parfois a 8-10 min avec seedGain 1.0).
 - [ ] Aide : sujets pour les nouveautes (seuil des mondes, quetes de la semaine, grands paliers, gardien du jour).
 - [ ] Ecran Nouveautes pour la serie 6 (v1.44 a v1.53).

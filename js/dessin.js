@@ -18,7 +18,7 @@ function draw(){
  S.shots.forEach(s=>{g.strokeStyle=s.c;g.beginPath();if(s.r)g.arc(s.x1,s.y1,s.r,0,6.283);else{g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2)}g.stroke()});drawProj();drawFX();drawNum();
  let ck=0;const nC=S.texts.filter(s=>s.x===180).length;S.texts.forEach(s=>{const c=s.x===180;if(c&&nC-ck>3){ck++;return}const y=c?(performance.now()<TOAST.until||LORE?214:110)+(ck++-Math.max(0,nC-3))*20:s.y;g.globalAlpha=Math.min(1,s.t);g.font=''+(c?16:14)+'px Pix,monospace';g.textAlign='center';g.fillStyle='#2b1d2a';g.fillText(s.s,s.x+1,y+1);g.fillStyle='#f2d649';g.fillText(s.s,s.x,y);g.textAlign='left';g.globalAlpha=1});
  drawDead(ddt);
- PART.forEach(p=>{g.globalAlpha=Math.min(1,p.t*2);g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.z||3,p.z||3)});g.globalAlpha=1;g.restore();
+ drawFW();PART.forEach(p=>{g.globalAlpha=Math.min(1,p.t*2);g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.z||3,p.z||3)});g.globalAlpha=1;g.restore();
  g.fillStyle='#fff';g.font='16px Pix,monospace';
  ppanel(4,4,352,34,'#1a1424');ICO('sap',14,12);g.fillStyle='#b8f080';g.fillText(fmtI(S.sap),32,27);g.textAlign='center';g.fillStyle='#fff';g.fillText('Vague '+S.wave,168,27);g.textAlign='left';
  g.fillStyle='#5a4a1a';pbtn(236,8,114,26,'#6a5420');ICO('seed',244,14);if(menuDot()||(S.tutDone&&S.seeds>=Math.min(...B.seedUpgrades.map(u=>S.up[u.key]<u.max?upCost(u):1e99)))){g.fillStyle='#e04040';g.fillRect(345,6,8,8);g.fillStyle='#fff';g.fillRect(348,7,2,4);g.fillRect(348,12,2,1)}g.fillStyle='#f2d649';g.textAlign='right';g.fillText(fmtI(S.seeds),342,27);g.textAlign='left';
@@ -116,7 +116,7 @@ function drawTitle(T){
  const gr=g.createLinearGradient(0,ty-48,0,ty);gr.addColorStop(0,'#d8ff9a');gr.addColorStop(0.5,'#8cd060');gr.addColorStop(1,'#3f8a32');g.fillStyle=gr;TSH=0;g.fillText('SYLVE',180,ty);TSH=1;
  for(let i=0;i<5;i++){const a=T*1.2+i*1.26,lx=180+Math.cos(a)*120,ly=ty-24+Math.sin(a)*34;g.fillStyle='#8cc76a';g.fillRect(Math.round(lx),Math.round(ly),3,3);g.fillStyle='#fff6c0';g.fillRect(Math.round(lx)+1,Math.round(ly)+1,1,1)}
  ppanel(40,206,280,30,'#2a2216');g.font='13px Pix,monospace';g.fillStyle='#e8d9a0';g.fillText("Defends l'arbre. Fais-le grandir.",180,226);
- if(winter()){g.fillStyle='#d8f4ff';g.font='12px Pix,monospace';g.fillText("* Evenement d'hiver : cadeaux sur les boss *",180,256);g.font='10px Pix,monospace';g.fillText("jusqu'au 7 janvier",180,269)}
+ if(newYear()){g.fillStyle='#ffe680';g.font='12px Pix,monospace';g.fillText("* Nouvel An : feux d'artifice sur les boss *",180,256);g.font='10px Pix,monospace';g.fillText("+"+B.newYear.bossSeeds+" graines par boss, jusqu'au 2 janvier",180,269)}else if(winter()){g.fillStyle='#d8f4ff';g.font='12px Pix,monospace';g.fillText("* Evenement d'hiver : cadeaux sur les boss *",180,256);g.font='10px Pix,monospace';g.fillText("jusqu'au 7 janvier",180,269)}
  const GK=Object.keys(B.guardians).filter(k=>!B.guardians[k].unlock||S.stats.maxStage>=B.guardians[k].unlock||(S.best||0)>30),n=GK.length,sp=Math.min(40,300/n);g.fillStyle='#3f7a2a';g.fillRect(20,318,320,4);g.fillStyle='#2b1d2a';g.fillRect(20,322,320,2);
  GK.forEach((k,i)=>{const im=SPR[k];if(!im)return;const x=180-(n-1)*sp/2+i*sp,j=Math.abs(Math.sin(T*3+i*0.8))*6;shadow(g,x,318,9,3);fitImg(im,x,Math.round(302-j),34,34)});
  ppanel(30,346,300,56,'#221a2e');g.font='12px Pix,monospace';g.fillStyle='#f2d649';g.fillText('Record : vague '+(S.best||0),180,368);g.fillStyle='#cfd8e8';g.fillText('Graines : '+fmtI(S.seeds)+(S.rings?'   Anneaux : '+S.rings:''),180,388);
