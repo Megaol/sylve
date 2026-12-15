@@ -70,12 +70,17 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v0.87 Meteo aleatoire (vague 10+, 20% des vagues hors boss) : Pluie fine, Vent du nord, Lune rousse, Brume (effets + visuels + Aide).
 - [x] v0.88 Test des 8 gardiens a niveau egal (vagues 25-90) : la Morille ecrasait tout en fin de partie (poison en % PV max : 143k contre 5-18k) -> partie % PV max plafonnee aux degats du tir (poisonCap). Herisson dans la norme. Chouette la plus forte par gardien mais la plus chere.
 - [x] (v0.96, drops reduits) Idee : la sim 24 h finit tous les charmes au max (5x10) : ajouter de nouveaux charmes ou un niveau max plus haut pour le long terme.
-- [ ] Idee : meteo rare "Pluie d'etoiles" (plus de dores) et evenement "Migration" (vague bonus de monstres a seve).
+- [x] (fait en v0.94) Idee : meteo rare "Pluie d'etoiles" (plus de dores) et evenement "Migration" (vague bonus de monstres a seve).
 - [x] v0.91 Expeditions (record 30) : 3 expeditions en temps reel (30 min / 2 h / 8 h), graines + charme/relique.
 - [x] v0.92 3 nouveaux charmes (Goutte de rosee, Pepite d'ambre, Coeur de chene), ecran Charmes compact (8 lignes).
 - [x] v0.93 Monde 7 Aurore (vague 125) : sol, feuillage, musique (lydien), ambiance, Golem de cristal (armure), Feu follet (teleportation), boss Colosse d'aurore (bouclier toutes les 6 s).
 - [x] v0.94 Meteo rare Pluie d'etoiles (3x dores) + Migration de cerfs de lumiere a toucher (graines + seve).
 - [x] v0.95 Ecran Nouveautes (une fois par grosse mise a jour, NEWSV).
 - [x] v0.96 Sim 24 h apres la grosse maj : charmes 79/80 niveaux en 24 h -> chances boss 2%->1.2%, elite 4%->2.5% : 27/80 en 24 h (les expeditions en donnent aussi). Vague 100 vers 11 h 30, monde 7 (vague 125) = objectif de 2e jour.
-- [ ] Idee : talents d'Anneaux 3e cercle ou prestige 3 pour le monde 7+ (apres retours de Corentin).
-- [ ] Idee : succes pour le monde 7, les expeditions et les migrations.
+- [x] (fait en v1.38) Idee : talents d'Anneaux 3e cercle ou prestige 3 pour le monde 7+ (apres retours de Corentin).
+- [x] (fait : w125, xp20, deer10) Idee : succes pour le monde 7, les expeditions et les migrations.
+- [x] v1.44 Cadeau de connexion quotidienne (doc n.53) : 1 cadeau par jour (graines 2 a 8), serie de 7 jours, charme le jour 7, jour manque = retour au jour 1. Ecran "Cadeau du jour" apres l'ecran titre.
+- [ ] Succes caches (doc n.61) : decouverts en jouant (toucher 100 cerfs, finir une partie sans Ronce...), affiches "???" tant qu'ils ne sont pas obtenus.
+- [ ] Quetes de la semaine (doc n.63) : 3 quetes longues avec grosse recompense (Anneau, charme), dans le bandeau Objectifs.
+- [ ] Paliers jusqu'a la vague 300 (doc n.49) : verifier/etendre les recompenses toutes les 25 vagues au-dela de 125.
+- [ ] Courbe de difficulte par monde (doc n.51) : pic a l'entree de chaque monde puis plateau, mesure par la sim.

@@ -120,3 +120,7 @@ function runSeeds0(){const s=seedGainN(S.wave);if(!S.pStart)return s;const sk=se
 function endurM(){const E=B.endurance;if(!E)return 1;const pl=S.wave-(S.pStart||0);return 1+Math.min(E.max,Math.max(0,pl-E.from)*E.per)}
 function runSeeds(){return Math.floor(runSeeds0()*endurM())}
 function rebirth(){endRun();S=fresh(S);if(S.portal&&portalOk()&&!S.chal){const W=portalW(),v=portalSap(W);S.wave=W-1;S.pStart=W;S.sap+=v;S.total+=v;S.timer=B.portal.delay;S.texts.push({x:180,y:0,t:3,s:'Portail : vague '+W});toast('Portail : depart vague '+W+' avec '+fmtI(v)+' seve')}}
+
+// Cadeau de connexion quotidienne (v1.44) : 1 cadeau par jour, serie de 7 jours (jour manque = retour au jour 1)
+function loginCheck(){const L0=B.login;if(window.NODAILY||!L0||!S.tutDone||(S.best||0)<L0.minBest)return;const k=dayKey(),L=S.login||{};if(L.last===k)return;
+ const d=L.last===dayKey(-1)?(L.d||0)%7+1:1,s=L0.seeds[d-1]||1,c=d===L0.charmDay&&B.charms&&S.best>=B.charms.from;S.login={last:k,d,n:(L.n||0)+1};S.seeds+=s;if(c)chDrop(1,true);S.gift={d,s,c:c?1:0};sfx('up')}
