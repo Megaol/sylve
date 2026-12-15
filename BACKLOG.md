@@ -85,3 +85,8 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v1.47 Quetes de la semaine (doc n.63) : 3 quetes longues (monstres -> charme, boss -> 1 Anneau, vagues jouees -> graines), objectifs selon le record, des record 40 (B.wquests, S.wq, wqs/wqEv), lignes "Hebdo" dans le bandeau Objectifs.
 - [x] v1.48 Paliers jusqu a la vague 300 (doc n.49) : grands paliers 150 (+1 Anneau), 175 (charme), 200 (+2 Anneaux), 225 (relique), 250 (+2), 275 (charme), 300 (+3), puis +1 Anneau toutes les 50 vagues (B.milestones.big/after). Succes vague 200 et 300. Barre "Prochain palier" annonce la recompense.
 - [x] v1.49 Courbe de difficulte par monde (doc n.51) : seuil a l entree de chaque monde (5 vagues, PV +30% puis decroissant, seve +50%, B.worldEntry, entF), "(seuil)" en haut de l ecran. check.js mesure minutes_seuil_par_monde (temps pour passer les 5 premieres vagues de chaque monde) : tres bruite (Hiver ~30 min, Nuit 11-75 min).
+- [x] v1.50 Gardien du jour : un type de gardien tire au sort chaque jour (parmi ceux debloques par les Anneaux) fait +25% degats ; etoile sur son bouton, ligne dans le bandeau Objectifs (B.favorite, favT). Desactive dans la sim (NODAILY).
+- [ ] Fiabiliser le rythme : la sim donne la vague 30 entre 33 et 53 min a code egal ; viser une mediane vers 48 min pour que presque tous les essais tiennent 40.
+- [ ] Evenement du Nouvel An (31/12 au 2/01) : feux d'artifice sur les boss, bonus de graines.
+- [ ] Aide : sujets pour les nouveautes (seuil des mondes, quetes de la semaine, grands paliers, gardien du jour).
+- [ ] Ecran Nouveautes pour la serie 6 (v1.44 a v1.53).
