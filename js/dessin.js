@@ -136,8 +136,8 @@ function drawAch(){
  const st=S.stats;[['Succes',0],['Records',1]].forEach(([t,k])=>{const x=70+k*120,on=(S.achTab||0)===k;pbtn(x,52,100,24,on?'#4f6a8a':'#2a2a3a');g.fillStyle=on?'#fff':'#aaa';g.font='12px Pix,monospace';g.fillText(t,x+50,68)});g.textAlign='left';
  if(S.achTab===1){drawRecords();return}
  const PP=11,np=Math.ceil(B.achievements.length/PP),pg=Math.min(S.achP||0,np-1),rh=44,big=true;if(np>1){g.textAlign='center';pbtn(60,584,240,26,'#2a2a3a');g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText('<   Page '+(pg+1)+' / '+np+'   >',180,602);g.textAlign='left'}B.achievements.slice(pg*PP,pg*PP+PP).forEach((a,i)=>{const y=88+i*rh,done=S.ach[a.id];g.fillStyle=done?'#2a5a34':'#2a2a2a';g.fillRect(16,y,328,rh-3);
-  g.fillStyle=done?'#9fe8a8':'#aaa';g.font='13px Pix,monospace';g.fillText((done?'+ ':'')+a.label,24,y+16);g.font='11px Pix,monospace';g.fillStyle=done?'#cfe8d4':'#999';g.fillText(a.desc,24,y+33);
-  g.textAlign='right';g.fillStyle='#f2d649';g.fillText('+'+a.seeds+' gr.',336,y+16);if(!done){g.fillStyle='#999';g.fillText(Math.floor(Math.min(achVal(a),a.val))+'/'+a.val,336,y+33)}g.textAlign='left'});
+  const hd=a.hidden&&!done;if(hd){g.fillStyle='#2e2440';g.fillRect(16,y,328,rh-3)}g.fillStyle=done?'#9fe8a8':hd?'#c9a8f0':'#aaa';g.font='13px Pix,monospace';g.fillText(hd?'???':(done?'+ ':'')+a.label,24,y+16);g.font='11px Pix,monospace';g.fillStyle=done?'#cfe8d4':hd?'#9a88b8':'#999';g.fillText(hd?'Succes cache : continue a jouer pour le trouver':a.desc,24,y+33);
+  g.textAlign='right';g.fillStyle='#f2d649';g.fillText('+'+a.seeds+' gr.',336,y+16);if(!done&&!a.hidden){g.fillStyle='#999';g.fillText(Math.floor(Math.min(achVal(a),a.val))+'/'+a.val,336,y+33)}g.textAlign='left'});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche pour revenir',180,H-12);g.textAlign='left'}
 function rtRects(){const P=S.rtP||1;return (B.ringTalents||[]).filter(t=>(t.row||1)===P).map((t,i)=>({t,x:16,y:132+i*56,w:328,h:50}))}
 function rtTabs(){return [1,2,3].filter(r=>(B.ringTalents||[]).some(t=>(t.row||1)===r)).map((r,i,a)=>({r,x:16+i*(336/a.length),y:84,w:336/a.length-6,h:28}))}

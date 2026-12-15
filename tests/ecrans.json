@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 32,
+ "ecrans": 33,
  "erreursPage": [],
  "detail": [
   {
@@ -54,7 +54,14 @@
   },
   {
    "ecran": "succes-3",
-   "textes": 37,
+   "textes": 46,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "succes-4",
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "erreur": null

@@ -613,10 +613,17 @@
   {"id": "deer10", "label": "Ami des cerfs", "desc": "Toucher 10 cerfs de lumiere", "type": "deer", "val": 10, "seeds": 3},
   {"id": "deer100", "label": "Gardien de la harde", "desc": "Toucher 100 cerfs de lumiere", "type": "deer", "val": 100, "seeds": 8},
   {"id": "wx20", "label": "Meteorologue", "desc": "Vivre 20 vagues avec une meteo", "type": "wx", "val": 20, "seeds": 3},
-  {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6}
+  {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6},
+  {"id": "h_noronce", "hidden": 1, "label": "Sans epines", "desc": "Atteindre la vague 30 sans poser de Ronce", "type": "noRonce", "val": 30, "seeds": 5},
+  {"id": "h_solo", "hidden": 1, "label": "Loup solitaire", "desc": "Atteindre la vague 15 avec un seul gardien", "type": "solo", "val": 15, "seeds": 5},
+  {"id": "h_close", "hidden": 1, "label": "Sur le fil", "desc": "Finir une vague avec l'arbre sous 5 % de PV", "type": "close", "val": 1, "seeds": 3},
+  {"id": "h_night", "hidden": 1, "label": "Veilleur de nuit", "desc": "Jouer entre minuit et 5 h du matin", "type": "night", "val": 1, "seeds": 3},
+  {"id": "h_gold", "hidden": 1, "label": "Chercheur d'or", "desc": "Abattre 100 monstres dores", "type": "gold", "val": 100, "seeds": 5},
+  {"id": "h_wrath", "hidden": 1, "label": "Fureur sylvestre", "desc": "Lancer 200 fois la Colere de la foret", "type": "wrath", "val": 200, "seeds": 5},
+  {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 1.3,
- "build": 145,
+ "build": 146,
  "biomes": [
   {
    "name": "Foret",
