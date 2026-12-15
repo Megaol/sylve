@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 34,
+ "ecrans": 36,
  "erreursPage": [],
  "detail": [
   {
@@ -194,7 +194,21 @@
   },
   {
    "ecran": "aide",
-   "textes": 24,
+   "textes": 26,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "aide-objectifs",
+   "textes": 14,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "aide-paliers",
+   "textes": 12,
    "hors": [],
    "chevauche": [],
    "erreur": null
