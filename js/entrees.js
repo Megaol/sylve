@@ -4,9 +4,10 @@ function tap(e){
  if(ERR){try{const b=localStorage.getItem(SAVE+'b');if(b&&!sessionStorage.getItem('bk')){sessionStorage.setItem('bk','1');localStorage.setItem(SAVE,b)}else{localStorage.removeItem(SAVE);localStorage.removeItem(SAVE+'b')}}catch(x){}sessionStorage.removeItem('rl');location.reload();return}
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  auInit();
- if(S.title){S.title=false;sfx('up');if((S.newsV||0)<NEWSV){if(S.tutDone)S.news=1;else S.newsV=NEWSV}if(REPAIRED){REPAIRED=0;toast('Sauvegarde reparee : record ramene a '+B.portal.repairCap+' (bug corrige)')}return}
+ if(S.title){S.title=false;sfx('up');loginCheck();if((S.newsV||0)<NEWSV){if(S.tutDone)S.news=1;else S.newsV=NEWSV}if(REPAIRED){REPAIRED=0;toast('Sauvegarde reparee : record ramene a '+B.portal.repairCap+' (bug corrige)')}return}
  if(S.away){S.away=null;sfx('up');return}
  if(S.news){S.news=0;S.newsV=NEWSV;save();sfx('up');return}
+ if(S.gift){S.gift=null;save();return}
  if(TIP&&S.pick===null&&!S.grow&&S.evo==null&&!S.menu&&!S.over&&y>H-140-(22+wrapT(TIP.s,40).length*14)&&y<H-140){TIP=null;return}
  if(!S.over&&!S.menu&&y>611&&x<172&&wrathOk()){if(S.wrathCd>0)toast('Colere de la foret : encore '+Math.ceil(S.wrathCd)+' s');else wrath();return}
  if(!S.over&&!S.menu&&y>606&&x>286){toggleSound();return}
@@ -72,7 +73,7 @@ function tap(e){
  if(!hit&&y<540)S.pick=null;
 }
 let LP=null,INFO=null;
-function fieldHit(x,y){if(!S||S.title||S.menu||S.over||S.away||S.news||S.pick!==null||S.grow||S.evo!=null||ERR)return null;for(let i=0;i<B.stages[stage()].slots;i++){const p=slotPos(i);if(Math.abs(x-p.x)<18&&Math.abs(y-p.y)<18){const u=S.guards.find(q=>q.slot==i);return u?{u}:null}}const m=S.mons.find(m=>m.hp>0&&Math.hypot(m.x-x,m.y-y)<16);return m?{m}:null}
+function fieldHit(x,y){if(!S||S.title||S.menu||S.over||S.away||S.news||S.gift||S.pick!==null||S.grow||S.evo!=null||ERR)return null;for(let i=0;i<B.stages[stage()].slots;i++){const p=slotPos(i);if(Math.abs(x-p.x)<18&&Math.abs(y-p.y)<18){const u=S.guards.find(q=>q.slot==i);return u?{u}:null}}const m=S.mons.find(m=>m.hp>0&&Math.hypot(m.x-x,m.y-y)<16);return m?{m}:null}
 function infoOf(h){if(h.u){const u=h.u,G=gEff(u),P=evoP(u),d=G.damage*lvM(u.lv)*dmgM()*auraM()*synD(u)*(1+chV(u.type,'dmg')),L=[(P?P.name:G.label)+'  niv '+u.lv];if(G.support)L.push('Aura +'+Math.round(G.support*lvM(u.lv)*100)+'% degats a tous'+(G.heal?', soin '+G.heal.toFixed(1)+' PV/s':''));if(G.zone)L.push('Ralentit de '+Math.round((1-G.slow)*100)+'% dans un rayon de '+Math.round(G.range*(1+0.05*(u.lv-1))));if(!G.support){L.push('Degats '+fmtN(d)+'   cadence '+(1/G.rate).toFixed(1)+'/s');L.push('Portee '+Math.round(G.range)+(G.multi?'   cibles '+G.multi:'')+(G.aoe?'   zone '+Math.round(G.aoe):''))}const sp=synPick(u.slot,u.type);if(sp.length)L.push('Synergie : '+sp.map(r=>r.name).join(', '));if(S.run&&S.run.dmg[u.type])L.push('Degats cette partie : '+fmtN(S.run.dmg[u.type]));return{L,c:G.color}}
  const m=h.m,T=B.monsters[m.k],nm=(T.label||m.k).split(' (')[0],L=[nm[0].toUpperCase()+nm.slice(1)+(m.gold?' (dore)':m.el?' (elite)':''),'PV '+fmtN(Math.max(0,m.hp))+' / '+fmtN(m.max)];const ab=[];if(T.armor)ab.push('armure '+Math.round(T.armor*100)+'%');if(T.fly)ab.push('vole');if(T.split)ab.push('se divise');if(T.blink)ab.push('se teleporte');if(T.shield)ab.push('bouclier');if(T.revive)ab.push('renait');if(T.summon)ab.push('invoque');if(T.noSlow)ab.push('insensible au ralenti');if(T.desc)ab.push(T.desc);if(T.p2)ab.push('sous 50 % : '+T.p2.desc2);if(ab.length)L.push(ab.join(', '));L.push('Degats a l arbre : '+fmtN(T.damage*(m.el?1.5:1)*(1+(B.dmgPerWave||0)*S.wave)));return{L,c:T.color}}
 function drawInfo(){if(!INFO)return;const r=INFO.h.m&&INFO.h.m.hp<=0?null:infoOf(INFO.h);if(!r){INFO=null;return}const L=r.L,h=14+L.length*16;ppanel(14,70,332,h,'#1c1a2c');g.fillStyle=r.c||'#fff';g.fillRect(24,80,6,6);g.font='13px Pix,monospace';g.fillStyle='#f2d649';g.fillText(L[0],36,88);g.font='11px Pix,monospace';g.fillStyle='#ddd';L.slice(1).forEach((t,i)=>g.fillText(t,24,104+i*16))}
@@ -92,7 +93,7 @@ fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=
  if(S&&!S.maxhp)S.maxhp=B.treeHp;
  if(!S)S=fresh(null);else if(S.over)S=fresh(S);
  else{S.pick=null;S.menu=false;const O=B.offline,away=Math.min(offCap()*3600,Math.max(0,(Date.now()-(S.t||Date.now()))/1000)),lv=S.guards.reduce((a,u)=>a+u.lv,0),gain=Math.floor((1+snV('cloche'))*(1+relSum('offline'))*(1+hbV('reveil'))*(1+rtV('memoire'))*away*O.rate*(1+stage())*(1+O.perLevel*lv)*sapM());S.sap+=gain;S.total+=gain;S.mons=[];if(away>=O.minSeconds&&gain>0)S.away={s:Math.round(away),sap:gain,capped:away>=offCap()*3600-1}}
- S.title=true;if(RESTORED)toast('Sauvegarde abîmée : copie de secours chargée');
+ S.title=true;S.gift=null;if(RESTORED)toast('Sauvegarde abîmée : copie de secours chargée');
  let last=performance.now(),acc=0;
  (function loop(n){const dt=Math.min(0.1,(n-last)/1000);{const ft=n-last;if(ft>0&&ft<200){PERF.avg=PERF.avg*0.97+ft*0.03;if(PERF.avg>24)PERF.low=1;else if(PERF.avg<15)PERF.low=0}}last=n;
   try{if(!ERR){for(let k=0;k<(S.speed||1);k++)update(dt);draw();drawBI();acc+=dt;if(acc>5){save();acc=0}}else drawErr()}catch(e){ERR=String(e&&e.message||e)+' @'+String((e&&e.stack||'').split('\n')[0]).slice(-60);drawErr()}

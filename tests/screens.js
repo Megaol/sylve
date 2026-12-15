@@ -18,6 +18,7 @@ const SC=[
  ['succes-3','S.menu=true;S.view="ach";S.achTab=0;S.achP=2'],
  ['records','S.menu=true;S.view="ach";S.achTab=1'],
  ['retour-absence','window.NODAILY=0;S.daily=null;S.herb.cur={k:B.herb.list[0].key,end:Date.now()+3e6};S.xp={k:B.expeditions.list[1].key,end:Date.now()-5,dur:60};S.away={s:20000,sap:123456789,capped:false}'],
+ ['cadeau-du-jour','S.login={last:dayKey(-1),d:3};S.gift=null;window.NODAILY=0;loginCheck()'],
  ['fiche-monstre','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="chamane"'],
  ['fiche-boss','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="bossAurore"'],
  ['talents-anneaux','S.menu=true;S.view="rt";S.rtP=1'],

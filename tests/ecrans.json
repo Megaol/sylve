@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 31,
+ "ecrans": 32,
  "erreursPage": [],
  "detail": [
   {
@@ -69,6 +69,13 @@
   {
    "ecran": "retour-absence",
    "textes": 11,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "cadeau-du-jour",
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "erreur": null
