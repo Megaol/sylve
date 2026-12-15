@@ -89,4 +89,4 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v1.51 Fiabiliser le rythme : la vague 30 depend du nombre de parties (une partie = 3 a 6 vagues de record en plus, ~6 min), pas des PV des monstres (plus durs = Anneaux plus tot, meme resultat). Levier : seedGain 1.3 -> 1.0. Sim 7 essais : vague 30 en 42-56 min (mediane ~50), record 8 h inchange (77-89). check.js affiche debut_parties (vague@minute, rN = Anneaux).
 - [x] v1.52 Evenement du Nouvel An (31/12 au 2/01, window.NYEV pour tester) : feux d'artifice et +5 graines sur chaque boss, annonce sur l'ecran titre, succes Bonne annee. Retouche : PV de base 9, +4,5 %/vague de 20 a 30 (vague 10 restait parfois a 8-10 min avec seedGain 1.0).
 - [x] v1.53 Aide : 2 sujets (Objectifs : quetes, defis, quetes hebdo, gardien du jour ; Paliers et seuils). 23 sujets = maximum avant le bouton Retour : regrouper si on en ajoute.
-- [ ] Ecran Nouveautes pour la serie 6 (v1.44 a v1.53).
+- [x] v1.54 Ecran Nouveautes de la serie 6 (NEWSV=154) : succes caches, quetes hebdo, cadeau et gardien du jour, grands paliers, seuil, Nouvel An.
