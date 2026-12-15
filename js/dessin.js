@@ -65,7 +65,7 @@ function drawErr(){g.fillStyle='#200';g.fillRect(0,0,W,H);g.fillStyle='#ff8a80';
 function nextGoal(){const st=stage(),Sg=B.stages;if(st<Sg.length-1){const a=Sg[st].sap,z=Sg[st+1].sap,gs=Object.values(B.guardians).filter(G=>G.unlock==st+1).map(G=>G.label);
   return{t:'Arbre : '+Sg[st+1].name+' (+1 socle'+(gs.length?', '+gs.join(', '):'')+')',p:(S.total-a)/(z-a),v:fmtI(S.total)+'/'+fmtI(z)+' seve'}}
  const nb=B.biomes.find(x=>x.from>S.wave);if(nb){const pb=B.biomes.filter(x=>x.from<=S.wave).pop();return{t:'Prochain monde : '+nb.name,p:(S.wave-pb.from)/(nb.from-pb.from),v:'vague '+S.wave+'/'+nb.from}}
- if(B.milestones){const M=B.milestones,nx=((S.miles||0)+1)*M.every;if(S.best<nx||S.wave>=S.best)return{t:'Prochain palier (+'+Math.round(M.dmg*100)+'% permanent)',p:S.wave/nx,v:'vague '+S.wave+'/'+nx}}
+ if(B.milestones){const M=B.milestones,nx=((S.miles||0)+1)*M.every;if(S.best<nx||S.wave>=S.best){const bb=mileBig(nx);return{t:'Prochain palier (+'+Math.round(M.dmg*100)+'%'+(bb?', '+mileTxt(bb):' permanent')+')',p:S.wave/nx,v:'vague '+S.wave+'/'+nx}}}
  return{t:'Record a battre',p:S.wave/Math.max(1,S.best),v:'vague '+S.wave+'/'+S.best}}
 function drawNext(){const n=nextGoal(),y=H-74,w=Math.max(0,Math.min(1,n.p));g.fillStyle='rgba(20,14,28,.6)';g.fillRect(8,y-12,344,24);g.font='10px Pix,monospace';g.fillStyle='#f2d649';g.fillText(n.t,12,y-2);g.textAlign='right';g.fillStyle='#ccc';g.fillText(n.v,348,y-2);g.textAlign='left';
  g.fillStyle='#3a2a20';g.fillRect(12,y+3,336,5);g.fillStyle='#8cc76a';g.fillRect(12,y+3,336*w,5)}
