@@ -9,6 +9,7 @@ const BASE=`S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.w
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu',''],
+ ['objectifs','S.qOpen=true;S.best=130;wqs();S.wq.l[0].p=S.wq.l[0].n'],
  ['graines','S.menu=true;S.view=null;S.mtab=0'],
  ['graines-onglet2','S.menu=true;S.view=null;S.mtab=1'],
  ['graines-onglet3','S.menu=true;S.view=null;S.mtab=2'],

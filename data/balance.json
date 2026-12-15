@@ -623,7 +623,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 1.3,
- "build": 146,
+ "build": 147,
  "biomes": [
   {
    "name": "Foret",
@@ -1059,6 +1059,11 @@
  ],
  "ringRow2": 20,
  "ringRow3": 20,
+ "wquests": {"from": 40, "list": [
+  {"t": "kill", "base": 600, "per": 30, "r": "charm", "label": "Vaincre {n} monstres", "rl": "+1 charme"},
+  {"t": "boss", "base": 8, "per": 0.12, "r": "ring", "label": "Vaincre {n} boss", "rl": "+1 Anneau"},
+  {"t": "wave", "base": 60, "per": 1.5, "r": "seeds", "seeds": 12, "label": "Jouer {n} vagues", "rl": "+{s} graines"}
+ ]},
  "weekly": {
   "targetFrac": 0.6,
   "minTarget": 15,
