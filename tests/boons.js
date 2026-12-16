@@ -1,0 +1,46 @@
+// Test des benedictions : node tests/boons.js [parties par robot, defaut 96]
+// Les choix doivent compter : un robot "coherent" (tests/bnbot.js : suit une famille, evite ce qui dessert son equipe)
+// doit aller plus loin qu'un robot qui choisit au hasard. Objectif de l'audit du 16/12 : +15 % de vague atteinte.
+// Echec si l'ecart passe sous SEUIL (les choix ne comptent plus) ou si une partie s'emballe (effet sans limite).
+// Rapport : tests/benedictions.json
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..');
+const K=+(process.argv[2]||96),SEUIL=1.05,OBJECTIF=1.15,EMBALLEMENT=45;
+const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'text/html'});r.end(d)})}).listen(0);
+// Profils de joueur : reference (record 50) et avance (record 80)
+const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);await p.addScriptTag({path:path.join(__dirname,'bnbot.js')});
+ const run=(pol,prof,n)=>p.evaluate(({pol,prof,n})=>{window.NODAILY=true;window.BNWAIT=0;OPT.fx=0;OPT.nums=0;const res=[],keys=Object.keys(B.guardians),bad=[];
+  for(let k=0;k<n;k++){
+   S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,gift:null,best:prof.best,rings:prof.rings,auto:0,seeds:0});B.seedUpgrades.forEach(u=>S.up[u.key]=Math.min(u.max,prof.up));S=fresh(S);S.title=false;S.tips={all:1};
+   const act=()=>{
+    // benedictions : aucune, au hasard, ou robot coherent
+    if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else bnTake(pol==='hasard'?o[Math.floor(Math.random()*o.length)]:bnBot(o))}
+    // pose : types varies, ou plan de la famille suivie pour le robot coherent
+    const n=B.stages[stage()].slots,plan=pol==='coherent'?bnPlan():null;
+    for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);if(!ok.length)break;const used=S.guards.map(g=>g.type),w=plan&&plan.slots[i];
+     let kk;if(w&&!glk(B.guardians[w])){if(!ok.includes(w))continue;kk=w}else kk=ok.find(k=>!used.includes(k))||ok[ok.length-1];
+     S.sap-=B.guardians[kk].cost;S.guards.push({slot:i,type:kk,lv:1,cd:0})}
+    // depense : toujours le moins cher (niveaux, croissance), evolution a pile ou face, Colere quand il y a du monde
+    for(let q=0;q<3;q++){const C=[];S.guards.forEach(u=>{if(u.lv<5||(u.evo!=null&&u.lv<lvMax()))C.push({c:guCost(u),f:()=>{u.lv++}})});
+     B.growth.forEach(q=>{if(grL(q.key)<q.max)C.push({c:grCost(q),f:()=>{S.gr[q.key]=grL(q.key)+1;if(q.key==='hp'){const a=S.maxhp/(1+q.per*(grL('hp')-1))*q.per;S.maxhp+=a;S.hp+=a}}})});
+     const o=C.sort((a,b)=>a.c-b.c)[0];if(!o||S.sap<o.c)break;S.sap-=o.c;o.f()}
+    const e=S.guards.find(u=>u.lv>=5&&u.evo==null);if(e&&S.best>=B.evolution.minBest&&S.sap>=evoCost()){S.sap-=evoCost();e.evo=Math.random()<.5?0:1}
+    if(wrathOk()&&!(S.wrathCd>0)&&S.mons.length>=8)wrath()};
+   let steps=0;while(!S.over&&steps<600000){if(steps%20===0)act();update(0.05);steps++}
+   (function walk(o,pre){for(const k in o){const v=o[k];if(typeof v==='number'&&!isFinite(v))bad.push(pre+k);else if(v&&typeof v==='object'&&pre.length<40)walk(v,pre+k+'.')}})(S,'');
+   res.push({w:S.wave,f:pol?bnFocus()||'-':'-',bn:Object.assign({},S.bn)})}
+  const ws=res.map(r=>r.w).sort((a,b)=>a-b),fam={};res.forEach(r=>{(fam[r.f]=fam[r.f]||[]).push(r.w)});
+  return {moyenne:+(ws.reduce((a,b)=>a+b,0)/ws.length).toFixed(1),mediane:ws[ws.length>>1],min:ws[0],max:ws[ws.length-1],
+   par_famille:Object.fromEntries(Object.entries(fam).map(([k,v])=>[k,(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)+' ('+v.length+')'])),meilleure:JSON.stringify(res.slice().sort((a,b)=>b.w-a.w)[0].bn),valeurs_invalides:bad,ERR}},{pol,prof,n});
+ const out={},fails=[];
+ for(const [nom,prof] of Object.entries(PROFILS)){const n=nom==='reference'?K:Math.max(8,K>>1);
+  const rien=await run(null,prof,Math.max(8,n>>1)),hasard=await run('hasard',prof,n),coherent=await run('coherent',prof,n),ecart=+(coherent.moyenne/hasard.moyenne).toFixed(3);
+  out[nom]={profil:prof,parties:n,sans_benediction:rien,hasard,coherent,ecart_coherent_sur_hasard:ecart,objectif:OBJECTIF,objectif_atteint:ecart>=OBJECTIF};
+  console.log(nom.padEnd(10),'sans',rien.moyenne,'| hasard',hasard.moyenne,'| coherent',coherent.moyenne,'| ecart x'+ecart,ecart>=OBJECTIF?'(objectif atteint)':'(objectif x'+OBJECTIF+' pas atteint)');
+  for(const r of [rien,hasard,coherent]){if(r.ERR)fails.push('erreur du jeu : '+r.ERR);if(r.valeurs_invalides.length)fails.push('valeurs invalides : '+r.valeurs_invalides.join(','))}
+  if(nom==='reference'&&ecart<SEUIL)fails.push('les choix ne comptent plus : coherent / hasard = x'+ecart+' (seuil x'+SEUIL+')');
+  for(const [q,r] of [['hasard',hasard],['coherent',coherent]])if(r.max>rien.max+EMBALLEMENT)fails.push('emballement ('+nom+', '+q+') : vague '+r.max+' contre '+rien.max+' sans benediction, avec '+r.meilleure)}
+ await b.close();srv.close();if(errs.length)fails.push('erreurs de page : '+errs.join(' | '));
+ const rep={date:new Date().toISOString(),resultat:fails.length?'ECHEC':'OK',echecs:fails,detail:out};fs.writeFileSync(path.join(__dirname,'benedictions.json'),JSON.stringify(rep,null,1));
+ console.log('resultat',rep.resultat,fails.join(' ; '));process.exit(fails.length?1:0)})();
