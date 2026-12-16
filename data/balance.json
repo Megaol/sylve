@@ -247,8 +247,8 @@
    "damage": 6,
    "from": 20,
    "weight": 0.8,
-   "armor": 0.45,
-   "label": "Scarabee (blinde : -45% degats subis)"
+   "plate": 0.04,
+   "label": "Scarabee (carapace : les petits coups ricochent)"
   },
   "champignon": {
    "color": "#c0504a",
@@ -358,7 +358,7 @@
    },
    "desc": "devore les monstres proches pour grossir"
   },
-  "golem": {"color": "#8a8a98", "hp": 3.2, "speed": 13, "sap": 18, "damage": 16, "from": 125, "weight": 1, "label": "Golem de cristal (armure 40%)", "armor": 0.4, "minBiome": 6},
+  "golem": {"color": "#8a8a98", "hp": 3.2, "speed": 13, "sap": 18, "damage": 16, "from": 125, "weight": 1, "label": "Golem de cristal (carapace epaisse)", "plate": 0.05, "minBiome": 6},
   "follet": {"color": "#9ae8c8", "hp": 0.9, "speed": 30, "sap": 10, "damage": 10, "from": 125, "weight": 1, "label": "Feu follet (se teleporte)", "blink": {"every": 3, "dist": 45}, "minBiome": 6},
   "bossAurore": {"color": "#9ae8c8", "hp": 16, "speed": 10, "sap": 220, "damage": 80, "from": 999, "weight": 0, "boss": 1, "p2": {"speed": 13, "shield": {"every": 3.5, "frac": 0.15}, "blink": {"every": 4, "dist": 35}, "desc2": "se brise en eclats de lumiere"}, "label": "Colosse d'aurore", "shield": {"every": 6, "frac": 0.12}, "desc": "se couvre d'un bouclier de cristal toutes les 6 s"},
   "termite": {"color": "#c98d4a", "hp": 0.55, "speed": 27, "sap": 6, "damage": 6, "from": 150, "weight": 1, "minBiome": 7, "pack": 2, "label": "Termite (en essaim de 3)"},
@@ -628,7 +628,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.8,
- "build": 158,
+ "build": 159,
  "biomes": [
   {
    "name": "Foret",
@@ -1290,6 +1290,8 @@
  "endurance": {"from": 25, "per": 0.02, "max": 2},
  "chest": {"minBest": 25, "frac": 0.25, "min": 1, "charmP": 0.2},
  "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.15, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]},
+ "plateMin": 0.25,
+ "front": {"from": 11, "block": 5, "more": 0.3, "pAssaut": 0.4, "pTenaille": 0.2, "spread": 50, "dirs": [0, 60, 120, 180, 240, 300], "names": {"0": "l'est", "60": "le sud-est", "120": "le sud-ouest", "180": "l'ouest", "240": "le nord-ouest", "300": "le nord-est"}},
  "rearr": {"refund": 0.6, "settle": 1.5},
  "boons": {"every": 5, "first": 5, "max": 5, "ranks": 3, "portalPer": 10, "portalMax": 3, "autoWait": 45, "lock": 0.7, "reson": 0.5, "slowMin": 0.22, "pctMax": 0.6, "rerolls": 2,
   "fams": {"chasse": {"name": "Chasse", "color": "#e8c070"}, "epine": {"name": "Epines", "color": "#c080e0"}, "givre": {"name": "Givre", "color": "#9fdcff"}, "esprit": {"name": "Esprit", "color": "#f0a0d0"}},

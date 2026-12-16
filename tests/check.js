@@ -15,10 +15,11 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
   const rT=[];const act=()=>{if(S.over){runs.push(S.wave);if(rT.length<25)rT.push(S.wave+'@'+Math.round(t/60)+(S.rings?'r'+S.rings:''));const last=runs.slice(-6);if(last.length==6&&Math.max(...last.slice(3))<=Math.max(...last.slice(0,3))&&transGain()>0){S.rings+=transGain();S.stats.transc++;S.seeds=0;S.up=UP0();runs.push('T')}if(B.ringTalents){let b2=true;while(b2){b2=false;const o=B.ringTalents.filter(q=>rtL(q.key)<q.max&&rtOpen(q)).sort((x,y)=>rtCost(x)-rtCost(y))[0];if(o&&ringFree()>=rtCost(o)){S.rt[o.key]=rtL(o.key)+1;b2=true}}}S.stats.rebirths++;if(typeof rebirth=="function"){S.portal=portalOk()?1:0;rebirth()}else S=fresh(S);S.title=false;S.tutDone=true;
      let bought=true;while(bought){bought=false;const ups=B.seedUpgrades.filter(u=>S.up[u.key]<u.max).map(u=>({u,c:upCost(u)})).sort((a,b)=>a.c-b.c);if(ups.length&&S.seeds>=ups[0].c){S.seeds-=ups[0].c;S.up[ups[0].u.key]++;bought=true}}return}
    if(S.bnP){const o=S.bnP.o;if(window.BNPOL==='rand')bnTake(o[Math.floor(Math.random()*o.length)]);else bnPick();bnN++}
-   const st=stage(),n=B.stages[st].slots,plan=window.BNPOL==='expert'?bnPlan():null;if(plan){const g0=S.guards.length;bnPivot();if(S.guards.length<g0)rmN++}
+   if(S.fr&&window.BNPOL==='expert')frFace();
+   const st=stage(),n=B.stages[st].slots,plan=window.BNPOL==='expert';if(plan&&bnPivot())rmN++;
    if(B.rearr&&S.guards.length>1&&!S.mons.length&&Math.random()<0.02){const u=S.guards[Math.floor(Math.random()*S.guards.length)],j=Math.floor(Math.random()*n);if(j!==u.slot){rrMove(u,j);mvN++}}
    for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);
-     if(ok.length){const used=S.guards.map(g=>g.type),w=plan&&plan.slots[i];let k;if(w&&!glk(B.guardians[w])){if(!ok.includes(w))continue;k=w}else k=ok.find(k=>!used.includes(k))||ok[ok.length-1];S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1,cd:0})}}
+     if(ok.length){const k=bnPose(plan);if(!k)break;S.sap-=B.guardians[k].cost;S.guards.push({slot:i,type:k,lv:1,cd:0})}}
    if(S.charms&&S.guards.length)for(const k in S.charms)if(!S.chEq[k])S.chEq[k]=S.guards[Math.floor(Math.random()*S.guards.length)].type;
    if(typeof autoOk=="function"&&autoOk())S.auto=1;
    const up=S.guards.filter(u=>u.lv<5).map(u=>({u,c:Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1))})).sort((a,b)=>a.c-b.c)[0];

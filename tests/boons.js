@@ -17,11 +17,10 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
     // benedictions : aucune, au hasard, ou robot coherent
     if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else if(pol==='hasard')bnTake(o[Math.floor(Math.random()*o.length)]);else bnPick()}
     if(pol==='coherent')bnPivot();
+    if(S.fr)frFace();
     // pose : types varies, ou plan de la famille suivie pour le robot coherent
-    const n=B.stages[stage()].slots,plan=pol==='coherent'?bnPlan():null;
-    for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);if(!ok.length)break;const used=S.guards.map(g=>g.type),w=plan&&plan.slots[i];
-     let kk;if(w&&!glk(B.guardians[w])){if(!ok.includes(w))continue;kk=w}else kk=ok.find(k=>!used.includes(k))||ok[ok.length-1];
-     S.sap-=B.guardians[kk].cost;S.guards.push({slot:i,type:kk,lv:1,cd:0})}
+    const n=B.stages[stage()].slots;
+    for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const kk=bnPose(pol==='coherent');if(!kk)break;S.sap-=B.guardians[kk].cost;S.guards.push({slot:i,type:kk,lv:1,cd:0})}
     // depense : toujours le moins cher (niveaux, croissance), evolution a pile ou face, Colere quand il y a du monde
     for(let q=0;q<3;q++){const C=[];S.guards.forEach(u=>{if(u.lv<5||(u.evo!=null&&u.lv<lvMax()))C.push({c:guCost(u),f:()=>{u.lv++}})});
      B.growth.forEach(q=>{if(grL(q.key)<q.max)C.push({c:grCost(q),f:()=>{S.gr[q.key]=grL(q.key)+1;if(q.key==='hp'){const a=S.maxhp/(1+q.per*(grL('hp')-1))*q.per;S.maxhp+=a;S.hp+=a}}})});

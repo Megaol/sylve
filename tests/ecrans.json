@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 42,
+ "ecrans": 45,
  "erreursPage": [],
  "detail": [
   {
@@ -235,8 +235,29 @@
    "erreur": null
   },
   {
+   "ecran": "assaut",
+   "textes": 20,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "assaut-tenaille",
+   "textes": 16,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "aide",
-   "textes": 27,
+   "textes": 28,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "aide-assauts",
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "erreur": null
