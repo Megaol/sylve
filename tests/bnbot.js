@@ -23,5 +23,9 @@ window.bnPlan=function(){const f=bnFocus();
  if(f==='epine')return{slots:['ronce','archer','ronce','luciole','ronce','herisson']};
  if(f==='chasse')return{slots:bnL('meute')?['archer','archer','abeille','abeille','archer','abeille']:['archer','luciole','abeille','archer','chouette','abeille']};
  return null};
-// Pivot : entre deux vagues, retire un gardien peu avance qui ne suit plus le plan (la pose suivante met le bon type)
-window.bnPivot=function(){const plan=bnPlan();if(!plan||!B.rearr||S.mons.length)return;for(const u of S.guards){const w=plan.slots[u.slot];if(w&&u.type!==w&&!glk(B.guardians[w])&&u.evo==null&&u.lv<=5&&S.sap+rrRefund(u)>=B.guardians[w].cost){S.rm={slot:u.slot};rrRemove();S.pick=null;return}}};
+// Le plan compare a l'equipe posee (les places changent avec les assauts : on compte les types, pas les dalles)
+window.bnMissing=function(){const plan=bnPlan();if(!plan)return null;const n=B.stages[stage()].slots,have=S.guards.map(u=>u.type),miss=[];plan.slots.slice(0,n).forEach(t=>{const i=have.indexOf(t);if(i>=0)have.splice(i,1);else miss.push(t)});return{miss:miss.filter(t=>!glk(B.guardians[t])),extra:have}};
+// Type a poser sur une dalle vide : celui qui manque au plan, sinon un type pas encore pose. null = attendre la seve
+window.bnPose=function(usePlan){const ok=Object.keys(B.guardians).filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost),used=S.guards.map(g=>g.type),M=usePlan?bnMissing():null,w=M&&M.miss[0];if(w)return ok.includes(w)?w:null;return ok.find(k=>!used.includes(k))||ok[ok.length-1]||null};
+// Pivot : entre deux vagues, retire un gardien peu avance qui n'est plus dans le plan (la pose suivante met le type manquant)
+window.bnPivot=function(){const M=bnMissing();if(!M||!M.miss.length||!M.extra.length||!B.rearr||S.mons.length)return false;const w=M.miss[0],u=S.guards.filter(q=>M.extra.includes(q.type)&&q.evo==null&&q.lv<=5).sort((a,b)=>a.lv-b.lv)[0];if(!u||S.sap+rrRefund(u)<B.guardians[w].cost)return false;S.rm={slot:u.slot};rrRemove();S.pick=null;return true};
