@@ -91,6 +91,15 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 - [x] v1.53 Aide : 2 sujets (Objectifs : quetes, defis, quetes hebdo, gardien du jour ; Paliers et seuils). 23 sujets = maximum avant le bouton Retour : regrouper si on en ajoute.
 - [x] v1.54 Ecran Nouveautes de la serie 6 (NEWSV=154) : succes caches, quetes hebdo, cadeau et gardien du jour, grands paliers, seuil, Nouvel An.
 - [x] v1.55 Coffre du record (doc n.64) : battre son record (des le record 25) donne a la fin de la partie un coffre : +25 % des graines de la partie (min 1) et 20 % de chance d un charme. Ligne doree dans le Bilan, "(coffre)" sur la barre Record a battre (B.chest, S.recStart, S.chest).
+- [x] v1.56 Zoom de la carte (demande de Corentin le 16/12) : pincer a deux doigts, molette ou bouton Zoom (60 % a 125 %, centre sur l'arbre, garde dans OPT.zoom). Grand sol 600x1068 pour le zoom arriere (groundBig), reperes zOn/zOff/zw. Au doigt, le toucher sur la carte part au relacher.
+
+## Chantier profondeur (audit du 16/12, valide par Corentin) : PRIORITAIRE
+Les ajouts de meta ci-dessous sont GELES tant que ce chantier n'est pas fini (decision du 16/12).
+- [ ] Etape 1 : benedictions. Toutes les 5 vagues, pause et choix 1 parmi 3 (regles avec contrepartie, 12 au depart, familles qui s'emboitent). Le mode auto s'arrete sur le choix. Critere : un robot aux choix coherents bat d'au moins 15 % le record d'un robot au hasard (tests/check.js).
+- [ ] Etape 2 : vagues annoncees et directionnelles (une sur deux arrive d'un cote annonce), contres reels (armure forte contre les tirs faibles, volants, chamane), echange de place gratuit entre deux vagues.
+- [ ] Etape 3 : carte a embranchements a chaque changement de monde (Sentier, Taniere, Source, Brouillard), en reutilisant variantes, meteo et elites.
+
+## Meta gelee (ne pas traiter pendant le chantier profondeur)
 - [ ] Ralenti au coup de grace (doc n.82) : petit ralenti + zoom leger quand un boss meurt.
 - [ ] Journal de l arbre (doc n.62) : une courte histoire debloquee a chaque monde atteint, lisible dans la Collection.
 - [ ] Classement local (doc n.59) : les 5 meilleures parties gardees (vague, temps, gardiens utilises) dans Succes.
