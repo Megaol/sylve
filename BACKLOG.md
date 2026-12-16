@@ -95,7 +95,8 @@ Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 
 ## Chantier profondeur (audit du 16/12, valide par Corentin) : PRIORITAIRE
 Les ajouts de meta ci-dessous sont GELES tant que ce chantier n'est pas fini (decision du 16/12).
-- [ ] Etape 1 : benedictions. Toutes les 5 vagues, pause et choix 1 parmi 3 (regles avec contrepartie, 12 au depart, familles qui s'emboitent). Le mode auto s'arrete sur le choix. Critere : un robot aux choix coherents bat d'au moins 15 % le record d'un robot au hasard (tests/check.js).
+- [x] Etape 1 : benedictions (v1.57, nuit 16-17/12). Au debut de la partie puis toutes les 5 vagues, choix 1 parmi 3 ; 14 benedictions en 4 familles (Chasse, Epines, Givre, Esprit), 3 rangs, 5 differentes au plus, contreparties reelles, resonance de famille (+50 % par autre benediction de la famille), pertes en % des PV plafonnees (pctMax, 1 fois par monstre). Auto : choix au hasard apres 45 s. Mesure (tests/boons.js, 128 a 160 parties) : coherent x1.13 a x1.16 contre hasard au profil de reference (objectif x1.15 : atteint de justesse, pas de facon sure), x1.04 a x1.09 au profil avance (record 80). Rythme recale pour le robot coherent : midFrom 12, midHpGrowth 1.06, seedGain 0.8 (vague 30 mediane ~46 min, record ~90 a 8 h).
+- [ ] Etape 1 bis : creuser l'ecart au profil avance (pistes : relance d'un tirage, retirer/remplacer un gardien pour pivoter vers Meute ou Ronces, famille Chasse a renforcer a haut niveau).
 - [ ] Etape 2 : vagues annoncees et directionnelles (une sur deux arrive d'un cote annonce), contres reels (armure forte contre les tirs faibles, volants, chamane), echange de place gratuit entre deux vagues.
 - [ ] Etape 3 : carte a embranchements a chaque changement de monde (Sentier, Taniere, Source, Brouillard), en reutilisant variantes, meteo et elites.
 

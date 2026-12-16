@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 36,
+ "ecrans": 39,
  "erreursPage": [],
  "detail": [
   {
@@ -193,8 +193,29 @@
    "erreur": null
   },
   {
+   "ecran": "benediction-debut",
+   "textes": 23,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "benediction-choix",
+   "textes": 25,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "benediction-liste",
+   "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "aide",
-   "textes": 26,
+   "textes": 27,
    "hors": [],
    "chevauche": [],
    "erreur": null

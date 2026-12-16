@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'text/html'});r.end(d)})}).listen(0);
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);
- const res=await p.evaluate(()=>{window.NODAILY=true;const out={},fails=[];
+ const res=await p.evaluate(()=>{window.NODAILY=true;window.BNWAIT=0;const out={},fails=[];
   // Etat de depart commun : joueur avance (record 160, 10 anneaux, portail actif)
   let FULL=0;const full=()=>{const o={sanct:{},ft:{},chB:{}};if(B.sanct)B.sanct.list.forEach(t=>o.sanct[t.key]=t.max);if(B.forest)B.forest.talents.forEach(t=>o.ft[t.key]=t.max);if(B.challenges)B.challenges.list.forEach(c=>o.chB[c.key]=999);return o};
   const base=()=>{S=fresh(FULL?full():null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,best:160,recent:[160],rings:10,portal:1,auto:1,seeds:0});

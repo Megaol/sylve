@@ -368,8 +368,8 @@
  "monsterHpGrowth": 1.12,
  "favorite": {"dmg": 0.25},
  "worldEntry": {"waves": 5, "hp": 0.3, "sap": 0.5},
- "midFrom": 20,
- "midHpGrowth": 1.045,
+ "midFrom": 12,
+ "midHpGrowth": 1.06,
  "midTo": 30,
  "lateFrom": 40,
  "lateHpGrowth": 1.035,
@@ -627,8 +627,8 @@
   {"id": "h_wrath", "hidden": 1, "label": "Fureur sylvestre", "desc": "Lancer 200 fois la Colere de la foret", "type": "wrath", "val": 200, "seeds": 5},
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
- "seedGain": 1.0,
- "build": 156,
+ "seedGain": 0.8,
+ "build": 157,
  "biomes": [
   {
    "name": "Foret",
@@ -1289,5 +1289,24 @@
  "slotFx": {"from": 20, "from2": 75, "n": 2, "list": [{"key": "range", "name": "Socle de mousse", "desc": "+20% portee", "v": 0.2, "color": "#8cc76a"}, {"key": "rate", "name": "Socle d'ambre", "desc": "+20% cadence", "v": 0.2, "color": "#e08a3a"}, {"key": "dmg", "name": "Socle de quartz", "desc": "+20% degats", "v": 0.2, "color": "#c8b8ff"}]},
  "endurance": {"from": 25, "per": 0.02, "max": 2},
  "chest": {"minBest": 25, "frac": 0.25, "min": 1, "charmP": 0.2},
- "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.15, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]}
+ "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.15, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]},
+ "boons": {"every": 5, "first": 5, "max": 5, "ranks": 3, "portalPer": 10, "portalMax": 3, "autoWait": 45, "lock": 0.7, "reson": 0.5, "slowMin": 0.22, "pctMax": 0.6,
+  "fams": {"chasse": {"name": "Chasse", "color": "#e8c070"}, "epine": {"name": "Epines", "color": "#c080e0"}, "givre": {"name": "Givre", "color": "#9fdcff"}, "esprit": {"name": "Esprit", "color": "#f0a0d0"}},
+  "generic": {"key": "bourgeon", "name": "Bourgeon", "desc": "+{v} % de degats pour tous les gardiens (se cumule)", "v": 0.05},
+  "list": [
+   {"key": "meute", "fam": "chasse", "name": "Meute", "desc": "+{v} % de degats par autre gardien du meme type. Un gardien seul de son type : -{c} %", "v": [0.15, 0.3, 0.45], "cost": 0.2},
+   {"key": "percant", "fam": "chasse", "name": "Tir percant", "desc": "Archer, Abeille, Chouette, Renard : le tir traverse et touche {n} monstre(s) de plus ({p} % des degats)", "v": [2, 3, 4], "pct": 0.5, "g": ["archer", "abeille", "chouette", "renard"], "r": 70, "int": 1},
+   {"key": "elite", "fam": "chasse", "name": "Oeil de lynx", "desc": "Archer, Abeille, Chouette, Renard : +{v} % de chance de coup critique, et leurs critiques font x{m} au lieu de x2", "v": [0.08, 0.16, 0.24], "mul": 3, "g": ["archer", "abeille", "chouette", "renard"]},
+   {"key": "brume", "fam": "givre", "name": "Brume givrante", "desc": "Les monstres proches de l'arbre sont ralentis de {v} %, mais la portee de tes gardiens baisse de {c} %", "v": [0.08, 0.16, 0.24], "cost": 0.1, "r": 150, "cap": 0.5},
+   {"key": "marque", "fam": "givre", "name": "Proie figee", "desc": "Les monstres ralentis ou etourdis subissent +{v} % de degats. Les autres : -{c} %", "v": [0.25, 0.5, 0.75], "cost": 0.3, "cap": 1.5},
+   {"key": "gel", "fam": "givre", "name": "Gel profond", "desc": "Ralentissements 2x plus longs et {v} % plus forts. Luciole et Givre : degats -{c} %", "v": [0.1, 0.2, 0.3], "cost": 0.3, "g": ["luciole", "givre"], "cap": 0.5},
+   {"key": "eclats", "fam": "givre", "name": "Eclats de glace", "desc": "Un monstre ralenti qui meurt explose : ses voisins perdent {v} % de leurs PV max (1 fois par monstre)", "v": [0.12, 0.25, 0.38], "r": 70, "boss": 0.3, "cap": 0.45},
+   {"key": "lianes", "fam": "epine", "name": "Lianes", "desc": "Ronce : touche aussi les volants et portee +{v} %, mais elle frappe {c} % plus lentement", "v": [0.1, 0.2, 0.3], "cost": 0.25, "need": ["ronce"]},
+   {"key": "venin", "fam": "epine", "name": "Epines venimeuses", "desc": "Ronce et Herisson empoisonnent chaque monstre une fois : il perd {v} % de ses PV max en 3 s. Leurs degats directs : -{c} %", "v": [0.1, 0.2, 0.3], "cost": 0.15, "g": ["ronce", "herisson"], "need": ["ronce", "herisson"], "dur": 3, "boss": 0.3, "cap": 0.45},
+   {"key": "ecorce", "fam": "epine", "name": "Ecorce d'epines", "desc": "Quand un monstre frappe l'arbre, les monstres proches perdent {v} % de leurs PV max (1 fois par monstre)", "v": [0.12, 0.25, 0.38], "r": 110, "boss": 0.25, "cap": 0.45},
+   {"key": "colere", "fam": "esprit", "name": "Colere nourrie", "desc": "Chaque monstre tue avance la recharge de la Colere de {n} s, mais elle ne ralentit plus", "v": [0.35, 0.7, 1.0], "cap": 1.6},
+   {"key": "rempart", "fam": "esprit", "name": "Dernier rempart", "desc": "Arbre sous la moitie de ses PV : +{v} % de degats. Au-dessus : -{c} %", "v": [0.35, 0.7, 1.0], "cost": 0.2, "hp": 0.5},
+   {"key": "pacte", "fam": "esprit", "name": "Pacte de seve", "desc": "+{v} % de seve gagnee, mais PV max de l'arbre -{c} %", "v": [0.1, 0.2, 0.3], "cost": 0.3},
+   {"key": "canopee", "fam": "esprit", "name": "Canopee", "desc": "+{v} % de degats par type de gardien different pose", "v": [0.025, 0.05, 0.075]}
+  ]}
 }
