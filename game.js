@@ -3,8 +3,16 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let TSH=1,REPAIRED=0,NEWSV=154,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),MT=g.measureText.bind(g),LUM={},FC={},cf=()=>{const z=TSZ[OPT.tsz|0]||1;if(!OPT.font&&z===1)return;const f=g.font;if(f.indexOf('Pix')<0)return;const key=f+'|'+(OPT.font|0)+'|'+z;let r=FC[key];if(!r){const k=/([\d.]+)px/.exec(f),px=(k?+k[1]:12)*z;r=FC[key]=OPT.font?'600 '+Math.round(px*FONTK)+'px -apple-system,system-ui,"Segoe UI",Arial,sans-serif':px.toFixed(1)+'px Pix,monospace'}g.font=r};g.measureText=function(t){const f=g.font;cf();const v=MT(t);g.font=f;return v};g.fillText=function(t,x,y,m){const F0=g.font;cf();const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}const v=m!=null?FT(t,x,y,m):FT(t,x,y);g.font=F0;return v}}
-const BUILD=155,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=156,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],DEAD=[],GUARDS=[],WHT={},PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
+// Zoom de la carte (v1.56) : pincer, molette ou bouton Zoom ; centre sur l'arbre, 0.6 a 1.25, garde dans OPT.zoom
+const ZMIN=0.6,ZMAX=1.25;let ZM=Math.max(ZMIN,Math.min(ZMAX,+OPT.zoom||1));
+function zOn(){g.save();g.translate(CX,CY);g.scale(ZM,ZM);g.translate(-CX,-CY)}
+function zOff(){g.restore()}
+function zw(x,y){return{x:CX+(x-CX)/ZM,y:CY+(y-CY)/ZM}}
+function zSet(z,keep){z=Math.max(ZMIN,Math.min(ZMAX,z));if(Math.abs(z-1)<0.04)z=1;ZM=z;if(keep){OPT.zoom=ZM;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}}}
+function zStep(){zSet(ZM>1.02?0.7:ZM<0.98?1:1.25,1);sfx('ui')}
+function zOk(){return !!S&&!S.title&&!S.menu&&!S.over&&!S.away&&!S.news&&!S.gift&&!S.bi&&!ERR}
 function anim(im,t){return im&&im.f2&&(Math.floor(t)&1)?im.f2:im}
 function spark(x,y,c,n,sp,gr,z,life){if(PART.length>partCap()||!OPT.fx)return;if(busy())n=Math.ceil(n/2);for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.4+Math.random()*0.6);PART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:life*(0.6+Math.random()*0.4),c,gr,z})}}
 function burst(x,y,c,n){if(PART.length>partCap())return;if(busy())n=Math.ceil(n/2);for(let i=0;i<n;i++){const a=Math.random()*6.283,s=20+Math.random()*50;PART.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:0.5+Math.random()*0.3,c})}}
@@ -20,6 +28,7 @@ function favM(t){return t===favT()?1+B.favorite.dmg:1}
 function hpW(w,nl){return (nl?1:1+(B.worldEntry?B.worldEntry.hp*entF(w):0))*B.monsterBaseHp*Math.pow(B.monsterHpGrowth,w)*Math.pow(B.midHpGrowth||1,Math.max(0,Math.min(w,B.midTo||B.lateFrom||w)-(B.midFrom||w)))*(nl?1:Math.pow(B.lateHpGrowth||1,Math.max(0,w-(B.lateFrom||0))))}
 function achVal(a){const st=S.stats;return a.type=='kills'?st.kills:a.type=='wave'?S.best:a.type=='boss'?st.bosses:a.type=='stage'?st.maxStage:a.type=='rebirth'?st.rebirths:a.type=='transc'?st.transc:a.type=='time'?st.time/60:a.type=='bestiary'?Object.keys(S.seen||{}).length:a.type=='bossTypes'?Object.keys(S.seen||{}).filter(k=>B.monsters[k]&&B.monsters[k].boss&&S.seen[k]>0).length:a.type=='rtMax'?(B.ringTalents||[]).filter(t=>rtL(t.key)>=t.max).length:a.type=='relics'?(S.relics||[]).length:a.type=='evo'?Object.keys(S.evoSeen||{}).length:a.type=='gifts'?(S.gifts||0):a.type=='xps'?(st.xps||0):a.type=='deer'?(st.deer||0):a.type=='wx'?(st.wx||0):a.type=='charmLv'?Object.values(S.charms||{}).reduce((x,v)=>x+(v|0),0):(st[a.type]||0)}
 let TIP=null,TIPL=0;const TIPS=[
+ ['zoom',()=>S.tutDone&&S.wave>=3&&ZM===1,"Nouveau : pince la carte a deux doigts (ou touche le bouton Zoom) pour voir plus loin ou plus pres."],
  ['seeds',()=>S.seeds>0&&B.seedUpgrades.some(u=>S.seeds>=upCost(u)&&S.up[u.key]<u.max),'Tu as des graines ! Touche le cadre Graines en haut a droite pour acheter des ameliorations.'],
  ['grow',()=>B.growth&&S.wave>=4&&S.sap>=grCost(B.growth[0])*2,"Trop de seve ? Touche l'arbre : Croissance (degats, cadence, PV, portee) sans limite pour cette partie."],
  ['wrath',()=>wrathOk()&&!(S.wrathCd>0)&&S.mons.length>6,'Bouton en bas a gauche : Colere de la foret. Blesse et ralentit tous les monstres. Recharge en 45 s.'],
@@ -86,7 +95,8 @@ const ORN={},SNOW=[];function ornaments(bi,st){const k=bi+'_'+st;if(ORN[k])retur
  for(let n=0;n<400&&L.length<4+st*3;n++){const i=Math.floor(R()*im.width),j=Math.floor(R()*im.height*0.62);const a=D[(j*im.width+i)*4+3];if(a>200&&!L.some(o=>Math.abs(o.i-i)+Math.abs(o.j-j)<8))L.push({i,j,c:['#e04040','#f2d649','#8ccbf0','#f0a8c0'][L.length%4]})}L.w=im.width;L.h=im.height}return ORN[k]=L}
 function drawWinter(bi,st,T,dt){const L=ornaments(bi,st);L.forEach((o,n)=>{const x=Math.round(CX-L.w/2+o.i),y=Math.round(CY+11-L.h+o.j),on=Math.sin(T*3+n*1.7)>-0.3;g.fillStyle='#2b1d2a';g.fillRect(x-1,y-1,4,4);g.fillStyle=on?o.c:'#3a2a3a';g.fillRect(x,y,2,2);if(on){g.globalAlpha=0.3;g.fillStyle=o.c;g.fillRect(x-2,y-2,6,6);g.globalAlpha=1}});
  if(st>0&&L.w){const x=CX,y=CY+11-L.h-2;g.fillStyle='#2b1d2a';g.fillRect(x-4,y-3,8,7);g.fillStyle='#f2d649';g.fillRect(x-3,y-2,6,5);g.fillStyle='#fff6b0';g.fillRect(x-1,y-4,2,9);g.fillRect(x-5,y,10,1)}
- if(bi===2)return;if(SNOW.length<35)for(let i=SNOW.length;i<35;i++)SNOW.push({x:Math.random()*W,y:Math.random()*H,v:14+Math.random()*16,ph:Math.random()*6.283});
+}
+function drawSnow(bi,T,dt){if(bi===2)return;if(SNOW.length<35)for(let i=SNOW.length;i<35;i++)SNOW.push({x:Math.random()*W,y:Math.random()*H,v:14+Math.random()*16,ph:Math.random()*6.283});
  g.fillStyle='#ffffff';SNOW.forEach(f=>{f.y+=f.v*dt;f.x+=Math.sin(T+f.ph)*8*dt;if(f.y>H)f.y=-3;if(f.x<0)f.x=W;if(f.x>W)f.x=0;g.globalAlpha=0.75;g.fillRect(f.x|0,f.y|0,f.v>24?3:2,f.v>24?3:2)});g.globalAlpha=1}
 function hat(x,y){x=Math.round(x);y=Math.round(y);g.fillStyle='#2b1d2a';g.fillRect(x-6,y-2,12,4);g.fillRect(x-4,y-7,8,6);g.fillRect(x+2,y-10,6,4);g.fillStyle='#c0504a';g.fillRect(x-3,y-6,6,5);g.fillRect(x+3,y-9,3,3);g.fillStyle='#f4ecd8';g.fillRect(x-5,y-1,10,2);g.fillRect(x+5,y-9,2,2)}
 function dmod(f){const d=daily();return d?(B.daily.mods[d.mod][f]||1):1}

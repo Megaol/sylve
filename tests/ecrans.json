@@ -5,14 +5,14 @@
  "detail": [
   {
    "ecran": "jeu",
-   "textes": 14,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "erreur": null
   },
   {
    "ecran": "objectifs",
-   "textes": 23,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "erreur": null
