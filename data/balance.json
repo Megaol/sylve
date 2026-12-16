@@ -628,7 +628,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.8,
- "build": 157,
+ "build": 158,
  "biomes": [
   {
    "name": "Foret",
@@ -1290,7 +1290,8 @@
  "endurance": {"from": 25, "per": 0.02, "max": 2},
  "chest": {"minBest": 25, "frac": 0.25, "min": 1, "charmP": 0.2},
  "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.15, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]},
- "boons": {"every": 5, "first": 5, "max": 5, "ranks": 3, "portalPer": 10, "portalMax": 3, "autoWait": 45, "lock": 0.7, "reson": 0.5, "slowMin": 0.22, "pctMax": 0.6,
+ "rearr": {"refund": 0.6, "settle": 1.5},
+ "boons": {"every": 5, "first": 5, "max": 5, "ranks": 3, "portalPer": 10, "portalMax": 3, "autoWait": 45, "lock": 0.7, "reson": 0.5, "slowMin": 0.22, "pctMax": 0.6, "rerolls": 2,
   "fams": {"chasse": {"name": "Chasse", "color": "#e8c070"}, "epine": {"name": "Epines", "color": "#c080e0"}, "givre": {"name": "Givre", "color": "#9fdcff"}, "esprit": {"name": "Esprit", "color": "#f0a0d0"}},
   "generic": {"key": "bourgeon", "name": "Bourgeon", "desc": "+{v} % de degats pour tous les gardiens (se cumule)", "v": 0.05},
   "list": [

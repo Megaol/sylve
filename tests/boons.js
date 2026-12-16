@@ -1,10 +1,10 @@
 // Test des benedictions : node tests/boons.js [parties par robot, defaut 96]
-// Les choix doivent compter : un robot "coherent" (tests/bnbot.js : suit une famille, evite ce qui dessert son equipe)
+// Les choix doivent compter : un robot "coherent" (tests/bnbot.js : suit une famille, evite ce qui dessert son equipe, relance, remplace ses gardiens)
 // doit aller plus loin qu'un robot qui choisit au hasard. Objectif de l'audit du 16/12 : +15 % de vague atteinte.
 // Echec si l'ecart passe sous SEUIL (les choix ne comptent plus) ou si une partie s'emballe (effet sans limite).
 // Rapport : tests/benedictions.json
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..');
-const K=+(process.argv[2]||96),SEUIL=1.05,OBJECTIF=1.15,EMBALLEMENT=45;
+const K=+(process.argv[2]||96),SEUIL=1.10,OBJECTIF=1.15,EMBALLEMENT=45;
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'text/html'});r.end(d)})}).listen(0);
 // Profils de joueur : reference (record 50) et avance (record 80)
 const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
@@ -15,7 +15,8 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
    S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,gift:null,best:prof.best,rings:prof.rings,auto:0,seeds:0});B.seedUpgrades.forEach(u=>S.up[u.key]=Math.min(u.max,prof.up));S=fresh(S);S.title=false;S.tips={all:1};
    const act=()=>{
     // benedictions : aucune, au hasard, ou robot coherent
-    if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else bnTake(pol==='hasard'?o[Math.floor(Math.random()*o.length)]:bnBot(o))}
+    if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else if(pol==='hasard')bnTake(o[Math.floor(Math.random()*o.length)]);else bnPick()}
+    if(pol==='coherent')bnPivot();
     // pose : types varies, ou plan de la famille suivie pour le robot coherent
     const n=B.stages[stage()].slots,plan=pol==='coherent'?bnPlan():null;
     for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const ok=keys.filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost);if(!ok.length)break;const used=S.guards.map(g=>g.type),w=plan&&plan.slots[i];

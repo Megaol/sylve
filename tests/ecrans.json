@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 39,
+ "ecrans": 42,
  "erreursPage": [],
  "detail": [
   {
@@ -209,6 +209,27 @@
   {
    "ecran": "benediction-liste",
    "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "deplacer",
+   "textes": 24,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "retirer-zone",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "retirer-confirmer",
+   "textes": 5,
    "hors": [],
    "chevauche": [],
    "erreur": null
