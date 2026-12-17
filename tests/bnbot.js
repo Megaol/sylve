@@ -53,3 +53,6 @@ window.cfAvg=function(o){const hp=S.hp/S.maxhp,kd=hp>0.7?'pari':hp<0.5?'prudent'
 window.mnAvoid=function(k){return !!(window.MNBOT&&B.threats&&(mnBad(k)||(mnSoon()&&mnBad(k,1))))};
 window.mnPivot=function(tous){if(!window.MNBOT||!B.threats||!B.rearr||S.mons.length)return false;const u=S.guards.filter(q=>mnAvoid(q.type)&&(tous||q.evo==null)).sort((a,b)=>a.lv-b.lv)[0];if(!u)return false;
  if(!Object.keys(B.guardians).some(k=>!glk(B.guardians[k])&&!mnAvoid(k)&&S.sap+rrRefund(u)>=B.guardians[k].cost))return false;S.rm={slot:u.slot};rrRemove();S.pick=null;return true};
+// Robot explorateur (tests/boons.js) : chaque dalle recoit un type tire au hasard parmi tous les types debloques (doublons permis),
+// pour faire jouer les equipes que les autres robots ne posent jamais et trouver celles qui s'emballent
+window.exPose=function(i){const P=S._ex=S._ex||{},all=Object.keys(B.guardians).filter(k=>!glk(B.guardians[k])&&!mnAvoid(k));if(!all.length)return null;if(!P[i]||!all.includes(P[i]))P[i]=all[Math.floor(Math.random()*all.length)];return S.sap>=B.guardians[P[i]].cost?P[i]:null};
