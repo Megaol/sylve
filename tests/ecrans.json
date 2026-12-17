@@ -12,7 +12,7 @@
   },
   {
    "ecran": "objectifs",
-   "textes": 24,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -313,28 +313,28 @@
   },
   {
    "ecran": "menace-en-jeu",
-   "textes": 35,
+   "textes": 28,
    "hors": [],
    "chevauche": [],
    "erreur": null
   },
   {
    "ecran": "menace-annonce",
-   "textes": 37,
+   "textes": 30,
    "hors": [],
    "chevauche": [],
    "erreur": null
   },
   {
    "ecran": "menace-fiche",
-   "textes": 40,
+   "textes": 33,
    "hors": [],
    "chevauche": [],
    "erreur": null
   },
   {
    "ecran": "menace-fiche-annonce",
-   "textes": 41,
+   "textes": 34,
    "hors": [],
    "chevauche": [
     "Monde suivant : Cuirasses gene Abeille,  / Degats 543   cadence 0.8/s"
@@ -343,7 +343,7 @@
   },
   {
    "ecran": "menace-retirer",
-   "textes": 38,
+   "textes": 31,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -357,7 +357,7 @@
   },
   {
    "ecran": "menace-lianes",
-   "textes": 26,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -371,7 +371,7 @@
   },
   {
    "ecran": "menace-annonce-hiver",
-   "textes": 31,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -385,7 +385,7 @@
   },
   {
    "ecran": "menace-monde-long",
-   "textes": 24,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "erreur": null
