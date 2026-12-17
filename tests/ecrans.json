@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 73,
+ "ecrans": 76,
  "erreursPage": [],
  "detail": [
   {
@@ -566,6 +566,30 @@
   {
    "ecran": "fin-de-partie",
    "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan",
+   "textes": 32,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan-message",
+   "textes": 33,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "menu-nouveau-monde",
+   "textes": 32,
    "hors": [],
    "chevauche": [],
    "resserre": [],
