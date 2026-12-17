@@ -8,8 +8,8 @@
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..');
 const K=+(process.argv[2]||96),SEUIL=1.10,OBJECTIF=1.15,EMBALLEMENT=45;
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'text/html'});r.end(d)})}).listen(0);
-// Profils de joueur : reference (record 50) et avance (record 80)
-const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
+// Profils de joueur : reference (record 50), avance (record 80) et tres avance (record 135 : c'est la que les equipes de soin et de ralentissement s'emballaient)
+const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6},tres_avance:{best:135,up:30,rings:60}};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);await p.addScriptTag({path:path.join(__dirname,'bnbot.js')});
  const run=(pol,prof,n)=>p.evaluate(({pol,prof,n})=>{window.NODAILY=true;window.BNWAIT=0;OPT.fx=0;OPT.nums=0;window.MNBOT=pol==='coherent'||pol==='explore';if(pol==='explore')Object.values(B.guardians).forEach(G=>{if(G.rings)G.rings=Math.min(G.rings,prof.rings)});const res=[],keys=Object.keys(B.guardians),bad=[];
@@ -39,15 +39,15 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
   return {moyenne:+(ws.reduce((a,b)=>a+b,0)/ws.length).toFixed(1),mediane:ws[ws.length>>1],min:ws[0],max:ws[ws.length-1],
    par_famille:Object.fromEntries(Object.entries(fam).map(([k,v])=>[k,(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)+' ('+v.length+')'])),meilleure:JSON.stringify(res.slice().sort((a,b)=>b.w-a.w)[0].bn),meilleure_equipe:res.slice().sort((a,b)=>b.w-a.w)[0].eq,valeurs_invalides:bad,ERR}},{pol,prof,n});
  const out={},fails=[];
- for(const [nom,prof] of Object.entries(PROFILS)){const n=nom==='reference'?K:Math.max(8,K>>1);
+ for(const [nom,prof] of Object.entries(PROFILS)){const n=nom==='reference'?K:Math.max(8,nom==='avance'?K>>1:K>>2);
   const rien=await run(null,prof,Math.max(8,n>>1)),hasard=await run('hasard',prof,n),coherent=await run('coherent',prof,n),ecart=+(coherent.moyenne/hasard.moyenne).toFixed(3);
   out[nom]={profil:prof,parties:n,sans_benediction:rien,hasard,coherent,ecart_coherent_sur_hasard:ecart,objectif:OBJECTIF,objectif_atteint:ecart>=OBJECTIF};
-  console.log(nom.padEnd(10),'sans',rien.moyenne,'| hasard',hasard.moyenne,'| coherent',coherent.moyenne,'| ecart x'+ecart,ecart>=OBJECTIF?'(objectif atteint)':'(objectif x'+OBJECTIF+' pas atteint)');
+  console.log(nom.padEnd(11),'sans',rien.moyenne,'(max '+rien.max+') | hasard',hasard.moyenne,'| coherent',coherent.moyenne,'(max '+coherent.max+') | ecart x'+ecart,ecart>=OBJECTIF?'(objectif atteint)':'(objectif x'+OBJECTIF+' pas atteint)');
   for(const r of [rien,hasard,coherent]){if(r.ERR)fails.push('erreur du jeu : '+r.ERR);if(r.valeurs_invalides.length)fails.push('valeurs invalides : '+r.valeurs_invalides.join(','))}
   if(nom==='reference'&&ecart<SEUIL)fails.push('les choix ne comptent plus : coherent / hasard = x'+ecart+' (seuil x'+SEUIL+')');
   const robots=[['hasard',hasard],['coherent',coherent]];
-  // robot explorateur (profil avance seulement) : equipes tirees au hasard parmi tous les types, pour trouver une equipe qui s'emballe
-  if(nom==='avance'){const explo=await run('explore',prof,n);out[nom].explorateur=explo;robots.push(['explorateur',explo]);console.log(nom.padEnd(10),'explorateur',explo.moyenne,'max',explo.max,'('+explo.meilleure_equipe+')');if(explo.ERR)fails.push('erreur du jeu : '+explo.ERR);if(explo.valeurs_invalides.length)fails.push('valeurs invalides : '+explo.valeurs_invalides.join(','))}
+  // robot explorateur (profils avance et tres avance) : equipes tirees au hasard parmi tous les types, pour trouver une equipe qui s'emballe
+  if(nom!=='reference'){const explo=await run('explore',prof,n);out[nom].explorateur=explo;robots.push(['explorateur',explo]);console.log(nom.padEnd(11),'explorateur',explo.moyenne,'max',explo.max,'('+explo.meilleure_equipe+')');if(explo.ERR)fails.push('erreur du jeu : '+explo.ERR);if(explo.valeurs_invalides.length)fails.push('valeurs invalides : '+explo.valeurs_invalides.join(','))}
   for(const [q,r] of robots)if(r.max>rien.max+EMBALLEMENT)fails.push('emballement ('+nom+', '+q+') : vague '+r.max+' contre '+rien.max+' sans benediction, avec '+r.meilleure+(r.meilleure_equipe?' et '+r.meilleure_equipe:''))}
  await b.close();srv.close();if(errs.length)fails.push('erreurs de page : '+errs.join(' | '));
  const rep={date:new Date().toISOString(),resultat:fails.length?'ECHEC':'OK',echecs:fails,detail:out};fs.writeFileSync(path.join(__dirname,'benedictions.json'),JSON.stringify(rep,null,1));
