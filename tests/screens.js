@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`INFO=null;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`INFO=null;TIP=null;NUM.length=0;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
