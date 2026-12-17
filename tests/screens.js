@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`INFO=null;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`INFO=null;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;LORE=null;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
@@ -70,6 +70,7 @@ const SC=[
  ['menace-monde-long','S.wave=152;S.var="brouillard";S.wx="etoiles";S.mn="cuirasses";S.mnN="volants";S.mnNb=8'],
  ['carrefour-menace','S.wave=49;S.mn="vifs";S.mnN="volants";S.mnNb=3;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","brouillard","defile"],sel:2,t:5,a:5,s:5,bi:3,fa:120}'],
  ['aide','DRG=null;S.menu=true;S.view="codex";S.cdx=null'],
+ ['aide-bases','S.menu=true;S.view="codex";S.cdx=0'],
  ['aide-menaces','S.menu=true;S.view="codex";S.cdx=25'],
  ['aide-croissance','S.menu=true;S.view="codex";S.cdx=2'],
  ['aide-carrefour','S.menu=true;S.view="codex";S.cdx=18'],
@@ -79,6 +80,9 @@ const SC=[
  ['charmes','S.menu=true;S.view="charm"'],
  ['nouveautes','S.news=1'],
  ['fin-de-partie','S.over=true;S.menu=true;S.view=null'],
+ ['bilan','S.over=true;S.menu=true;S.view="run";S.gained=37;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2,meute:1,brume:3,marque:2}'],
+ ['bilan-message','S.over=true;S.menu=true;S.view="run";S.gained=37;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2,meute:1,brume:3,marque:2};TOAST.s="Succes : Chasseur de boss (+4 graines)";TOAST.until=performance.now()+60000;LORE={s:"Le froid mord les racines. L arbre doit tenir.",t:6}'],
+ ['menu-nouveau-monde','S.menu=true;S.view=null;S.mtab=0;LORE={s:"Le froid mord les racines. L arbre doit tenir.",t:6}'],
  ['texte-grand','OPT.tsz=1;S.menu=true;S.view=null;S.mtab=0'],
  ['texte-classique','OPT.font=1;OPT.tsz=0;S.menu=true;S.view="opt"'],
 ];

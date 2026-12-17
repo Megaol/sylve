@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 72,
+ "ecrans": 76,
  "erreursPage": [],
  "detail": [
   {
@@ -413,11 +413,9 @@
   },
   {
    "ecran": "menace-fiche-annonce",
-   "textes": 34,
+   "textes": 33,
    "hors": [],
-   "chevauche": [
-    "Monde suivant : Cuirasses gene Abeille,  / Degats 543   cadence 0.8/s"
-   ],
+   "chevauche": [],
    "resserre": [],
    "erreur": null
   },
@@ -494,6 +492,14 @@
    "erreur": null
   },
   {
+   "ecran": "aide-bases",
+   "textes": 18,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "aide-menaces",
    "textes": 25,
    "hors": [],
@@ -560,6 +566,30 @@
   {
    "ecran": "fin-de-partie",
    "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan",
+   "textes": 32,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan-message",
+   "textes": 33,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "menu-nouveau-monde",
+   "textes": 32,
    "hors": [],
    "chevauche": [],
    "resserre": [],
