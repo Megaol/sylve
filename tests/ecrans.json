@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 62,
+ "ecrans": 67,
  "erreursPage": [],
  "detail": [
   {
@@ -326,6 +326,43 @@
    "erreur": null
   },
   {
+   "ecran": "menace-fiche-annonce",
+   "textes": 34,
+   "hors": [],
+   "chevauche": [
+    "Monde suivant : Cuirasses gene Abeille,  / Degats 543   cadence 0.8/s"
+   ],
+   "erreur": null
+  },
+  {
+   "ecran": "menace-retirer",
+   "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "menace-retirer-confirmer",
+   "textes": 5,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "menace-lianes",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "carrefour-menace-lianes",
+   "textes": 21,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "menace-pose",
    "textes": 39,
    "hors": [],
@@ -355,7 +392,7 @@
   },
   {
    "ecran": "aide-menaces",
-   "textes": 22,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "erreur": null
