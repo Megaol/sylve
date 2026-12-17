@@ -373,7 +373,7 @@
  "midTo": 30,
  "lateFrom": 40,
  "lateHpGrowth": 1.035,
- "dmgPerWave": 0.03, "healLock": 4,
+ "dmgPerWave": 0.03, "healLock": 4, "healWave": 0.2,
  "perWave": 4,
  "waveDelay": 6,
  "seedUpgrades": [
@@ -628,7 +628,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.75,
- "build": 163,
+ "build": 164,
  "biomes": [
   {
    "name": "Foret",
