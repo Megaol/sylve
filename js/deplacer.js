@@ -1,7 +1,7 @@
 // Sylve - Deplacer / retirer un gardien (v1.58, chantier profondeur etape 2) : glisser un gardien vers une autre dalle, ou vers "Retirer" en bas.
 // Donnees : B.rearr {refund, settle}. Etat : DRG (glisser en cours, non sauvegarde), S.rm {slot} (confirmation de retrait)
 let DRG=null;
-function rrOk(){return !!(B.rearr&&S&&S.tutDone&&!S.title&&!S.over&&!S.menu&&!S.away&&!S.news&&!S.gift&&!S.bnP&&!S.bnS&&!S.rm&&S.evo==null&&!S.grow&&S.pick===null)}
+function rrOk(){return !!(B.rearr&&S&&S.tutDone&&!S.title&&!S.over&&!S.menu&&!S.away&&!S.news&&!S.gift&&!S.bnP&&!S.cfP&&!S.bnS&&!S.rm&&S.evo==null&&!S.grow&&S.pick===null)}
 // Seve depensee pour un gardien (pose + niveaux payes + evolution), et part rendue au retrait
 function guSpent(u){let s=B.guardians[u.type].cost;for(let l=1+rtL('racines');l<u.lv;l++)s+=guCost({lv:l});if(u.evo!=null)s+=evoCost();return s}
 function rrRefund(u){return Math.floor(guSpent(u)*B.rearr.refund)}

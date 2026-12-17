@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 45,
+ "ecrans": 54,
  "erreursPage": [],
  "detail": [
   {
@@ -249,8 +249,71 @@
    "erreur": null
   },
   {
+   "ecran": "carrefour",
+   "textes": 21,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "carrefour-choix",
+   "textes": 21,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "carrefour-3",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "carrefour-4",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "carrefour-5",
+   "textes": 18,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "chemin-en-jeu",
+   "textes": 16,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "chemin-en-jeu-2",
+   "textes": 16,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "chemin-en-jeu-3",
+   "textes": 16,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "aide",
    "textes": 28,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "aide-carrefour",
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "erreur": null
