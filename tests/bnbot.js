@@ -29,3 +29,18 @@ window.bnMissing=function(){const plan=bnPlan();if(!plan)return null;const n=B.s
 window.bnPose=function(usePlan){const ok=Object.keys(B.guardians).filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost),used=S.guards.map(g=>g.type),M=usePlan?bnMissing():null,w=M&&M.miss[0];if(w)return ok.includes(w)?w:null;return ok.find(k=>!used.includes(k))||ok[ok.length-1]||null};
 // Pivot : entre deux vagues, retire un gardien peu avance qui n'est plus dans le plan (la pose suivante met le type manquant)
 window.bnPivot=function(){const M=bnMissing();if(!M||!M.miss.length||!M.extra.length||!B.rearr||S.mons.length)return false;const w=M.miss[0],u=S.guards.filter(q=>M.extra.includes(q.type)&&q.evo==null&&q.lv<=5).sort((a,b)=>a.lv-b.lv)[0];if(!u||S.sap+rrRefund(u)<B.guardians[w].cost)return false;S.rm={slot:u.slot};rrRemove();S.pick=null;return true};
+// Carrefour (v1.60) : le robot lit les panneaux. Un pari (plus dur, plus riche) se prend tot dans la partie, un chemin prudent
+// (plus sur, plus pauvre) quand on approche de son record ; le reste depend de l'equipe et de l'etat de l'arbre. Sentier = 0, note < 0 = a eviter
+window.cfScore=function(k){const v=cfT(k),types=S.guards.map(u=>u.type),nb=t=>types.filter(x=>x===t).length,hp=S.hp/S.maxhp,n=types.length||1,late=S.wave+1>=0.6*(S.best||0),prud=v.kind==='prudent';
+ if(v.safe)return 0;
+ if(prud)return late?(v.front?2.5:v.heal?(hp<0.8?2.2:1.5):2):v.heal&&hp<0.35?1:-1;
+ if(late)return -1;
+ if(v.rcap)return (nb('archer')+nb('chouette')*2)/n<=0.34?2:0.5;
+ if(v.hp&&v.sap)return 2;
+ if(v.boon)return 1.5;
+ if(v.speed)return nb('givre')+nb('luciole')+nb('saule')>=1?1.6:0.6;
+ if(v.elite)return 0.3;
+ return 0.2};
+window.cfBot=function(o){return o.map(k=>[cfScore(k)+Math.random()*0.2,k]).sort((a,b)=>b[0]-a[0])[0][1]};
+// Joueur moyen au carrefour : il regarde seulement son arbre (en forme = pari, blesse = prudent, entre les deux = Sentier)
+window.cfAvg=function(o){const hp=S.hp/S.maxhp,kd=hp>0.7?'pari':hp<0.5?'prudent':null;return o.find(k=>kd&&cfT(k).kind===kd)||o.find(k=>cfT(k).safe)||o[0]};

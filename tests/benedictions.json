@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16T22:47:05.034Z",
+ "date": "2026-12-17T00:02:37.646Z",
  "resultat": "OK",
  "echecs": [],
  "detail": {
@@ -11,48 +11,48 @@
    },
    "parties": 96,
    "sans_benediction": {
-    "moyenne": 31.4,
+    "moyenne": 31.5,
     "mediane": 31,
-    "min": 27,
-    "max": 43,
+    "min": 28,
+    "max": 41,
     "par_famille": {
-     "-": "31.4 (48)"
+     "-": "31.5 (48)"
     },
     "meilleure": "{}",
     "valeurs_invalides": [],
     "ERR": null
    },
    "hasard": {
-    "moyenne": 34.6,
+    "moyenne": 34.5,
     "mediane": 33,
-    "min": 25,
-    "max": 51,
+    "min": 26,
+    "max": 52,
     "par_famille": {
-     "chasse": "35.6 (14)",
-     "givre": "34.0 (40)",
-     "esprit": "36.3 (25)",
-     "epine": "32.4 (17)"
+     "epine": "32.5 (16)",
+     "esprit": "34.4 (38)",
+     "chasse": "37.7 (18)",
+     "givre": "33.5 (24)"
     },
-    "meilleure": "{\"elite\":2,\"canopee\":3,\"rempart\":2,\"venin\":3,\"colere\":1}",
+    "meilleure": "{\"gel\":3,\"ecorce\":2,\"percant\":3,\"brume\":1,\"marque\":3}",
     "valeurs_invalides": [],
     "ERR": null
    },
    "coherent": {
-    "moyenne": 42.1,
-    "mediane": 44,
-    "min": 31,
-    "max": 57,
+    "moyenne": 47,
+    "mediane": 49,
+    "min": 29,
+    "max": 56,
     "par_famille": {
-     "esprit": "42.8 (20)",
-     "givre": "42.6 (26)",
-     "epine": "38.9 (16)",
-     "chasse": "42.8 (34)"
+     "givre": "47.8 (26)",
+     "chasse": "46.4 (46)",
+     "esprit": "47.6 (14)",
+     "epine": "47.0 (10)"
     },
-    "meilleure": "{\"brume\":3,\"marque\":3,\"eclats\":3,\"gel\":3}",
+    "meilleure": "{\"brume\":3,\"eclats\":3,\"gel\":3,\"marque\":3}",
     "valeurs_invalides": [],
     "ERR": null
    },
-   "ecart_coherent_sur_hasard": 1.217,
+   "ecart_coherent_sur_hasard": 1.362,
    "objectif": 1.15,
    "objectif_atteint": true
   },
@@ -64,48 +64,48 @@
    },
    "parties": 48,
    "sans_benediction": {
-    "moyenne": 56.1,
-    "mediane": 57,
+    "moyenne": 55.5,
+    "mediane": 55,
     "min": 52,
-    "max": 63,
+    "max": 61,
     "par_famille": {
-     "-": "56.1 (24)"
+     "-": "55.5 (24)"
     },
     "meilleure": "{}",
     "valeurs_invalides": [],
     "ERR": null
    },
    "hasard": {
-    "moyenne": 61.8,
-    "mediane": 62,
+    "moyenne": 62.3,
+    "mediane": 63,
     "min": 52,
-    "max": 73,
+    "max": 75,
     "par_famille": {
-     "givre": "64.3 (14)",
-     "chasse": "61.1 (12)",
-     "esprit": "61.0 (15)",
-     "epine": "59.4 (7)"
+     "givre": "64.0 (15)",
+     "esprit": "61.6 (15)",
+     "chasse": "61.8 (13)",
+     "epine": "60.0 (5)"
     },
-    "meilleure": "{\"gel\":3,\"percant\":3,\"eclats\":3,\"marque\":1,\"brume\":1,\"bourgeon\":4}",
+    "meilleure": "{\"gel\":3,\"marque\":3,\"lianes\":3,\"brume\":3,\"canopee\":3,\"bourgeon\":1}",
     "valeurs_invalides": [],
     "ERR": null
    },
    "coherent": {
-    "moyenne": 69.2,
+    "moyenne": 69.5,
     "mediane": 69,
-    "min": 59,
-    "max": 78,
+    "min": 61,
+    "max": 81,
     "par_famille": {
-     "chasse": "66.3 (15)",
-     "givre": "73.5 (17)",
-     "esprit": "69.8 (10)",
-     "epine": "63.2 (6)"
+     "chasse": "66.9 (19)",
+     "epine": "66.8 (9)",
+     "givre": "74.4 (11)",
+     "esprit": "71.6 (9)"
     },
-    "meilleure": "{\"brume\":3,\"eclats\":3,\"marque\":3,\"gel\":3,\"canopee\":3,\"bourgeon\":1}",
+    "meilleure": "{\"gel\":3,\"brume\":3,\"marque\":3,\"eclats\":3,\"canopee\":3,\"bourgeon\":2}",
     "valeurs_invalides": [],
     "ERR": null
    },
-   "ecart_coherent_sur_hasard": 1.12,
+   "ecart_coherent_sur_hasard": 1.116,
    "objectif": 1.15,
    "objectif_atteint": false
   }

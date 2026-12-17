@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`S.bnQ=0;S.bnP=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
@@ -43,7 +43,16 @@ const SC=[
  ['retirer-confirmer','DRG=null;S.guards=[{slot:0,type:"archer",lv:12,evo:0,cd:0},{slot:2,type:"ronce",lv:3,cd:0}];S.rm={slot:0}'],
  ['assaut','S.wave=64;S.frB=frBk(64);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"ronce",lv:3,cd:0}]'],
  ['assaut-tenaille','S.wave=62;S.frB=frBk(62);S.fr={k:"tenaille",a:60};S.frN=null;S.frNb=S.frB+1'],
+ ['carrefour','S.wave=29;S.cfH={1:"brouillard"};S.cfP={o:["sentier","autel","defile"],sel:-1,t:5,a:5,s:5,bi:2,fa:300}'],
+ ['carrefour-choix','S.auto=1;S.wave=49;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","nuit","source"],sel:1,t:5,a:5,s:5,bi:3,fa:0}'],
+ ['carrefour-3','S.auto=0;S.wave=74;S.cfH={1:"autel",2:"defile",3:"nuit"};S.cfP={o:["sentier","brouillard","clairiere"],sel:-1,t:5,a:5,s:5,bi:4,fa:0}'],
+ ['carrefour-4','S.wave=99;S.cfH={1:"autel",2:"defile",3:"nuit",4:"clairiere"};S.cfP={o:["sentier","taniere","defile"],sel:2,t:5,a:5,s:5,bi:5,fa:240}'],
+ ['carrefour-5','S.wave=149;S.cfH={1:"tempete",2:"source",3:"nuit",4:"clairiere",5:"taniere",6:"sentier"};S.cfP={o:["sentier","tempete","source"],sel:-1,t:5,a:5,s:5,bi:7,fa:0}'],
+ ['chemin-en-jeu','S.wave=52;S.var="taniere"'],
+ ['chemin-en-jeu-2','S.wave=152;S.var="brouillard";S.wx="etoiles"'],
+ ['chemin-en-jeu-3','S.wave=20;S.var="source";S.wx=null'],
  ['aide','DRG=null;S.menu=true;S.view="codex";S.cdx=null'],
+ ['aide-carrefour','S.menu=true;S.view="codex";S.cdx=18'],
  ['aide-assauts','S.menu=true;S.view="codex";S.cdx=24'],
  ['aide-objectifs','S.menu=true;S.view="codex";S.cdx=21'],
  ['aide-paliers','S.menu=true;S.view="codex";S.cdx=22'],

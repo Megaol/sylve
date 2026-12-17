@@ -16,6 +16,8 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
    const act=()=>{
     // benedictions : aucune, au hasard, ou robot coherent
     if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else if(pol==='hasard')bnTake(o[Math.floor(Math.random()*o.length)]);else bnPick()}
+    // carrefour : Sentier sans choix, au hasard, ou selon l'equipe pour le robot coherent
+    if(S.cfP){const o=S.cfP.o;cfTake(!pol?o[0]:pol==='hasard'?o[Math.floor(Math.random()*o.length)]:cfBot(o))}
     if(pol==='coherent')bnPivot();
     if(S.fr)frFace();
     // pose : types varies, ou plan de la famille suivie pour le robot coherent
