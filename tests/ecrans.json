@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 69,
+ "ecrans": 70,
  "erreursPage": [],
  "detail": [
   {
@@ -305,6 +305,13 @@
    "erreur": null
   },
   {
+   "ecran": "objectif-arbre",
+   "textes": 21,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "astuce-soins",
    "textes": 28,
    "hors": [],
@@ -406,7 +413,7 @@
   },
   {
    "ecran": "aide-menaces",
-   "textes": 24,
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "erreur": null

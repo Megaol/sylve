@@ -3,7 +3,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,C
 let TSH=1,REPAIRED=0,NEWSV=161,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),MT=g.measureText.bind(g),LUM={},FC={},cf=()=>{const z=TSZ[OPT.tsz|0]||1;if(!OPT.font&&z===1)return;const f=g.font;if(f.indexOf('Pix')<0)return;const key=f+'|'+(OPT.font|0)+'|'+z;let r=FC[key];if(!r){const k=/([\d.]+)px/.exec(f),px=(k?+k[1]:12)*z;r=FC[key]=OPT.font?'600 '+Math.round(px*FONTK)+'px -apple-system,system-ui,"Segoe UI",Arial,sans-serif':px.toFixed(1)+'px Pix,monospace'}g.font=r};g.measureText=function(t){const f=g.font;cf();const v=MT(t);g.font=f;return v};g.fillText=function(t,x,y,m){const F0=g.font;cf();const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}const v=m!=null?FT(t,x,y,m):FT(t,x,y);g.font=F0;return v}}
-const BUILD=165,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=166,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],DEAD=[],GUARDS=[],WHT={},PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,AMB=[],lastDraw=0;
 // Zoom de la carte (v1.56) : pincer, molette ou bouton Zoom ; centre sur l'arbre, 0.6 a 1.25, garde dans OPT.zoom
 const ZMIN=0.6,ZMAX=1.25;let ZM=Math.max(ZMIN,Math.min(ZMAX,+OPT.zoom||1));
@@ -52,7 +52,8 @@ let TIP=null,TIPL=0;const TIPS=[
  ['col',()=>S.stats.bosses>0,'Nouveau : la Collection (menu) liste monstres, formes evoluees et reliques.'],
  ['relic',()=>(S.relics||[]).length>0,'Relique trouvee ! Bonus permanent, voir menu > Collection.']];
 function checkTips(){if(TIP||!S.tutDone||S.over||S.menu)return;for(const [k,f,t] of TIPS){if(!S.tips[k]&&f()){S.tips[k]=1;TIP={s:t,t:0};sfx('up');return}}}
-function wrapT(s,n){const w=s.split(' '),L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);return L}
+function wrapW(s){return s.split(' ').reduce((a,x)=>{if(a.length&&/^[%:!?;][%:!?;,.)]*$/.test(x))a[a.length-1]+=' '+x;else a.push(x);return a},[])}
+function wrapT(s,n){const w=wrapW(s),L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);return L}
 function drawTip(dt){if(!TIP)return;if(S.pick!==null||S.grow||S.evo!=null)return;TIP.t+=dt;if(TIP.t>9){TIP=null;return}const L=wrapT(TIP.s,40),h=22+L.length*14,y=H-140-h,a=Math.min(1,TIP.t*4,(9-TIP.t)*2);g.globalAlpha=a;
  ppanel(12,y-2,336,h+4,'#221a2e');g.fillStyle='#f2d649';g.font='11px Pix,monospace';g.fillText('Astuce',24,y+14);g.fillStyle='#8a8a7a';g.textAlign='right';g.fillText('x',338,y+14);g.textAlign='left';
  g.fillStyle='#fff';g.font='11px Pix,monospace';L.forEach((l,i)=>g.fillText(l,24,y+30+i*14));g.globalAlpha=1}
