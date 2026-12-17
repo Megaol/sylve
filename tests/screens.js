@@ -51,6 +51,7 @@ const SC=[
  ['chemin-en-jeu','S.wave=52;S.var="taniere"'],
  ['chemin-en-jeu-2','S.wave=152;S.var="brouillard";S.wx="etoiles"'],
  ['chemin-en-jeu-3','S.wave=20;S.var="source";S.wx=null'],
+ ['objectif-arbre','S.wave=9;S.best=9;S.total=420;S.sap=34;S.guards=[{slot:0,type:"archer",lv:3,cd:0},{slot:1,type:"ronce",lv:2,cd:0},{slot:2,type:"fee",lv:1,cd:0}]'],
  ['astuce-soins','S.wave=40;S.hp=S.maxhp*0.4;S.guards=[{slot:0,type:"saule",lv:5,cd:0},{slot:1,type:"fee",lv:4,cd:0}];TIP={s:TIPS.find(t=>t[0]==="heal")[2],t:0};NUM.push({x:CX,y:CY-72,v:"soins epuises",c:"#ffd27a",t:0})'],
  ['menace-en-jeu','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],
  ['menace-annonce','S.wave=73;S.mn="volants";S.mnN="vifs";S.mnNb=4;S.frB=frBk(73);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],
