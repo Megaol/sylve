@@ -85,7 +85,7 @@ Hors file, a decider avec Corentin quand il aura joue : courbe des PV des monstr
 - [x] (v0.80) Ecran titre et ecran d'absence avec la nouvelle DA (bandeau Sylve, panneau bois, police pixel).
 - [x] (v0.81) Musique de boss : la musique change (tempo, percussions) tant qu'un boss est en vie.
 - [x] (v0.82) Options son : volumes separes musique / ambiance / bruitages (3 niveaux chacun).
-- [ ] Mettre a jour le jeu sur itch.io (zip) - a faire par Claude avec Corentin, pas la nuit.
+- [ ] Mettre a jour le jeu sur itch.io (page publique encore en v0.20) - pas la nuit. 18/12 : zip de la v1.69 pret (26 fichiers, 215 Ko, sans les ecrans de lancement iOS), controle dans un sous-dossier et dans un cadre d'une autre origine comme sur itch.io (aucun fichier manquant, aucune erreur, police, sauvegarde, 5 min de jeu). Les sauvegardes de la v0.20 (meme cle sylve2) se chargent dans la v1.69 : tests/saves/v020.json ajoute a tests/saves.js (records 56 et 154, 13 et 43 Anneaux, 3 cas OK). Reste l'envoi du zip sur la page (compte de Corentin : lui, ou Claude avec son Chrome ouvert), puis les textes de la page et un devlog a lui faire relire.
 - [x] v0.86 Morille (9e gardien, 3 Anneaux) : poison continu + % PV max, 2 evolutions, synergies Sous-bois/Brume.
 - [x] v0.87 Meteo aleatoire (vague 10+, 20% des vagues hors boss) : Pluie fine, Vent du nord, Lune rousse, Brume (effets + visuels + Aide).
 - [x] v0.88 Test des 8 gardiens a niveau egal (vagues 25-90) : la Morille ecrasait tout en fin de partie (poison en % PV max : 143k contre 5-18k) -> partie % PV max plafonnee aux degats du tir (poisonCap). Herisson dans la norme. Chouette la plus forte par gardien mais la plus chere.
