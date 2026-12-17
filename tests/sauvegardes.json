@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-17T02:57:15.019Z",
+ "version": 165,
+ "cas": [
+  {
+   "sauvegarde": "v130 mid",
+   "record": 52,
+   "vague": 46,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 51,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v130 end",
+   "record": 55,
+   "vague": 51,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 52,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v130 absence",
+   "record": 52,
+   "vague": 46,
+   "accueil": "titre > retour > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 56,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v144 mid",
+   "record": 55,
+   "vague": 46,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 2,
+   "vague_max": 52,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v144 end",
+   "record": 55,
+   "vague": 44,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 56,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v144 absence",
+   "record": 55,
+   "vague": 46,
+   "accueil": "titre > retour > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 2,
+   "vague_max": 53,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v155 mid",
+   "record": 75,
+   "vague": 49,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 2,
+   "vague_max": 75,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v155 end",
+   "record": 85,
+   "vague": 64,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 2,
+   "vague_max": 83,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v155 absence",
+   "record": 75,
+   "vague": 49,
+   "accueil": "titre > retour > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 2,
+   "vague_max": 81,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v165 mid",
+   "record": 64,
+   "vague": 45,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 5,
+   "vague_max": 47,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v165 end",
+   "record": 64,
+   "vague": 48,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 58,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v165 absence",
+   "record": 64,
+   "vague": 45,
+   "accueil": "titre > retour > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 4,
+   "vague_max": 58,
+   "resultat": "OK"
+  }
+ ],
+ "resultat": "OK"
+}
