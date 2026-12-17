@@ -1,6 +1,7 @@
 // Tests d'ecrans : node tests/screens.js [dossier_captures]
 // Ouvre chaque ecran, capture une image et repere les textes qui sortent de l'ecran (erreur)
-// ou qui se chevauchent (avertissement). Rapport : tests/ecrans.json
+// ou qui se chevauchent (avertissement). Chaque ecran est aussi dessine avec les options de texte « grand » et « classique + grand » :
+// un texte hors ecran y est une erreur, un texte resserre de plus de 15 % (txM dans game.js) un avertissement. Rapport : tests/ecrans.json
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..');
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
@@ -83,23 +84,26 @@ const SC=[
 ];
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);
- await p.evaluate(()=>{const f=g.fillText;window.__T=null;g.fillText=function(t,x,y,...a){if(window.__T&&String(t).trim()){const w=g.measureText(t).width,al=g.textAlign,x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,fs=parseFloat(g.font)||10;__T.push({t:String(t).slice(0,40),x0,x1:x0+w,y0:y-fs*0.75,y1:y})}return f.call(this,t,x,y,...a)};const fr=g.fillRect;g.fillRect=function(x,y,w,h){if(window.__T&&x<=0&&y<=0&&w>=W&&h>=H)__T.length=0;return fr.apply(this,arguments)};const pb=window.pbg;window.pbg=function(){if(window.__T)__T.length=0;return pb.apply(this,arguments)}});
+ await p.evaluate(()=>{const f=g.fillText;window.__T=null;g.fillText=function(t,x,y,...a){if(window.__T&&String(t).trim()){const w0=g.measureText(t).width,mw=a[0]!=null?a[0]:(typeof txM==='function'?txM(x):null),w=mw!=null?Math.min(w0,mw):w0,al=g.textAlign,x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,fs=parseFloat(g.font)||10;__T.push({t:String(t).slice(0,40),x0,x1:x0+w,y0:y-fs*0.75,y1:y,k:w0>0?w/w0:1})}return f.call(this,t,x,y,...a)};const fr=g.fillRect;g.fillRect=function(x,y,w,h){if(window.__T&&x<=0&&y<=0&&w>=W&&h>=H)__T.length=0;return fr.apply(this,arguments)};const pb=window.pbg;window.pbg=function(){if(window.__T)__T.length=0;return pb.apply(this,arguments)}});
  const rep=[];let bad=0;
- for(const [name,code] of SC){
-  await p.evaluate(`OPT.font=0;OPT.tsz=0;S=fresh(S);${BASE}S.over=false;S.menu=false;S.view=null;${code}`);await p.waitForTimeout(250);
+ // 3 passes : texte normal (captures, chevauchements), puis options « grand » et « classique + grand » (hors ecran = echec ; texte resserre de plus de 15 % = avertissement)
+ for(const [mode,ft,tz] of [['',0,0],['grand',0,1],['classique-grand',1,1]])for(const [name,code] of SC){
+  await p.evaluate(`OPT.font=${ft};OPT.tsz=${tz};S=fresh(S);${BASE}S.over=false;S.menu=false;S.view=null;${mode?code.replace(/OPT\.(font|tsz)=\d;?/g,''):code}`);await p.waitForTimeout(mode?60:250);
   const T=await p.evaluate(()=>{__T=[];draw();const r=__T;__T=null;return r});
   const out=T.filter(o=>o.x0<-1||o.x1>361||o.y0<-1||o.y1>641).map(o=>o.t);
-  const ov=[];for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],c=T[j];if(a.t===c.t&&Math.abs(a.x0-c.x0)<3&&Math.abs(a.y1-c.y1)<3)continue;// ombre/contour
+  const sq=[...new Set(T.filter(o=>o.k<0.85).map(o=>o.t+' x'+o.k.toFixed(2)))];
+  const ov=[];if(!mode)for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],c=T[j];if(a.t===c.t&&Math.abs(a.x0-c.x0)<3&&Math.abs(a.y1-c.y1)<3)continue;// ombre/contour
    const ix=Math.min(a.x1,c.x1)-Math.max(a.x0,c.x0),iy=Math.min(a.y1,c.y1)-Math.max(a.y0,c.y0);if(ix>2&&iy>3)ov.push(a.t+' / '+c.t)}
-  const err=await p.evaluate(()=>ERR);
-  await p.screenshot({path:path.join(OUT,name+'.png')});
-  if(out.length||err)bad++;rep.push({ecran:name,textes:T.length,hors:out,chevauche:[...new Set(ov)].slice(0,8),erreur:err||null});
-  console.log((out.length||err?'KO ':ov.length?'!  ':'ok ')+name+(out.length?' hors: '+out.join(' | '):'')+(ov.length?' chevauche: '+ov.length:'')+(err?' ERR '+err:''))}
+  const err=await p.evaluate(()=>ERR),nm=(mode?mode+'/':'')+name;
+  if(!mode)await p.screenshot({path:path.join(OUT,name+'.png')});else if(out.length||sq.length){fs.mkdirSync(path.join(OUT,mode),{recursive:true});await p.screenshot({path:path.join(OUT,mode,name+'.png')})}
+  if(out.length||err)bad++;if(!mode||out.length||sq.length||err)rep.push({ecran:nm,textes:T.length,hors:out,chevauche:[...new Set(ov)].slice(0,8),resserre:sq,erreur:err||null});
+  if(!mode||out.length||sq.length||err)console.log((out.length||err?'KO ':ov.length||sq.length?'!  ':'ok ')+nm+(out.length?' hors: '+out.join(' | '):'')+(ov.length?' chevauche: '+ov.length:'')+(sq.length?' resserre: '+sq.join(' | '):'')+(err?' ERR '+err:''))}
+ await p.evaluate('OPT.font=0;OPT.tsz=0');
  // Vrais touchers : poser un gardien (apercu puis confirmation, puis sans apercu)
  const taps={};for(const conf of [1,0]){await p.evaluate(`OPT.conf=${conf};S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,sap:200,over:false,menu:false})`);await p.waitForTimeout(100);
   const P=await p.evaluate(()=>({s:slotPos(0),b:btn(0)}));const c=async(x,y)=>{await p.mouse.click(x,y);await p.waitForTimeout(120)};
   await c(P.s.x,P.s.y);await c(P.b.x+P.b.w/2,P.b.y+P.b.h/2);if(conf)await c(P.b.x+P.b.w/2,P.b.y+P.b.h/2);
   const n=await p.evaluate(()=>S.guards.length);taps['pose_apercu_'+(conf?'oui':'non')]=n;if(n!==1){bad++;console.log('KO toucher : gardien non pose (apercu '+(conf?'oui':'non')+')')}}
  await p.evaluate('OPT.conf=1');rep.push({touchers:taps});
- const res={resultat:bad||errs.length?'ECHEC':'OK',ecrans:rep.length,erreursPage:errs,detail:rep};
+ const res={resultat:bad||errs.length?'ECHEC':'OK',ecrans:SC.length,erreursPage:errs,detail:rep};
  fs.writeFileSync(path.join(__dirname,'ecrans.json'),JSON.stringify(res,null,1));console.log('resultat',res.resultat,'captures',OUT);await b.close();srv.close();process.exit(bad?1:0)})();

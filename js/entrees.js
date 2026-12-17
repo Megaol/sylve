@@ -14,7 +14,7 @@ function tap(e){
  if(!S.over&&!S.menu&&y>606&&x>286){toggleSound();return}
  if(!S.over&&!S.menu&&y>606&&x>172&&x<=230){toggleMusic();return}
  if(!S.over&&!S.menu&&y>606&&x>232&&x<=286){S.speed=S.speed==2?1:2;return}
- if(!S.over&&!S.menu&&S.tutDone&&!S.view&&!S.qOpen&&x>294&&y>64&&y<92){zStep();return}
+ if(!S.over&&!S.menu&&S.tutDone&&!S.view&&!S.qOpen&&x>286&&y>64&&y<92){zStep();return}
  if(!S.over&&!S.menu&&S.tutDone&&!S.view&&B.boons&&bnHudHit(x,y)){S.bnS=1;S.pick=null;sfx('ui');return}
  if(S.view==='herb'){tapHerb(x,y);return}if(S.view==='sanct'){tapSanct(x,y);return}if(S.view==='forest'){tapForest(x,y);return}if(S.view==='chal'){tapChal(x,y);return}
  if(S.view==='xp'){tapXp(x,y);return}
@@ -83,7 +83,7 @@ function drawInfo(){if(!INFO)return;const r=INFO.h.m&&INFO.h.m.hp<=0?null:infoOf
 let PTS={},PIN=null;
 cv.addEventListener('pointerdown',e=>{if(e.isPrimary)PTS={};PTS[e.pointerId]={x:e.clientX,y:e.clientY};const ids=Object.keys(PTS);
  if(ids.length>1){if(LP){clearTimeout(LP.to);LP=null}INFO=null;DRG=null;if(ids.length===2&&zOk()){const a=PTS[ids[0]],b=PTS[ids[1]];PIN={d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),z:ZM}}return}
- const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;INFO=null;const fld=y>66&&y<604&&!(x>294&&y<92)&&!(y<108&&bnHudHit(x,y)),q=zw(x,y),h=fld?fieldHit(q.x,q.y):null;if(h){LP={e:{clientX:e.clientX,clientY:e.clientY},h,t:performance.now(),done:0,sx:x,sy:y};LP.to=setTimeout(()=>{if(LP){LP.done=1;INFO={h:LP.h};sfx('ui')}},420);if(h.m){clearTimeout(LP.to);LP.done=1;INFO={h};auInit()}return}
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;INFO=null;const fld=y>66&&y<604&&!(x>286&&y<92)&&!(y<108&&bnHudHit(x,y)),q=zw(x,y),h=fld?fieldHit(q.x,q.y):null;if(h){LP={e:{clientX:e.clientX,clientY:e.clientY},h,t:performance.now(),done:0,sx:x,sy:y};LP.to=setTimeout(()=>{if(LP){LP.done=1;INFO={h:LP.h};sfx('ui')}},420);if(h.m){clearTimeout(LP.to);LP.done=1;INFO={h};auInit()}return}
  if(fld&&e.pointerType==='touch'&&zOk()){LP={e:{clientX:e.clientX,clientY:e.clientY},h:null,t:performance.now(),done:0,to:0};return}tap(e)});
 cv.addEventListener('pointermove',e=>{if(!PTS[e.pointerId])return;if(PIN){PTS[e.pointerId]={x:e.clientX,y:e.clientY};const k=Object.keys(PTS);if(k.length<2)return;const a=PTS[k[0]],b=PTS[k[1]];zSet(PIN.z*Math.hypot(a.x-b.x,a.y-b.y)/PIN.d);return}
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(DRG){DRG.x=x;DRG.y=y;return}

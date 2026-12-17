@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 73,
+ "ecrans": 72,
  "erreursPage": [],
  "detail": [
   {
@@ -8,6 +8,7 @@
    "textes": 15,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -15,6 +16,7 @@
    "textes": 23,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -22,6 +24,7 @@
    "textes": 32,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -29,6 +32,7 @@
    "textes": 15,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -36,6 +40,7 @@
    "textes": 12,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -43,6 +48,7 @@
    "textes": 15,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -50,6 +56,7 @@
    "textes": 49,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -57,6 +64,7 @@
    "textes": 49,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -64,6 +72,7 @@
    "textes": 49,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -71,6 +80,7 @@
    "textes": 26,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -78,6 +88,7 @@
    "textes": 44,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -85,6 +96,7 @@
    "textes": 11,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -92,6 +104,7 @@
    "textes": 21,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -99,6 +112,7 @@
    "textes": 22,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -106,6 +120,7 @@
    "textes": 22,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -113,6 +128,7 @@
    "textes": 23,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -120,6 +136,7 @@
    "textes": 20,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -127,6 +144,7 @@
    "textes": 32,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -134,6 +152,7 @@
    "textes": 29,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -141,6 +160,7 @@
    "textes": 20,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -148,6 +168,7 @@
    "textes": 34,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -155,6 +176,7 @@
    "textes": 19,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -162,6 +184,7 @@
    "textes": 45,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -169,6 +192,7 @@
    "textes": 54,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -176,6 +200,7 @@
    "textes": 45,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -183,6 +208,7 @@
    "textes": 20,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -190,6 +216,7 @@
    "textes": 21,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -197,6 +224,7 @@
    "textes": 23,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -204,6 +232,7 @@
    "textes": 25,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -211,6 +240,7 @@
    "textes": 31,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -218,6 +248,7 @@
    "textes": 22,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -225,6 +256,7 @@
    "textes": 20,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -232,6 +264,7 @@
    "textes": 5,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -239,6 +272,7 @@
    "textes": 20,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -246,6 +280,7 @@
    "textes": 16,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -253,6 +288,7 @@
    "textes": 21,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -260,6 +296,7 @@
    "textes": 21,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -267,6 +304,7 @@
    "textes": 19,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -274,6 +312,7 @@
    "textes": 22,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -281,6 +320,7 @@
    "textes": 18,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -288,6 +328,7 @@
    "textes": 16,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -295,6 +336,7 @@
    "textes": 16,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -302,6 +344,7 @@
    "textes": 16,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -309,6 +352,7 @@
    "textes": 21,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -316,6 +360,7 @@
    "textes": 22,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -323,6 +368,7 @@
    "textes": 22,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -330,6 +376,7 @@
    "textes": 24,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -337,6 +384,7 @@
    "textes": 28,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -344,6 +392,7 @@
    "textes": 28,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -351,6 +400,7 @@
    "textes": 30,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -358,6 +408,7 @@
    "textes": 33,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -367,6 +418,7 @@
    "chevauche": [
     "Monde suivant : Cuirasses gene Abeille,  / Degats 543   cadence 0.8/s"
    ],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -374,6 +426,7 @@
    "textes": 29,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -381,6 +434,7 @@
    "textes": 5,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -388,6 +442,7 @@
    "textes": 19,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -395,6 +450,7 @@
    "textes": 21,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -402,6 +458,7 @@
    "textes": 24,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -409,6 +466,7 @@
    "textes": 39,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -416,6 +474,7 @@
    "textes": 17,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -423,6 +482,7 @@
    "textes": 22,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -430,6 +490,7 @@
    "textes": 29,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -437,6 +498,7 @@
    "textes": 25,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -444,6 +506,7 @@
    "textes": 12,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -451,6 +514,7 @@
    "textes": 25,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -458,6 +522,7 @@
    "textes": 17,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -465,6 +530,7 @@
    "textes": 14,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -472,6 +538,7 @@
    "textes": 12,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -479,6 +546,7 @@
    "textes": 20,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -486,6 +554,7 @@
    "textes": 21,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -493,6 +562,7 @@
    "textes": 31,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -500,6 +570,7 @@
    "textes": 32,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
@@ -507,6 +578,7 @@
    "textes": 15,
    "hors": [],
    "chevauche": [],
+   "resserre": [],
    "erreur": null
   },
   {
