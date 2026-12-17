@@ -70,6 +70,7 @@ const SC=[
  ['menace-monde-long','S.wave=152;S.var="brouillard";S.wx="etoiles";S.mn="cuirasses";S.mnN="volants";S.mnNb=8'],
  ['carrefour-menace','S.wave=49;S.mn="vifs";S.mnN="volants";S.mnNb=3;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","brouillard","defile"],sel:2,t:5,a:5,s:5,bi:3,fa:120}'],
  ['aide','DRG=null;S.menu=true;S.view="codex";S.cdx=null'],
+ ['aide-bases','S.menu=true;S.view="codex";S.cdx=0'],
  ['aide-menaces','S.menu=true;S.view="codex";S.cdx=25'],
  ['aide-croissance','S.menu=true;S.view="codex";S.cdx=2'],
  ['aide-carrefour','S.menu=true;S.view="codex";S.cdx=18'],
