@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`INFO=null;TIP=null;NUM.length=0;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`INFO=null;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
@@ -52,6 +52,9 @@ const SC=[
  ['chemin-en-jeu-2','S.wave=152;S.var="brouillard";S.wx="etoiles"'],
  ['chemin-en-jeu-3','S.wave=20;S.var="source";S.wx=null'],
  ['objectif-arbre','S.wave=9;S.best=9;S.total=420;S.sap=34;S.guards=[{slot:0,type:"archer",lv:3,cd:0},{slot:1,type:"ronce",lv:2,cd:0},{slot:2,type:"fee",lv:1,cd:0}]'],
+ ['glisser-neige','S.wave=35;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"ronce",lv:4,cd:0},{slot:2,type:"fee",lv:3,cd:0}];DRG={u:S.guards[0],x:150,y:420}'],
+ ['glisser-retirer','S.wave=35;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"ronce",lv:4,cd:0},{slot:2,type:"fee",lv:3,cd:0}];DRG={u:S.guards[0],x:180,y:570}'],
+ ['objectifs-message','S.wave=35;S.qOpen=true;TOAST.s="Synergie avec le voisin : Chasseurs +20% degats";TOAST.until=performance.now()+60000'],
  ['astuce-soins','S.wave=40;S.hp=S.maxhp*0.4;S.guards=[{slot:0,type:"saule",lv:5,cd:0},{slot:1,type:"fee",lv:4,cd:0}];TIP={s:TIPS.find(t=>t[0]==="heal")[2],t:0};NUM.push({x:CX,y:CY-72,v:"soins epuises",c:"#ffd27a",t:0})'],
  ['menace-en-jeu','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],
  ['menace-annonce','S.wave=73;S.mn="volants";S.mnN="vifs";S.mnNb=4;S.frB=frBk(73);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],

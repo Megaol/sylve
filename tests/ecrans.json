@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 70,
+ "ecrans": 73,
  "erreursPage": [],
  "detail": [
   {
@@ -215,14 +215,14 @@
   },
   {
    "ecran": "deplacer",
-   "textes": 24,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "erreur": null
   },
   {
    "ecran": "retirer-zone",
-   "textes": 22,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "erreur": null
@@ -312,6 +312,27 @@
    "erreur": null
   },
   {
+   "ecran": "glisser-neige",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "glisser-retirer",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "objectifs-message",
+   "textes": 24,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
    "ecran": "astuce-soins",
    "textes": 28,
    "hors": [],
@@ -350,7 +371,7 @@
   },
   {
    "ecran": "menace-retirer",
-   "textes": 31,
+   "textes": 29,
    "hors": [],
    "chevauche": [],
    "erreur": null
