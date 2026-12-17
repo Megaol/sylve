@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`INFO=null;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
@@ -51,7 +51,15 @@ const SC=[
  ['chemin-en-jeu','S.wave=52;S.var="taniere"'],
  ['chemin-en-jeu-2','S.wave=152;S.var="brouillard";S.wx="etoiles"'],
  ['chemin-en-jeu-3','S.wave=20;S.var="source";S.wx=null'],
+ ['menace-en-jeu','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],
+ ['menace-annonce','S.wave=73;S.mn="volants";S.mnN="vifs";S.mnNb=4;S.frB=frBk(73);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],
+ ['menace-fiche','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}];INFO={h:{u:S.guards[1]}}'],
+ ['menace-pose','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0}];S.pick=2;S.prev="abeille"'],
+ ['menace-monde-long','S.wave=152;S.var="brouillard";S.wx="etoiles";S.mn="cuirasses";S.mnN="volants";S.mnNb=8'],
+ ['carrefour-menace','S.wave=49;S.mn="vifs";S.mnN="volants";S.mnNb=3;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","brouillard","defile"],sel:2,t:5,a:5,s:5,bi:3,fa:120}'],
  ['aide','DRG=null;S.menu=true;S.view="codex";S.cdx=null'],
+ ['aide-menaces','S.menu=true;S.view="codex";S.cdx=25'],
+ ['aide-croissance','S.menu=true;S.view="codex";S.cdx=2'],
  ['aide-carrefour','S.menu=true;S.view="codex";S.cdx=18'],
  ['aide-assauts','S.menu=true;S.view="codex";S.cdx=24'],
  ['aide-objectifs','S.menu=true;S.view="codex";S.cdx=21'],

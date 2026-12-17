@@ -10,7 +10,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
 const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForTimeout(1200);await p.addScriptTag({path:path.join(__dirname,'bnbot.js')});
- const run=(pol,prof,n)=>p.evaluate(({pol,prof,n})=>{window.NODAILY=true;window.BNWAIT=0;OPT.fx=0;OPT.nums=0;const res=[],keys=Object.keys(B.guardians),bad=[];
+ const run=(pol,prof,n)=>p.evaluate(({pol,prof,n})=>{window.NODAILY=true;window.BNWAIT=0;OPT.fx=0;OPT.nums=0;window.MNBOT=pol==='coherent';const res=[],keys=Object.keys(B.guardians),bad=[];
   for(let k=0;k<n;k++){
    S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,gift:null,best:prof.best,rings:prof.rings,auto:0,seeds:0});B.seedUpgrades.forEach(u=>S.up[u.key]=Math.min(u.max,prof.up));S=fresh(S);S.title=false;S.tips={all:1};
    const act=()=>{
@@ -18,7 +18,8 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6}};
     if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else if(pol==='hasard')bnTake(o[Math.floor(Math.random()*o.length)]);else bnPick()}
     // carrefour : Sentier sans choix, au hasard, ou selon l'equipe pour le robot coherent
     if(S.cfP){const o=S.cfP.o;cfTake(!pol?o[0]:pol==='hasard'?o[Math.floor(Math.random()*o.length)]:cfBot(o))}
-    if(pol==='coherent')bnPivot();
+    // menaces : seul le robot coherent lit l'annonce (il ne pose pas un type gene et remplace ses gardiens genes)
+    if(pol==='coherent'){bnPivot();mnPivot(true)}
     if(S.fr)frFace();
     // pose : types varies, ou plan de la famille suivie pour le robot coherent
     const n=B.stages[stage()].slots;

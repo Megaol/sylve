@@ -5,6 +5,8 @@ window.bnFocus=function(){const c={};B.boons.list.forEach(t=>{const l=bnL(t.key)
 window.bnBest=function(o){const f=bnFocus(),has=k=>bnL(k)>0,types=S.guards.map(u=>u.type),nb=k=>types.filter(t=>t===k).length;
  const open={brume:3,percant:3,elite:3,lianes:3,ecorce:2.6,canopee:2.6,pacte:2.4,gel:2.2,rempart:2,venin:2,meute:2,colere:1.5,eclats:1.5,marque:1};
  const sc=k=>{const t=bnT(k);if(!t.fam)return 1.2;
+  // une benediction qui annule la menace du monde (ou celle qui arrive) pour un gardien deja pose : Lianes contre les Volants
+  if(window.MNBOT&&B.threats&&B.threats.list.some(q=>q.unless===k&&(q.key===S.mn||q.key===S.mnN)&&q.weak.some(w=>nb(w)>0)))return 3.2;
   if(k==='meute'&&f&&f!=='chasse')return -1;
   if(k==='canopee'&&has('meute'))return -1;
   if(k==='marque'&&!has('brume')&&!has('gel'))return f==='givre'?1:-1;
@@ -24,9 +26,11 @@ window.bnPlan=function(){const f=bnFocus();
  if(f==='chasse')return{slots:bnL('meute')?['archer','archer','abeille','abeille','archer','abeille']:['archer','luciole','abeille','archer','chouette','abeille']};
  return null};
 // Le plan compare a l'equipe posee (les places changent avec les assauts : on compte les types, pas les dalles)
-window.bnMissing=function(){const plan=bnPlan();if(!plan)return null;const n=B.stages[stage()].slots,have=S.guards.map(u=>u.type),miss=[];plan.slots.slice(0,n).forEach(t=>{const i=have.indexOf(t);if(i>=0)have.splice(i,1);else miss.push(t)});return{miss:miss.filter(t=>!glk(B.guardians[t])),extra:have}};
+window.bnMissing=function(){const plan=bnPlan();if(!plan)return null;const n=B.stages[stage()].slots,have=S.guards.map(u=>u.type),miss=[];plan.slots.slice(0,n).forEach(t=>{const i=have.indexOf(t);if(i>=0)have.splice(i,1);else miss.push(t)});return{miss:miss.filter(t=>!glk(B.guardians[t])&&!mnAvoid(t)),extra:have}};
 // Type a poser sur une dalle vide : celui qui manque au plan, sinon un type pas encore pose. null = attendre la seve
-window.bnPose=function(usePlan){const ok=Object.keys(B.guardians).filter(k=>!glk(B.guardians[k])&&S.sap>=B.guardians[k].cost),used=S.guards.map(g=>g.type),M=usePlan?bnMissing():null,w=M&&M.miss[0];if(w)return ok.includes(w)?w:null;return ok.find(k=>!used.includes(k))||ok[ok.length-1]||null};
+// Menaces (v1.61) : un type gene par la menace du monde ou par celle qui est annoncee n'est pas pose tant qu'un autre type existe
+window.bnPose=function(usePlan){const all=Object.keys(B.guardians).filter(k=>!glk(B.guardians[k])),fine=all.filter(k=>!mnAvoid(k)),ok=(fine.length?fine:all).filter(k=>S.sap>=B.guardians[k].cost),used=S.guards.map(g=>g.type),nb=k=>used.filter(t=>t===k).length,M=usePlan?bnMissing():null,w=M&&M.miss[0];if(w)return ok.includes(w)?w:null;
+ return ok.find(k=>!used.includes(k))||(fine.length&&fine.length<all.length?ok.slice().sort((a,b)=>nb(a)-nb(b))[0]:ok[ok.length-1])||null};
 // Pivot : entre deux vagues, retire un gardien peu avance qui n'est plus dans le plan (la pose suivante met le type manquant)
 window.bnPivot=function(){const M=bnMissing();if(!M||!M.miss.length||!M.extra.length||!B.rearr||S.mons.length)return false;const w=M.miss[0],u=S.guards.filter(q=>M.extra.includes(q.type)&&q.evo==null&&q.lv<=5).sort((a,b)=>a.lv-b.lv)[0];if(!u||S.sap+rrRefund(u)<B.guardians[w].cost)return false;S.rm={slot:u.slot};rrRemove();S.pick=null;return true};
 // Carrefour (v1.60) : le robot lit les panneaux. Un pari (plus dur, plus riche) se prend tot dans la partie, un chemin prudent
@@ -44,3 +48,8 @@ window.cfScore=function(k){const v=cfT(k),types=S.guards.map(u=>u.type),nb=t=>ty
 window.cfBot=function(o){return o.map(k=>[cfScore(k)+Math.random()*0.2,k]).sort((a,b)=>b[0]-a[0])[0][1]};
 // Joueur moyen au carrefour : il regarde seulement son arbre (en forme = pari, blesse = prudent, entre les deux = Sentier)
 window.cfAvg=function(o){const hp=S.hp/S.maxhp,kd=hp>0.7?'pari':hp<0.5?'prudent':null;return o.find(k=>kd&&cfT(k).kind===kd)||o.find(k=>cfT(k).safe)||o[0]};
+// Menaces (v1.61) : le robot lit l'annonce (window.MNBOT). Entre deux vagues il remplace un gardien gene par la menace du monde
+// ou par celle qui arrive (tous=false : seulement ceux qui ne sont pas evolues) ; la pose suivante met un type qui n'est pas gene
+window.mnAvoid=function(k){return !!(window.MNBOT&&B.threats&&(mnBad(k)||(mnSoon()&&mnBad(k,1))))};
+window.mnPivot=function(tous){if(!window.MNBOT||!B.threats||!B.rearr||S.mons.length)return false;const u=S.guards.filter(q=>mnAvoid(q.type)&&(tous||q.evo==null)).sort((a,b)=>a.lv-b.lv)[0];if(!u)return false;
+ if(!Object.keys(B.guardians).some(k=>!glk(B.guardians[k])&&!mnAvoid(k)&&S.sap+rrRefund(u)>=B.guardians[k].cost))return false;S.rm={slot:u.slot};rrRemove();S.pick=null;return true};
