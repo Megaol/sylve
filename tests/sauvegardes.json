@@ -1,7 +1,43 @@
 {
- "date": "2026-12-17T04:29:48.830Z",
+ "date": "2026-12-17T23:05:58.086Z",
  "version": 169,
  "cas": [
+  {
+   "sauvegarde": "v020 mid",
+   "record": 56,
+   "vague": 37,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 45,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v020 end",
+   "record": 154,
+   "vague": 52,
+   "accueil": "titre > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 55,
+   "resultat": "OK"
+  },
+  {
+   "sauvegarde": "v020 absence",
+   "record": 56,
+   "vague": 37,
+   "accueil": "titre > retour > nouveautes > cadeau > jeu",
+   "ecarts": [],
+   "erreurs": [],
+   "nan": [],
+   "parties": 3,
+   "vague_max": 47,
+   "resultat": "OK"
+  },
   {
    "sauvegarde": "v130 mid",
    "record": 52,
@@ -10,8 +46,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 2,
-   "vague_max": 51,
+   "parties": 3,
+   "vague_max": 49,
    "resultat": "OK"
   },
   {
@@ -83,7 +119,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 2,
-   "vague_max": 81,
+   "vague_max": 73,
    "resultat": "OK"
   },
   {
@@ -94,8 +130,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 1,
-   "vague_max": 78,
+   "parties": 2,
+   "vague_max": 85,
    "resultat": "OK"
   },
   {
@@ -107,7 +143,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 2,
-   "vague_max": 87,
+   "vague_max": 91,
    "resultat": "OK"
   },
   {
@@ -119,7 +155,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 4,
-   "vague_max": 49,
+   "vague_max": 46,
    "resultat": "OK"
   },
   {
@@ -130,8 +166,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 2,
-   "vague_max": 61,
+   "parties": 3,
+   "vague_max": 56,
    "resultat": "OK"
   },
   {
@@ -142,8 +178,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 3,
-   "vague_max": 64,
+   "parties": 4,
+   "vague_max": 55,
    "resultat": "OK"
   }
  ],
