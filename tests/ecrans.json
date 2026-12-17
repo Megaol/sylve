@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 67,
+ "ecrans": 68,
  "erreursPage": [],
  "detail": [
   {
@@ -358,6 +358,13 @@
   {
    "ecran": "carrefour-menace-lianes",
    "textes": 21,
+   "hors": [],
+   "chevauche": [],
+   "erreur": null
+  },
+  {
+   "ecran": "menace-annonce-hiver",
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "erreur": null

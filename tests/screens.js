@@ -59,6 +59,7 @@ const SC=[
  ['menace-retirer-confirmer','DRG=null;S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}];S.rm={slot:2}'],
  ['menace-lianes','S.wave=73;S.bn={lianes:1};S.mn="cuirasses";S.mnN="volants";S.mnNb=4;S.guards=[{slot:0,type:"ronce",lv:5,cd:0}]'],
  ['carrefour-menace-lianes','S.wave=49;S.bn={lianes:2};S.mn="vifs";S.mnN="volants";S.mnNb=3;S.cfH={1:"sentier"};S.cfP={o:["sentier","brouillard","defile"],sel:-1,t:5,a:5,s:5,bi:3,fa:120}'],
+ ['menace-annonce-hiver','S.wave=47;S.mn="vifs";S.mnN="cuirasses";S.mnNb=3;S.frB=frBk(47);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0}]'],
  ['menace-pose','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0}];S.pick=2;S.prev="abeille"'],
  ['menace-monde-long','S.wave=152;S.var="brouillard";S.wx="etoiles";S.mn="cuirasses";S.mnN="volants";S.mnNb=8'],
  ['carrefour-menace','S.wave=49;S.mn="vifs";S.mnN="volants";S.mnNb=3;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","brouillard","defile"],sel:2,t:5,a:5,s:5,bi:3,fa:120}'],
