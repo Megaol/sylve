@@ -285,7 +285,7 @@
   },
   {
    "ecran": "carrefour",
-   "textes": 21,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -293,7 +293,7 @@
   },
   {
    "ecran": "carrefour-choix",
-   "textes": 21,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -301,7 +301,7 @@
   },
   {
    "ecran": "carrefour-3",
-   "textes": 19,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -309,7 +309,7 @@
   },
   {
    "ecran": "carrefour-4",
-   "textes": 22,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -317,7 +317,7 @@
   },
   {
    "ecran": "carrefour-5",
-   "textes": 18,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -445,7 +445,7 @@
   },
   {
    "ecran": "carrefour-menace-lianes",
-   "textes": 21,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -477,7 +477,7 @@
   },
   {
    "ecran": "carrefour-menace",
-   "textes": 22,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "resserre": [],
