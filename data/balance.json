@@ -628,7 +628,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.75,
- "build": 175,
+ "build": 176,
  "biomes": [
   {
    "name": "Foret",
@@ -1295,6 +1295,7 @@
  "plateMin": 0.25,
  "front": {"from": 11, "block": 5, "more": 0.3, "pAssaut": 0.4, "pTenaille": 0.2, "spread": 50, "dirs": [0, 60, 120, 180, 240, 300], "names": {"0": "l'est", "60": "le sud-est", "120": "le sud-ouest", "180": "l'ouest", "240": "le nord-ouest", "300": "le nord-est"}},
  "rearr": {"refund": 0.6, "settle": 1.5},
+ "pub": {"seedsX": 2, "support": "https://megaol1.itch.io/sylve"},
  "prey": {"from": 10, "cd": 45, "hp": 0.35, "grow": 1.35, "speed": 0.7, "hit": 0.3, "sapMul": 12, "sapGrow": 0.25, "rrMax": 4},
  "boons": {"every": 5, "first": 5, "max": 5, "ranks": 3, "portalPer": 10, "portalMax": 3, "autoWait": 45, "lock": 0.7, "reson": 0.5, "slowMin": 0.22, "pctMax": 0.6, "rerolls": 2, "swap": 1,
   "fams": {"chasse": {"name": "Chasse", "color": "#e8c070"}, "epine": {"name": "Epines", "color": "#c080e0"}, "givre": {"name": "Givre", "color": "#9fdcff"}, "esprit": {"name": "Esprit", "color": "#f0a0d0"}},

@@ -4,7 +4,7 @@ function tap(e){
  if(ERR){try{const b=localStorage.getItem(SAVE+'b');if(b&&!sessionStorage.getItem('bk')){sessionStorage.setItem('bk','1');localStorage.setItem(SAVE,b)}else{localStorage.removeItem(SAVE);localStorage.removeItem(SAVE+'b')}}catch(x){}sessionStorage.removeItem('rl');location.reload();return}
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,wq=zw(x,y),wx=wq.x,wy=wq.y;
  auInit();
- if(S.title){S.title=false;sfx('up');loginCheck();if((S.newsV||0)<NEWSV){if(S.tutDone)S.news=1;else S.newsV=NEWSV}if(REPAIRED){REPAIRED=0;toast('Sauvegarde reparee : record ramene a '+B.portal.repairCap+' (bug corrige)')}return}
+ if(S.title){S.title=false;sfx('up');pubPlay(1);loginCheck();if((S.newsV||0)<NEWSV){if(S.tutDone)S.news=1;else S.newsV=NEWSV}if(REPAIRED){REPAIRED=0;toast('Sauvegarde reparee : record ramene a '+B.portal.repairCap+' (bug corrige)')}return}
  if(S.away){S.away=null;sfx('up');return}
  if(S.news){S.news=0;S.newsV=NEWSV;save();sfx('up');return}
  if(S.gift){S.gift=null;save();return}
@@ -49,6 +49,8 @@ function tap(e){
   if(hit.id==='imp'){importSave();return}
   if(hit.id==='portal'){S.portal=S.portal?0:1;toast(S.portal?'Prochaine renaissance : depart vague '+portalW()+' avec la seve correspondante':'Portail coupe : depart vague 1');return}
   if(hit.id==='vm'||hit.id==='va'||hit.id==='vs'){auVolStep(hit.id[1]);return}
+  if(hit.id==='soutien'){supOpen();return}
+  if(hit.id==='pubx2'){pubX2();return}
   if(hit.id==='codex'){S.view='codex';S.cdx=null;return}
   if(hit.id==='opt'){S.view='opt';S.confirm=false;return}
   if(hit.id==='back'){S.view=null;S.confirm=false;return}
@@ -94,7 +96,7 @@ cv.addEventListener('pointercancel',e=>{delete PTS[e.pointerId];if(PIN&&Object.k
 cv.addEventListener('wheel',e=>{if(!zOk())return;e.preventDefault();zSet(ZM*(e.deltaY<0?1.08:1/1.08),1)},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});window.addEventListener('pagehide',()=>{if(S)save()});
-fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=>{B=b;
+fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=>{B=b;pubInit();
  if(B.build!==BUILD){if(!sessionStorage.getItem('rl')){sessionStorage.setItem('rl','1');location.reload();return}ERR='Version incoherente (jeu '+BUILD+', donnees '+B.build+'). Vide le cache Safari.'}
  let raw=null;try{raw=localStorage.getItem(SAVE)}catch(e){}
  S=loadSave(SAVE);if(!S&&raw){S=loadSave(SAVE+'b');if(S)RESTORED=1}

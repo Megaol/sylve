@@ -130,10 +130,11 @@ function drawTitle(T){
 function menuRects(){const r=[];
  if(S.view==='opt'){const L=['vm','va','vs','ofont','otsz','oconf','onum','ofx'];if(autoOk())L.push('oauto');L.push('exp','imp','reset','back');L.forEach((id,i)=>r.push({id,x:60,y:84+i*42,w:240,h:34}));return r}
  const tb=S.mtab|0;['tab0','tab1','tab2'].forEach((id,i)=>r.push({id,x:20+i*110,y:86,w:100,h:26}));
- if(tb){const L=tb===1?[]:['ach','col','codex','opt'];if(tb===1){if(hbOk())L.push('herb');if(snOk())L.push('sanct');if(fOk())L.push('forest');if(clOk())L.push('chal');if(S.rings>0)L.push('rt');if(chOk())L.push('charm');if(xpOk())L.push('xp')}L.forEach((id,i)=>r.push({id,x:30,y:130+i*58,w:300,h:46,big:1}));if(!S.over)r.push({id:'close',x:40,y:560,w:280,h:32});else r.push({id:'tab0',x:40,y:560,w:280,h:32,back:1});return r}
+ if(tb){const L=tb===1?[]:['ach','col','codex','opt'].concat(supOk()?['soutien']:[]);if(tb===1){if(hbOk())L.push('herb');if(snOk())L.push('sanct');if(fOk())L.push('forest');if(clOk())L.push('chal');if(S.rings>0)L.push('rt');if(chOk())L.push('charm');if(xpOk())L.push('xp')}L.forEach((id,i)=>r.push({id,x:30,y:130+i*58,w:300,h:46,big:1}));if(!S.over)r.push({id:'close',x:40,y:560,w:280,h:32});else r.push({id:'tab0',x:40,y:560,w:280,h:32,back:1});return r}
  B.seedUpgrades.forEach((u,i)=>r.push({id:u.key,x:20,y:118+i*38,w:320,h:34}));
  r.push({id:'main',x:40,y:390,w:280,h:40});let y=438;if(transGain()>0){r.push({id:'trans',x:40,y,w:280,h:30});y+=36}
  if(portalOk()){if(!S.over)r.push({id:'close',x:40,y,w:136,h:30},{id:'portal',x:184,y,w:136,h:30});else r.push({id:'portal',x:40,y,w:280,h:30})}else if(!S.over)r.push({id:'close',x:40,y,w:280,h:30});
+ if(pubX2Ok())r.push({id:'pubx2',x:40,y:y+(portalOk()||!S.over?36:0),w:280,h:30});
  return r}
 function drawAch(){
  pbg('#0e0e12');g.textAlign='center';g.fillStyle='#fff';g.font='20px Pix,monospace';pbanner('Succes',180,36);
@@ -245,6 +246,8 @@ function drawMenu(){
   if(r.id==='ach'||r.id==='exp'||r.id==='imp'){g.fillStyle='#3a3a55';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';
    g.fillText(r.id==='ach'?'Succes':r.id==='exp'?'Exporter la sauvegarde':'Importer une sauvegarde',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='vm'||r.id==='va'||r.id==='vs'){const k=r.id[1],v=AU.vol[k];pbtn(r.x,r.y,r.w,r.h,v?'#2f4a6a':'#3a3a3a');g.fillStyle='#fff';g.font='12px Pix,monospace';g.fillText({m:'Musique',a:'Ambiance',s:'Bruitages'}[k],r.x+12,r.y+r.h/2+4);for(let i=0;i<3;i++){g.fillStyle=i<v?'#f2d649':'#1a1a24';g.fillRect(r.x+r.w-70+i*20,r.y+r.h-10-(i+1)*6,14,(i+1)*6)}return}
+  if(r.id==='soutien'){pbtn(r.x,r.y,r.w,r.h,'#8a3a5a');g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Soutenir Sylve (itch.io, prix libre)',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
+  if(r.id==='pubx2'){pbtn(r.x,r.y,r.w,r.h,'#6a5a1a');g.fillStyle='#ffe680';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Regarder une pub : graines x'+B.pub.seedsX+' (+'+fmtI(Math.round(S.gained*(B.pub.seedsX-1)))+')',r.x+r.w/2,r.y+19);g.textAlign='left';return}
   if(r.id==='codex'){pbtn(r.x,r.y,r.w,r.h,'#6a5a2a');g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText('Aide',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='opt'||r.id==='back'){g.fillStyle='#4a4a4a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText(r.id==='opt'?'Options':'Retour',r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
   if(r.id==='oauto'){g.fillStyle=S.auto?'#6a4a20':'#3a3a3a';pbtn(r.x,r.y,r.w,r.h);g.fillStyle=S.auto?'#ffe680':'#fff';g.font='11px Pix,monospace';g.textAlign='center';g.fillText('Mode Auto : '+(S.auto?(S.autoSw?'oui, remplace les genes':'oui'):'non'),r.x+r.w/2,r.y+r.h/2+4);g.textAlign='left';return}
