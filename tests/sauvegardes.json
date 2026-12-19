@@ -1,6 +1,6 @@
 {
- "date": "2026-12-19T18:13:03.226Z",
- "version": 172,
+ "date": "2026-12-19T18:24:32.347Z",
+ "version": 173,
  "cas": [
   {
    "sauvegarde": "v020 mid",
@@ -11,7 +11,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 44,
+   "vague_max": 43,
    "resultat": "OK"
   },
   {
@@ -23,7 +23,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 53,
+   "vague_max": 56,
    "resultat": "OK"
   },
   {
@@ -35,7 +35,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 50,
+   "vague_max": 43,
    "resultat": "OK"
   },
   {
@@ -46,8 +46,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 2,
-   "vague_max": 52,
+   "parties": 3,
+   "vague_max": 50,
    "resultat": "OK"
   },
   {
@@ -59,7 +59,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 53,
+   "vague_max": 52,
    "resultat": "OK"
   },
   {
@@ -70,8 +70,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 3,
-   "vague_max": 59,
+   "parties": 2,
+   "vague_max": 63,
    "resultat": "OK"
   },
   {
@@ -83,7 +83,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 49,
+   "vague_max": 48,
    "resultat": "OK"
   },
   {
@@ -95,7 +95,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 51,
+   "vague_max": 53,
    "resultat": "OK"
   },
   {
@@ -107,7 +107,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 53,
+   "vague_max": 54,
    "resultat": "OK"
   },
   {
@@ -118,8 +118,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 2,
-   "vague_max": 80,
+   "parties": 3,
+   "vague_max": 72,
    "resultat": "OK"
   },
   {
@@ -131,7 +131,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 2,
-   "vague_max": 78,
+   "vague_max": 86,
    "resultat": "OK"
   },
   {
@@ -167,7 +167,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 58,
+   "vague_max": 57,
    "resultat": "OK"
   },
   {
@@ -178,8 +178,8 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 3,
-   "vague_max": 56,
+   "parties": 5,
+   "vague_max": 52,
    "resultat": "OK"
   }
  ],

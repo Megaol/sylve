@@ -10,6 +10,8 @@ const BASE=`INFO=null;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;LORE=null;S.q
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
+ ['proie','S.bn={brume:2};S.prN=1;S.prK=1;S.prCd=0;S.mons=[];prCall();const m=S.mons.find(q=>q.pr);m.x=CX+70;m.y=CY+120'],
+ ['proie-attente','S.prN=2;S.prCd=30;S.mons=[]'],
  ['objectifs','S.qOpen=true;S.best=130;wqs();S.wq.l[0].p=S.wq.l[0].n'],
  ['graines','S.menu=true;S.view=null;S.mtab=0'],
  ['graines-onglet2','S.menu=true;S.view=null;S.mtab=1'],
