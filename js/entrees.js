@@ -40,7 +40,7 @@ function tap(e){
   if(hit.id==='charm'){S.view='charm';return}
   if(hit.id==='herb'){hbCheck();S.view='herb';return}if(hit.id==='chal'){S.view='chal';return}if(hit.id==='forest'){S.confirmF=false;S.view='forest';return}if(hit.id==='sanct'){if(!S.sanct)S.sanct={};S.view='sanct';return}
   if(hit.id==='xp'){S.view='xp';return}
-  if(hit.id==='oauto'){S.auto=S.auto?0:1;toast(S.auto?'Esprit de la foret : pose, ameliorations et Colere automatiques':'Mode automatique coupe');return}
+  if(hit.id==='oauto'){if(!S.auto){S.auto=1;S.autoSw=0}else if(!S.autoSw&&B.threats)S.autoSw=1;else{S.auto=0;S.autoSw=0}toast(!S.auto?'Mode automatique coupe':S.autoSw?'Auto remplace aussi les gardiens genes par la menace':'Esprit de la foret : pose, ameliorations et Colere automatiques');return}
   if(hit.id==='oconf'){OPT.conf=OPT.conf===0?1:0;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}
   if(hit.id==='otsz'){OPT.tsz=((OPT.tsz|0)+1)%3;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}
   if(hit.id==='ofont'){OPT.font=OPT.font?0:1;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}

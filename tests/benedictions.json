@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19T18:28:22.027Z",
+ "date": "2026-12-19T18:50:46.027Z",
  "resultat": "OK",
  "echecs": [],
  "detail": {
@@ -30,38 +30,38 @@
     "ERR": null
    },
    "hasard": {
-    "moyenne": 31.7,
+    "moyenne": 31.6,
     "mediane": 31,
-    "min": 21,
-    "max": 49,
+    "min": 24,
+    "max": 42,
     "par_famille": {
-     "epine": "31.4 (19)",
-     "chasse": "32.7 (19)",
-     "givre": "30.8 (35)",
-     "esprit": "32.3 (23)"
+     "givre": "31.2 (35)",
+     "esprit": "32.1 (28)",
+     "epine": "31.1 (14)",
+     "chasse": "32.2 (19)"
     },
-    "meilleure": "{\"rempart\":3,\"lianes\":3,\"pacte\":1,\"elite\":2,\"percant\":1}",
+    "meilleure": "{\"ecorce\":1,\"canopee\":3,\"lianes\":2,\"rempart\":1,\"percant\":2}",
     "meilleure_equipe": "abeille archer chouette fee luciole ronce",
     "valeurs_invalides": [],
     "ERR": null
    },
    "coherent": {
-    "moyenne": 46.3,
-    "mediane": 49,
-    "min": 28,
-    "max": 61,
+    "moyenne": 45.6,
+    "mediane": 48,
+    "min": 27,
+    "max": 59,
     "par_famille": {
-     "givre": "44.9 (23)",
-     "epine": "45.4 (10)",
-     "chasse": "47.8 (40)",
-     "esprit": "45.5 (23)"
+     "esprit": "45.9 (25)",
+     "givre": "47.4 (20)",
+     "chasse": "44.5 (37)",
+     "epine": "45.8 (14)"
     },
-    "meilleure": "{\"pacte\":3,\"rempart\":3,\"colere\":3,\"canopee\":3,\"lianes\":1}",
-    "meilleure_equipe": "fee fee givre luciole ronce ronce",
+    "meilleure": "{\"brume\":3,\"gel\":3,\"marque\":3,\"eclats\":3}",
+    "meilleure_equipe": "archer fee fee givre ronce ronce",
     "valeurs_invalides": [],
     "ERR": null
    },
-   "ecart_coherent_sur_hasard": 1.461,
+   "ecart_coherent_sur_hasard": 1.443,
    "objectif": 1.15,
    "objectif_atteint": true
   },
@@ -75,8 +75,8 @@
    "sans_benediction": {
     "moyenne": 53.6,
     "mediane": 53,
-    "min": 51,
-    "max": 58,
+    "min": 49,
+    "max": 61,
     "par_famille": {
      "-": "53.6 (24)"
     },
@@ -86,53 +86,53 @@
     "ERR": null
    },
    "hasard": {
-    "moyenne": 57.8,
-    "mediane": 58,
+    "moyenne": 58.8,
+    "mediane": 59,
     "min": 49,
-    "max": 68,
+    "max": 69,
     "par_famille": {
-     "esprit": "58.2 (13)",
-     "givre": "57.6 (20)",
-     "epine": "58.9 (7)",
-     "chasse": "56.8 (8)"
+     "chasse": "60.0 (6)",
+     "epine": "58.9 (9)",
+     "esprit": "59.2 (14)",
+     "givre": "58.1 (19)"
     },
-    "meilleure": "{\"eclats\":3,\"elite\":1,\"gel\":3,\"percant\":3,\"bourgeon\":1,\"venin\":3}",
+    "meilleure": "{\"pacte\":2,\"lianes\":3,\"canopee\":3,\"venin\":2,\"rempart\":3}",
     "meilleure_equipe": "abeille archer chouette fee luciole ronce",
     "valeurs_invalides": [],
     "ERR": null
    },
    "coherent": {
-    "moyenne": 71.5,
+    "moyenne": 72.5,
     "mediane": 73,
-    "min": 53,
-    "max": 86,
+    "min": 63,
+    "max": 84,
     "par_famille": {
-     "chasse": "70.0 (26)",
-     "epine": "68.4 (5)",
-     "esprit": "74.8 (8)",
-     "givre": "74.8 (9)"
+     "chasse": "71.8 (19)",
+     "givre": "73.8 (15)",
+     "esprit": "73.8 (9)",
+     "epine": "69.4 (5)"
     },
-    "meilleure": "{\"pacte\":3,\"rempart\":3,\"canopee\":3,\"colere\":3,\"ecorce\":3,\"bourgeon\":3}",
+    "meilleure": "{\"canopee\":3,\"colere\":3,\"rempart\":3,\"pacte\":3,\"lianes\":3,\"bourgeon\":2}",
     "meilleure_equipe": "fee givre morille ronce ronce saule",
     "valeurs_invalides": [],
     "ERR": null
    },
-   "ecart_coherent_sur_hasard": 1.237,
+   "ecart_coherent_sur_hasard": 1.233,
    "objectif": 1.15,
    "objectif_atteint": true,
    "explorateur": {
-    "moyenne": 61.1,
-    "mediane": 64,
-    "min": 17,
-    "max": 79,
+    "moyenne": 62.6,
+    "mediane": 66,
+    "min": 32,
+    "max": 77,
     "par_famille": {
-     "chasse": "63.9 (24)",
-     "givre": "63.6 (9)",
-     "esprit": "57.2 (11)",
-     "epine": "49.3 (4)"
+     "epine": "57.6 (7)",
+     "chasse": "64.6 (14)",
+     "givre": "63.9 (12)",
+     "esprit": "62.2 (15)"
     },
-    "meilleure": "{\"brume\":3,\"gel\":3,\"lianes\":3,\"marque\":3,\"elite\":3,\"bourgeon\":1}",
-    "meilleure_equipe": "fee fee ronce ronce ronce ronce",
+    "meilleure": "{\"brume\":3,\"marque\":3,\"eclats\":3,\"gel\":3,\"ecorce\":3,\"bourgeon\":1}",
+    "meilleure_equipe": "fee renard renard renard renard ronce",
     "valeurs_invalides": [],
     "ERR": null
    }
@@ -145,12 +145,12 @@
    },
    "parties": 24,
    "sans_benediction": {
-    "moyenne": 101.8,
+    "moyenne": 101.7,
     "mediane": 102,
-    "min": 94,
+    "min": 98,
     "max": 104,
     "par_famille": {
-     "-": "101.8 (12)"
+     "-": "101.7 (12)"
     },
     "meilleure": "{}",
     "meilleure_equipe": "abeille archer chouette fee luciole ronce",
@@ -158,64 +158,65 @@
     "ERR": null
    },
    "hasard": {
-    "moyenne": 108.3,
-    "mediane": 107,
-    "min": 101,
-    "max": 117,
+    "moyenne": 110.5,
+    "mediane": 111,
+    "min": 99,
+    "max": 121,
     "par_famille": {
-     "chasse": "106.3 (4)",
-     "givre": "108.8 (12)",
-     "esprit": "108.4 (8)"
+     "givre": "111.5 (8)",
+     "epine": "110.6 (9)",
+     "esprit": "107.0 (2)",
+     "chasse": "110.0 (5)"
     },
-    "meilleure": "{\"colere\":3,\"bourgeon\":3,\"canopee\":3,\"gel\":3,\"elite\":3,\"marque\":3}",
+    "meilleure": "{\"pacte\":3,\"brume\":3,\"ecorce\":3,\"canopee\":3,\"bourgeon\":2,\"lianes\":3}",
     "meilleure_equipe": "abeille archer chouette fee luciole ronce",
     "valeurs_invalides": [],
     "ERR": null
    },
    "coherent": {
-    "moyenne": 121.5,
+    "moyenne": 121.8,
     "mediane": 122,
-    "min": 111,
-    "max": 133,
+    "min": 115,
+    "max": 132,
     "par_famille": {
-     "chasse": "119.2 (15)",
-     "givre": "127.8 (5)",
-     "epine": "121.0 (3)",
-     "esprit": "127.0 (1)"
+     "givre": "126.3 (7)",
+     "chasse": "119.6 (12)",
+     "esprit": "131.0 (1)",
+     "epine": "118.5 (4)"
     },
-    "meilleure": "{\"gel\":3,\"marque\":3,\"lianes\":3,\"eclats\":3,\"percant\":3,\"bourgeon\":12}",
+    "meilleure": "{\"brume\":3,\"eclats\":3,\"marque\":3,\"gel\":3,\"rempart\":3,\"bourgeon\":13}",
     "meilleure_equipe": "fee givre morille renard ronce saule",
     "valeurs_invalides": [],
     "ERR": null
    },
-   "ecart_coherent_sur_hasard": 1.122,
+   "ecart_coherent_sur_hasard": 1.102,
    "objectif": 1.15,
    "objectif_atteint": false,
    "explorateur": {
-    "moyenne": 113.1,
-    "mediane": 117,
-    "min": 64,
-    "max": 127,
+    "moyenne": 116.6,
+    "mediane": 118,
+    "min": 98,
+    "max": 132,
     "par_famille": {
-     "esprit": "119.0 (6)",
-     "chasse": "113.5 (10)",
-     "epine": "91.3 (3)",
-     "givre": "118.2 (5)"
+     "givre": "123.4 (7)",
+     "esprit": "109.0 (2)",
+     "chasse": "114.3 (10)",
+     "epine": "114.6 (5)"
     },
-    "meilleure": "{\"percant\":3,\"elite\":3,\"meute\":3,\"colere\":3,\"rempart\":3,\"bourgeon\":11}",
-    "meilleure_equipe": "renard renard renard renard saule saule",
+    "meilleure": "{\"canopee\":3,\"lianes\":3,\"venin\":3,\"elite\":3,\"ecorce\":3,\"bourgeon\":12}",
+    "meilleure_equipe": "fee givre givre ronce saule saule",
     "valeurs_invalides": [],
     "ERR": null
    },
    "equipe_forcee": {
-    "moyenne": 133.5,
-    "mediane": 132,
-    "min": 124,
-    "max": 143,
+    "moyenne": 134.9,
+    "mediane": 137,
+    "min": 123,
+    "max": 141,
     "par_famille": {
-     "givre": "133.5 (8)"
+     "givre": "134.9 (8)"
     },
-    "meilleure": "{\"gel\":3,\"brume\":3,\"marque\":3,\"venin\":3,\"ecorce\":3,\"bourgeon\":15}",
+    "meilleure": "{\"ecorce\":3,\"venin\":3,\"brume\":3,\"gel\":3,\"marque\":3,\"bourgeon\":15}",
     "meilleure_equipe": "fee givre luciole ronce ronce saule",
     "valeurs_invalides": [],
     "ERR": null

@@ -17,6 +17,7 @@ const SC=[
  ['graines-onglet2','S.menu=true;S.view=null;S.mtab=1'],
  ['graines-onglet3','S.menu=true;S.view=null;S.mtab=2'],
  ['options','S.menu=true;S.view="opt"'],
+ ['options-auto','S.menu=true;S.view="opt";S.best=Math.max(S.best||0,60);S.auto=1;S.autoSw=1'],
  ['succes-1','S.menu=true;S.view="ach";S.achTab=0;S.achP=0'],
  ['succes-2','S.menu=true;S.view="ach";S.achTab=0;S.achP=1'],
  ['succes-3','S.menu=true;S.view="ach";S.achTab=0;S.achP=2'],
