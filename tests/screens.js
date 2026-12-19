@@ -38,6 +38,7 @@ const SC=[
  ['expeditions-en-cours','S.menu=true;S.view="xp";S.xp={k:"marais",end:Date.now()+3e6,dur:7200,n:40,ld:"abeille"}'],
  ['benediction-debut','S.wave=0;S.bn={};S.bnP={o:["percant","venin","canopee"],sel:-1,t:5}'],
  ['benediction-choix','S.auto=1;S.bn={brume:2,marque:1,ecorce:1};S.bnP={o:["gel","meute","brume"],sel:0,t:5}'],
+ ['benediction-echange','S.bn={brume:3,marque:3,ecorce:3,pacte:3,rempart:3};S.bnP={o:["sw:marque:gel","bourgeon","sw:rempart:canopee"],sel:0,t:5}'],
  ['benediction-liste','S.bn={brume:3,marque:2,gel:1,eclats:1,ecorce:3,bourgeon:2};S.bnS=1'],
  ['deplacer','S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:2,type:"ronce",lv:3,cd:0},{slot:3,type:"luciole",lv:4,cd:0}];DRG={u:S.guards[0],x:124,y:400}'],
  ['retirer-zone','S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:2,type:"ronce",lv:3,cd:0}];DRG={u:S.guards[1],x:180,y:566}'],

@@ -37,9 +37,17 @@ function bnSlow(f){return S.bn&&S.bn.gel?Math.max(Math.min(f,B.boons.slowMin||0.
 function bnGelT(){return S.bn&&S.bn.gel?0.5:1}
 // Tirage, ouverture et prise
 function bnAvail(t){return !t.need||t.need.some(k=>S.guards.some(u=>u.type===k)||!glk(B.guardians[k]))}
+// Echange (v1.72, main pleine) : 'sw:ancienne:nouvelle', la nouvelle prend le rang de l'ancienne (aucun gain de puissance maximale). Le Pacte (PV max) n'entre ni ne sort par echange
+function bnSw(k){if(typeof k!=='string'||k.slice(0,3)!=='sw:')return null;const a=k.split(':');return{o:a[1],n:a[2]}}
+function bnNm(k){const w=bnSw(k);return w?'Echange : '+bnT(w.o).name+' > '+bnT(w.n).name:bnT(k).name}
+function bnSwaps(own,ex){const X=B.boons,bn=S.bn,free=X.list.filter(t=>!bn[t.key]&&bnAvail(t)&&t.key!=='pacte').map(t=>t.key),sh=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]),O=sh(own.filter(t=>t.key!=='pacte').map(t=>t.key)),F=sh(free),r=[];
+ O.forEach((o,i)=>{if(r.length<2&&F.length){const n=F[(i+r.length)%F.length];const k='sw:'+o+':'+n;if(!(ex&&ex.includes(k)))r.push(k)}});return r}
+function bnSwap(k){const w=bnSw(k);if(!w)return false;const l=bnL(w.o);if(!l||bnL(w.n))return false;if(w.o==='pacte'||w.n==='pacte')return false;delete S.bn[w.o];S.bn[w.n]=l;S.stats.bnSw=(S.stats.bnSw||0)+1;return true}
 function bnRoll(ex){const X=B.boons,bn=S.bn||{},own=X.list.filter(t=>bn[t.key]),sh=a=>a.map(v=>[Math.random()+(ex&&ex.includes(v)?1:0),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
  const U=sh(own.filter(t=>bn[t.key]<X.ranks).map(t=>t.key)),N=own.length<X.max?sh(X.list.filter(t=>!bn[t.key]&&bnAvail(t)).map(t=>t.key)):[],o=[];
- if(U.length)o.push(U.shift());while(o.length<3&&N.length)o.push(N.shift());while(o.length<3&&U.length)o.push(U.shift());
+ if(U.length)o.push(U.shift());while(o.length<3&&N.length)o.push(N.shift());
+ if(own.length>=X.max&&X.swap){const sw=bnSwaps(own,ex);while(o.length<2&&U.length)o.push(U.shift());if(sw.length)o.push(sw.shift());if(o.length<3)o.push(X.generic.key);if(o.length<3&&sw.length)o.push(sw.shift())}
+ while(o.length<3&&U.length)o.push(U.shift());
  if(!o.length)return null;if(o.length<3)o.push(X.generic.key);return o.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}
 // Relances : B.boons.rerolls par partie (S.bnR ; absent d'une vieille sauvegarde = plein)
 function bnRr(){const X=B.boons;return S.bnR==null?(X&&X.rerolls)||0:S.bnR}
@@ -47,17 +55,23 @@ function bnReroll(){const P=S.bnP;if(!P||bnRr()<=0)return false;const o=bnRoll(P
 function bnDue(){const X=B.boons;return !!(X&&S.tutDone&&S.wave>=X.first&&S.wave%X.every===0&&(S.bnW||0)<S.wave)}
 function bnOpen(){const X=B.boons;if(!X)return false;if(!S.bn)S.bn={};const o=bnRoll();if(!o){bnGive(X.generic.key);return false}S.bnP={o,sel:-1,t:0};S.pick=null;S.grow=false;S.evo=null;S.bnS=0;if(typeof INFO!=='undefined')INFO=null;if(typeof DRG!=='undefined')DRG=null;sfx('world');return true}
 function bnGive(k){const t=bnT(k);if(!t)return;if(!S.bn)S.bn={};const first=!S.bn[k];S.bn[k]=(S.bn[k]||0)+1;if(k==='pacte'&&first){S.maxhp=Math.max(1,Math.round(S.maxhp*(1-t.cost)));S.hp=Math.min(S.hp,S.maxhp)}S.stats.boons=(S.stats.boons||0)+1}
-function bnTake(k){const t=bnT(k);if(!t)return;bnGive(k);S.bnP=null;S.timer=Math.max(S.timer||0,1.2);const c=bnCol(k);burst(CX,CY-30,c,24);FX.push({k:'ring',x:CX,y:CY-20,r:10,R:90,c,t:0,T:0.6});toast('Benediction : '+t.name+(Array.isArray(t.v)?' '+bnRom(bnL(k)):' x'+bnL(k)));sfx('up');save()}
-function bnTick(dt){const P=S.bnP,X=B.boons,d=dt/(S.speed||1);P.t+=d;P.a=(P.a||0)+d;P.s=(P.s||0)+d;const w=window.BNWAIT!=null?window.BNWAIT:X.autoWait;if(S.auto&&autoOk()&&P.t>=w){const k=P.o[Math.floor(Math.random()*P.o.length)];bnTake(k);S.texts.push({x:180,y:0,t:3,s:"L'Esprit a choisi : "+bnT(k).name})}}
+function bnTake(k){const w=bnSw(k);if(w){bnSwap(k);S.bnP=null;S.timer=Math.max(S.timer||0,1.2);const c=bnCol(w.n);burst(CX,CY-30,c,24);FX.push({k:'ring',x:CX,y:CY-20,r:10,R:90,c,t:0,T:0.6});toast(bnNm(k)+' '+bnRom(bnL(w.n)));sfx('up');save();return}const t=bnT(k);if(!t)return;bnGive(k);S.bnP=null;S.timer=Math.max(S.timer||0,1.2);const c=bnCol(k);burst(CX,CY-30,c,24);FX.push({k:'ring',x:CX,y:CY-20,r:10,R:90,c,t:0,T:0.6});toast('Benediction : '+t.name+(Array.isArray(t.v)?' '+bnRom(bnL(k)):' x'+bnL(k)));sfx('up');save()}
+function bnTick(dt){const P=S.bnP,X=B.boons,d=dt/(S.speed||1);P.t+=d;P.a=(P.a||0)+d;P.s=(P.s||0)+d;const w=window.BNWAIT!=null?window.BNWAIT:X.autoWait;if(S.auto&&autoOk()&&P.t>=w){const A=P.o.filter(q=>!bnSw(q)),k=A.length?A[Math.floor(Math.random()*A.length)]:B.boons.generic.key;bnTake(k);S.texts.push({x:180,y:0,t:3,s:"L'Esprit a choisi : "+bnNm(k)})}}
 function bnPortal(W){const X=B.boons;if(!X)return;S.bnW=S.wave;S.bnQ=(S.bnQ||0)+Math.min(X.portalMax,Math.floor(W/X.portalPer))}
 // Ecran de choix : 3 cartes, toucher une carte puis la retoucher pour confirmer
 function bnRects(n){return Array.from({length:n},(_,i)=>({x:16,y:146+i*122,w:328,h:112}))}
-function bnCard(r,k,sel,own){const t=bnT(k),X=B.boons,f=X.fams[t.fam],l=bnL(k),c=f?f.color:'#8cc76a',gen=!Array.isArray(t.v);
+function bnCard(r,k,sel,own){if(bnSw(k))return bnSwCard(r,k,sel);const t=bnT(k),X=B.boons,f=X.fams[t.fam],l=bnL(k),c=f?f.color:'#8cc76a',gen=!Array.isArray(t.v);
  ppanel(r.x,r.y,r.w,r.h,sel?'#2c3a26':'#221a2e');g.fillStyle=c;g.fillRect(r.x+5,r.y+5,6,r.h-10);if(sel){g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);g.lineWidth=1}
  g.textAlign='left';g.font='16px Pix,monospace';g.fillStyle='#f4ecd8';g.fillText(t.name,r.x+20,r.y+25);
  g.font='11px Pix,monospace';g.textAlign='right';g.fillStyle=c;g.fillText(own?(gen?'x'+l:'Rang '+bnRom(l)):gen?(l?'x'+l+' > x'+(l+1):'Bonus'):l?'Rang '+bnRom(l)+' > '+bnRom(l+1):'Nouveau',r.x+r.w-12,r.y+24);g.textAlign='left';
  g.font='10px Pix,monospace';g.fillStyle=c;{const n=bnFamN(k,1);g.fillText(f?'Famille '+f.name+(n>1?' x'+n+' : resonance +'+bnPct((n-1)*(X.reson||0))+' %':''):'Toujours utile',r.x+20,r.y+40)}
  g.fillStyle='#ddd';if(own){g.font='10px Pix,monospace';wrapT(bnDesc(t,l),56).slice(0,Math.max(1,Math.floor((r.h-46)/13))).forEach((s,i)=>g.fillText(s,r.x+20,r.y+55+i*13))}else{g.font='11px Pix,monospace';wrapT(bnDesc(t,l+1),48).slice(0,3).forEach((s,i)=>g.fillText(s,r.x+20,r.y+58+i*15))}
+ if(sel){g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle='#f2d649';g.fillText('Touche encore pour confirmer',r.x+r.w/2,r.y+r.h-8);g.textAlign='left'}}
+function bnSwCard(r,k,sel){const w=bnSw(k),t=bnT(w.n),o=bnT(w.o),X=B.boons,f=X.fams[t.fam],l=bnL(w.o),c=f?f.color:'#8cc76a';
+ ppanel(r.x,r.y,r.w,r.h,sel?'#2c3a26':'#221a2e');g.fillStyle=bnCol(w.o);g.fillRect(r.x+5,r.y+5,6,(r.h-10)/2);g.fillStyle=c;g.fillRect(r.x+5,r.y+r.h/2,6,(r.h-10)/2);if(sel){g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);g.lineWidth=1}
+ g.textAlign='left';g.font='16px Pix,monospace';g.fillStyle='#f4ecd8';g.fillText(t.name,r.x+20,r.y+25);g.font='11px Pix,monospace';g.textAlign='right';g.fillStyle='#f2d649';g.fillText('Echange, rang '+bnRom(l),r.x+r.w-12,r.y+24);g.textAlign='left';
+ g.font='10px Pix,monospace';g.fillStyle=bnCol(w.o);g.fillText('Remplace '+o.name+' '+bnRom(l)+(f?' (famille '+f.name+')':''),r.x+20,r.y+40);
+ g.fillStyle='#ddd';g.font='11px Pix,monospace';wrapT(bnDesc(t,l),48).slice(0,3).forEach((s,i)=>g.fillText(s,r.x+20,r.y+58+i*15));
  if(sel){g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle='#f2d649';g.fillText('Touche encore pour confirmer',r.x+r.w/2,r.y+r.h-8);g.textAlign='left'}}
 function bnOwned(){const X=B.boons,L=X.list.filter(t=>bnL(t.key)).map(t=>t.name+' '+bnRom(bnL(t.key)));if(bnL(X.generic.key))L.push(X.generic.name+' x'+bnL(X.generic.key));return L}
 function drawBoon(){const P=S.bnP,X=B.boons;if(!P||!X)return;g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.textAlign='center';pbanner('Benediction de la foret',180,92,'#3a5a2a');

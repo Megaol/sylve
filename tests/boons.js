@@ -20,7 +20,7 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6},t
    S=fresh(null);Object.assign(S,{title:false,tutDone:true,news:0,away:null,gift:null,best:prof.best,rings:prof.rings,auto:0,seeds:0});B.seedUpgrades.forEach(u=>S.up[u.key]=Math.min(u.max,prof.up));S=fresh(S);S.title=false;S.tips={all:1};
    const act=()=>{
     // benedictions : aucune, au hasard, ou robot coherent
-    if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else if(pol==='hasard')bnTake(o[Math.floor(Math.random()*o.length)]);else if(pol==='force'){const w=F.benedictions.find(x=>o.includes(x)&&bnL(x)<B.boons.ranks)||o.find(x=>!bnT(x).fam);if(w)bnTake(w);else if(!(bnRr()>0&&bnReroll()))bnTake(o[0])}else bnPick()}
+    if(S.bnP){const o=S.bnP.o;if(!pol)S.bnP=null;else if(pol==='hasard')bnTake(o[Math.floor(Math.random()*o.length)]);else if(pol==='force'){const w=F.benedictions.find(x=>o.includes(x)&&bnL(x)<B.boons.ranks)||o.find(x=>bnT(x)&&!bnT(x).fam);if(w)bnTake(w);else if(!(bnRr()>0&&bnReroll()))bnTake(o[0])}else bnPick()}
     // carrefour : Sentier sans choix, au hasard, ou selon l'equipe pour le robot coherent
     if(S.cfP){const o=S.cfP.o;cfTake(!pol?o[0]:pol==='hasard'?o[Math.floor(Math.random()*o.length)]:cfBot(o))}
     // menaces : seul le robot coherent lit l'annonce (il ne pose pas un type gene et remplace ses gardiens genes)
