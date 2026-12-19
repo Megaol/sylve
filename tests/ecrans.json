@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 80,
+ "ecrans": 81,
  "erreursPage": [],
  "detail": [
   {
@@ -326,6 +326,14 @@
   {
    "ecran": "carrefour-choix",
    "textes": 23,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "carrefour-carapaces",
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],

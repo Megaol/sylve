@@ -1,5 +1,5 @@
 // Sylve - Vagues, entree des boss, morts des monstres, boucle de jeu update() (decoupe de game.js, v1.23 ; ordre de chargement dans index.html)
-function pickType(bi){const bm=B.biomes[bi],ok=Object.entries(B.monsters).filter(([k,m])=>!m.boss&&S.wave>=m.from&&(m.minBiome||0)<=bi);const wt=([k,m])=>m.weight*((bm.weights&&bm.weights[k]!=null)?bm.weights[k]:1)*mnW(k);
+function pickType(bi){const bm=B.biomes[bi],ok0=Object.entries(B.monsters).filter(([k,m])=>!m.boss&&S.wave>=m.from&&(m.minBiome||0)<=bi),vo=varO(),ok1=vo&&vo.only?ok0.filter(([k,m])=>m[vo.only]):[],ok=ok1.length?ok1:ok0;const wt=([k,m])=>m.weight*((bm.weights&&bm.weights[k]!=null)?bm.weights[k]:1)*mnW(k);
  let w=ok.reduce((a,e)=>a+wt(e),0),r=Math.random()*w;for(const e of ok){r-=wt(e);if(r<=0)return e[0]}return ok[0][0]}
 function spawn(){S.wave++;S.hw=0;S.best=Math.max(S.best||0,S.wave);hidRun();if(S.rec0>=5&&S.wave===S.rec0+1){S.rec0=-1;toast('Nouveau record !');sfx('record')}dailyCheck();weeklyCheck();mileCheck();qEv('wave',S.wave);sfx('wave');const bi=biomeIdx(S.wave),bm=B.biomes[bi];
  Object.values(B.monsters).forEach(m=>{if(m.label&&m.from===S.wave)toast('Nouveau : '+m.label)});

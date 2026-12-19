@@ -50,6 +50,7 @@ const SC=[
  ['assaut-tenaille','S.wave=62;S.frB=frBk(62);S.fr={k:"tenaille",a:60};S.frN=null;S.frNb=S.frB+1'],
  ['carrefour','S.wave=29;S.cfH={1:"brouillard"};S.cfP={o:["sentier","autel","defile"],sel:-1,t:5,a:5,s:5,bi:2,fa:300}'],
  ['carrefour-choix','S.auto=1;S.wave=49;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","nuit","source"],sel:1,t:5,a:5,s:5,bi:3,fa:0}'],
+ ['carrefour-carapaces','S.auto=0;S.wave=49;S.cfH={1:"sentier",2:"brouillard"};S.cfP={o:["sentier","carapaces","clairiere"],sel:1,t:5,a:5,s:5,bi:3,fa:0}'],
  ['carrefour-3','S.auto=0;S.wave=74;S.cfH={1:"autel",2:"defile",3:"nuit"};S.cfP={o:["sentier","brouillard","clairiere"],sel:-1,t:5,a:5,s:5,bi:4,fa:0}'],
  ['carrefour-4','S.wave=99;S.cfH={1:"autel",2:"defile",3:"nuit",4:"clairiere"};S.cfP={o:["sentier","taniere","defile"],sel:2,t:5,a:5,s:5,bi:5,fa:240}'],
  ['carrefour-5','S.wave=149;S.cfH={1:"tempete",2:"source",3:"nuit",4:"clairiere",5:"taniere",6:"sentier"};S.cfP={o:["sentier","tempete","source"],sel:-1,t:5,a:5,s:5,bi:7,fa:0}'],
