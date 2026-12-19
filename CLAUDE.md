@@ -1,7 +1,7 @@
 # Sylve
 Tower defense incrémental pixel art (arbre à défendre), jeu web mobile, sans build.
 - Code : index.html + game.js (base, BUILD) + js/*.js dans l'ordre d'index.html : effets, regles, benedictions (choix 1 parmi 3 en partie, donnees B.boons), deplacer (glisser un gardien : deplacer, echanger, retirer ; B.rearr), assauts (direction des vagues par blocs de 5 ; B.front), carrefour (choix d'un chemin = regle du monde a chaque nouveau monde : Sentier, un pari, un prudent ; B.variants), menaces (une menace par monde des le Marais, qui gene certains types de gardiens, annoncee 3 vagues avant ; B.threats), menus, combat (update), dessin (draw), entrees (tap + demarrage). Scripts classiques partageant la portee globale : pas de code execute au chargement qui appelle un fichier suivant. Équilibrage uniquement dans data/balance.json.
-- Design : fiche-de-jeu.md. Coût cible 0 EUR. Réponses en français.
+- Design : fiche-de-jeu.md ; jeux de reference de Corentin (Evil Hunter Tycoon, Coop TD) : INSPIRATIONS.md. Coût cible 0 EUR. Réponses en français.
 - Garder les fichiers courts ; ne pas relire tout le dépôt, lire seulement ce qui est utile.
 
 - IMPORTANT cache : a chaque modification, incrementer BUILD/VERSION dans game.js, "build" dans data/balance.json ?v=N dans index.html (toutes les balises script) et V dans sw.js ; un nouveau fichier js/ va aussi dans FILES de sw.js (jamais modifier un fichier sans changer son ?v).
