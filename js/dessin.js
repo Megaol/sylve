@@ -32,7 +32,7 @@ function draw(){ZT=0;
  {const now=performance.now();if(!S.menu&&!S.over&&!S.title&&!S.away&&!S.gift)drawTip(Math.min(0.1,(now-(TIPL||now))/1000));TIPL=now}
  if(!S.over&&!S.menu&&!S.title&&!S.tutDone){const m=TUT[S.tut||0];ppanel(10,70,340,44,'#221a2e');g.fillStyle='#fff';g.font='12px Pix,monospace';g.textAlign='center';g.fillText(m[0],180,89);g.fillText(m[1],180,105);g.textAlign='left'}
  if(!S.over&&!S.menu){pbtn(236,612,44,20,'#3a3046');g.fillStyle='#f2d649';g.font='11px Pix,monospace';g.textAlign='center';g.fillText('Vit. x'+(S.speed||1),258,626);g.textAlign='left';pbtn(176,612,54,20,'#3a3046');g.fillStyle='#e8d9a0';g.font='11px Pix,monospace';g.textAlign='center';g.fillText(AU.mus?'Mus.: oui':'Mus.: non',203,626);g.textAlign='left';pbtn(292,612,60,20,'#3a3046');g.fillStyle='#e8d9a0';g.font='11px Pix,monospace';g.textAlign='center';g.fillText(AU.on?'Son: oui':'Son: non',322,626);g.textAlign='left'}
- drawWrath();g.fillStyle='rgba(255,255,255,.35)';g.font='10px Pix,monospace';g.fillText('v'+VERSION,6,H-1);
+ drawWrath();drawPrey();g.fillStyle='rgba(255,255,255,.35)';g.font='10px Pix,monospace';g.fillText('v'+VERSION,6,H-1);
  if(S.over||S.menu)drawMenu();
  if(S.title)drawTitle(T);else if(S.away)drawAway();else if(S.news)drawNews(T);else if(S.gift)drawGift(T);
  if(LORE){LORE.t-=1/60;if(LORE.t<=0)LORE=null;else if(!S.menu&&!S.over){g.globalAlpha=Math.min(1,LORE.t);g.fillStyle='rgba(10,6,20,.7)';g.fillRect(0,156,W,30);g.fillStyle='#e8d9a0';g.font='11px Pix,monospace';g.textAlign='center';g.fillText(LORE.s,180,175);g.textAlign='left';g.globalAlpha=1}}

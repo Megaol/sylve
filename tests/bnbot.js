@@ -57,3 +57,5 @@ window.mnPivot=function(tous){if(!window.MNBOT||!B.threats||!B.rearr||S.mons.len
 // Robot explorateur (tests/boons.js) : chaque dalle recoit un type tire au hasard parmi tous les types debloques (doublons permis),
 // pour faire jouer les equipes que les autres robots ne posent jamais et trouver celles qui s'emballent
 window.exPose=function(i){const P=S._ex=S._ex||{},all=Object.keys(B.guardians).filter(k=>!glk(B.guardians[k])&&!mnAvoid(k));if(!all.length)return null;if(!P[i]||!all.includes(P[i]))P[i]=all[Math.floor(Math.random()*all.length)];return S.sap>=B.guardians[P[i]].cost?P[i]:null};
+// Appel de la proie (v1.73) : le joueur qui lit le jeu appelle entre deux vagues, arbre en forme, et s'arrete apres une proie qui a touche l'arbre
+window.prBot=function(){if(typeof prCan!=='function'||!prCan())return;if(S.hp>S.maxhp*0.8&&!S.mons.length&&(S.prK||0)>=(S.prN||0))prCall()};
