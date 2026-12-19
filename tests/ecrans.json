@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 81,
+ "ecrans": 83,
  "erreursPage": [],
  "detail": [
   {
@@ -53,7 +53,7 @@
   },
   {
    "ecran": "graines-onglet3",
-   "textes": 12,
+   "textes": 13,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -606,6 +606,22 @@
   {
    "ecran": "fin-de-partie",
    "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fin-de-partie-pub",
+   "textes": 32,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "plus-soutien",
+   "textes": 13,
    "hors": [],
    "chevauche": [],
    "resserre": [],

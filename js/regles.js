@@ -130,7 +130,7 @@ function runSeeds(){return Math.floor(runSeeds0()*endurM())}
 // Coffre du record (v1.55) : battre son record donne un coffre a la fin de la partie (graines en plus, parfois un charme)
 function chestOk(){const C=B.chest;return C&&(S.recStart||0)>=C.minBest}
 function chestCheck(){const C=B.chest;S.chest=null;if(!chestOk()||S.wave<=S.recStart)return;const s=Math.max(C.min,Math.round(S.gained*C.frac));let c=0;if(B.charms&&S.best>=B.charms.from){const n0=JSON.stringify(S.charms);chDrop(C.charmP,true);c=JSON.stringify(S.charms)!==n0?1:0}S.seeds+=s;S.chest={s,c};S.stats.chests=(S.stats.chests||0)+1;if(S.view!=='run')toast('Coffre du record : +'+s+' graines'+(c?' et un charme':''));sfx('record')}
-function rebirth(){endRun();S=fresh(S);if(S.portal&&portalOk()&&!S.chal){const W=portalW(),v=portalSap(W);S.wave=W-1;S.pStart=W;S.sap+=v;S.total+=v;S.timer=B.portal.delay;bnPortal(W);S.texts.push({x:180,y:0,t:3,s:'Portail : vague '+W});toast('Portail : depart vague '+W+' avec '+fmtI(v)+' seve')}}
+function rebirth(){endRun();pubPlay(1);S=fresh(S);if(S.portal&&portalOk()&&!S.chal){const W=portalW(),v=portalSap(W);S.wave=W-1;S.pStart=W;S.sap+=v;S.total+=v;S.timer=B.portal.delay;bnPortal(W);S.texts.push({x:180,y:0,t:3,s:'Portail : vague '+W});toast('Portail : depart vague '+W+' avec '+fmtI(v)+' seve')}}
 
 // Cadeau de connexion quotidienne (v1.44) : 1 cadeau par jour, serie de 7 jours (jour manque = retour au jour 1)
 function loginCheck(){const L0=B.login;if(window.NODAILY||!L0||!S.tutDone||(S.best||0)<L0.minBest)return;const k=dayKey(),L=S.login||{};if(L.last===k)return;
