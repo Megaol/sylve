@@ -40,6 +40,7 @@ window.cfScore=function(k){const v=cfT(k),types=S.guards.map(u=>u.type),nb=t=>ty
  if(v.safe)return 0;
  if(prud)return late?(v.front?2.5:v.heal?(hp<0.8?2.2:1.5):2):v.heal&&hp<0.35?1:-1;
  if(late)return -1;
+ if(v.only==='plate')return (nb('abeille')+nb('luciole')+nb('herisson'))/n<=0.34?1.8:0.4;
  if(v.rcap)return (nb('archer')+nb('chouette')*2)/n<=0.34?2:0.5;
  if(v.hp&&v.sap)return 2;
  if(v.boon)return 1.5;

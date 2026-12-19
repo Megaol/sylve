@@ -4,7 +4,7 @@
 // S.cfW vague deja traitee, S.cfH {monde:cle} chemins de la partie, S.cfA cote du Defile, S.var chemin du monde en cours (lu par varO(), wxV() et cfV()).
 function cfT(k){return B.variants.list.find(q=>q.key===k)}
 function cfV(f){const v=varO();return (v&&v[f])||0}
-function cfOk(q){if(q.boon&&!B.boons)return false;if(q.front&&(!B.front||S.wave+1<B.front.from))return false;return true}
+function cfOk(q){if(q.boon&&!B.boons)return false;if(q.only){const w=S.wave+1,bi=biomeIdx(w);if(!Object.values(B.monsters).some(m=>m[q.only]&&!m.boss&&(m.from||0)<=w&&(m.minBiome||0)<=bi))return false}if(q.front&&(!B.front||S.wave+1<B.front.from))return false;return true}
 function cfDue(){const X=B.variants;if(!X||!X.pick||!S.tutDone)return false;const w=S.wave+1,bi=biomeIdx(w);return bi!==biomeIdx(S.wave)&&bi>=X.minBiome&&(S.best||0)>=X.from&&(S.cfW||0)<w}
 function cfRoll(){const X=B.variants,s=X.list.find(q=>q.safe),pk=kd=>{const L=X.list.filter(q=>q.kind===kd&&cfOk(q));return L.length?L[Math.floor(Math.random()*L.length)].key:null};return [s&&s.key,pk('pari'),pk('prudent')].filter(k=>k)}
 function cfOpen(){const o=cfRoll();S.cfW=S.wave+1;if(o.length<2)return false;const D=B.front?B.front.dirs:[0];S.cfP={o,sel:-1,t:0,a:0,s:0,bi:biomeIdx(S.wave+1),fa:D[Math.floor(Math.random()*D.length)]};S.pick=null;S.grow=false;S.evo=null;S.bnS=0;if(typeof INFO!=='undefined')INFO=null;if(typeof DRG!=='undefined')DRG=null;sfx('world');return true}
