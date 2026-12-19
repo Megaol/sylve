@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
 (async()=>{const port=srv.address().port,b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${port}/index.html`);await p.waitForTimeout(1500);await p.addScriptTag({path:path.join(__dirname,'bnbot.js')});await p.evaluate(([pol,cf])=>{window.BNPOL=pol;window.MNBOT=pol!=='rand';window.CFPOL=cf||(pol==='rand'?'rand':pol==='expert'?'bot':'avg')},[process.env.BN||'smart',process.env.CF||'']);
- const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52,76,101]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}return {ERR,out,version:VERSION}});
+ const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52,76,101]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}try{const w0=S.stats.wrath||0;S.mons=[];S.over=false;wrath();out.push(S.stats.wrath-w0===1?'ok':'colere compte '+(S.stats.wrath-w0)+' fois')}catch(e){out.push('colere: '+e.message)}return {ERR,out,version:VERSION}});
  const sim=await p.evaluate((H)=>{
   window.NODAILY=true;S=fresh(null);S.title=false;S.tutDone=true;const dt=0.05,steps=Math.round(H*3600/dt),firsts={},runs=[];let t=0,runBest=0;
   const keys=Object.keys(B.guardians);
