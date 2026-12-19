@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 79,
+ "ecrans": 80,
  "erreursPage": [],
  "detail": [
   {
@@ -61,6 +61,14 @@
   },
   {
    "ecran": "options",
+   "textes": 15,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "options-auto",
    "textes": 15,
    "hors": [],
    "chevauche": [],
@@ -237,7 +245,7 @@
   },
   {
    "ecran": "benediction-debut",
-   "textes": 23,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "resserre": [],
