@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 87,
+ "ecrans": 88,
  "erreursPage": [],
  "detail": [
   {
@@ -653,7 +653,7 @@
   },
   {
    "ecran": "bilan",
-   "textes": 32,
+   "textes": 34,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -661,7 +661,15 @@
   },
   {
    "ecran": "bilan-chemins",
-   "textes": 38,
+   "textes": 40,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan-rythme",
+   "textes": 32,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -669,7 +677,7 @@
   },
   {
    "ecran": "bilan-message",
-   "textes": 33,
+   "textes": 35,
    "hors": [],
    "chevauche": [],
    "resserre": [],
