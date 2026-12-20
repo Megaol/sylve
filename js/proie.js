@@ -1,5 +1,5 @@
 // Sylve - Appel de la proie (v1.73, N8) : un bouton appelle un monstre de prime (elite du monde, PV sur ceux du boss, plus dur a chaque appel de la partie).
-// Le tuer : +1 relance de benediction et de la seve ; s'il touche l'arbre : gros degats. Un appel a la fois, attente entre deux. Auto n'appelle jamais. Donnees : B.prey. Etat : S.prN (appels de la partie), S.prK (proies tuees), S.prCd (attente)
+// Le tuer : +1 relance de benediction et de la seve ; s'il touche l'arbre : gros degats. Un appel a la fois, attente entre deux. Auto n'appelle que si l'option Auto appelle les proies est mise (v1.84). Donnees : B.prey. Etat : S.prN (appels de la partie), S.prK (proies tuees), S.prCd (attente)
 function prOk(){const X=B.prey;return !!(X&&S&&S.tutDone&&!S.title&&S.wave>=X.from&&S.chal!=='calme')}
 function prOn(){return S.mons.some(m=>m.pr&&m.hp>0)}
 function prCan(){return prOk()&&!S.over&&!(S.prCd>0)&&!prOn()&&!S.bnP&&!S.cfP}
@@ -10,7 +10,9 @@ function prCall(){if(!prCan())return false;const X=B.prey,n=S.prN||0,bi=biomeIdx
 // Recompense (appelee a la mort, a la place de celle du mini-boss) : s = seve du monstre tue
 function prKill(m,s){const X=B.prey,n=Math.max(0,(S.prN||1)-1),v=s*X.sapMul*(1+X.sapGrow*n);S.sap+=v;S.total+=v;if(S.run)S.run.sap=(S.run.sap||0)+v;const rr=bnRr()<X.rrMax;if(rr)S.bnR=bnRr()+1;S.stats.preyK=(S.stats.preyK||0)+1;S.prK=(S.prK||0)+1;
  S.texts.push({x:m.x,y:m.y-20,t:2.2,s:'Proie vaincue ! +'+fmtI(v)+' seve'+(rr?', +1 relance':'')});burst(m.x,m.y,'#ffe680',24);sfx('bossKill')}
-function prHit(){return S.maxhp*B.prey.hit}
+// v1.84 : option Auto « appelle les proies » (S.autoPr) : entre deux vagues, arbre a plus de 80 %, arret pour la partie apres une proie manquee (S.prMiss). C'est la conduite mesuree en v1.73 (+2 vagues au record 50 ; appeler des que possible coutait 5 vagues).
+function autoPrey(){if(!S.auto||!S.autoPr||S.prMiss||S.mons.length||S.hp<S.maxhp*0.8||!prCan()||(typeof autoOk==='function'&&!autoOk()))return;prCall()}
+function prHit(){S.prMiss=1;return S.maxhp*B.prey.hit}
 // Bouton en bas a gauche, au-dessus de la barre du prochain monde : attente, proie en cours, ou pret
 function prRect(){return{x:6,y:528,w:100,h:18}}
 function prVis(){return prOk()&&!S.over&&!S.menu&&!S.view&&!S.qOpen&&!S.bnP&&!S.cfP&&!S.bnS&&!S.rm&&S.pick===null&&!S.grow&&S.evo==null&&!S.away&&!S.news&&!S.gift}
