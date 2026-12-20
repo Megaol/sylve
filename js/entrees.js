@@ -109,8 +109,10 @@ fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=
  if(!S)S=fresh(null);else if(S.over)S=fresh(S);
  else{S.pick=null;S.menu=false;const O=B.offline,away=Math.min(offCap()*3600,Math.max(0,(Date.now()-(S.t||Date.now()))/1000)),lv=S.guards.reduce((a,u)=>a+u.lv,0),gain=Math.floor((1+snV('cloche'))*(1+relSum('offline'))*(1+hbV('reveil'))*(1+rtV('memoire'))*away*O.rate*(1+stage())*(1+O.perLevel*lv)*sapM());S.sap+=gain;S.total+=gain;S.mons=[];if(away>=O.minSeconds&&gain>0)S.away={s:Math.round(away),sap:gain,capped:away>=offCap()*3600-1}}
  S.title=true;S.gift=null;if(RESTORED)toast('Sauvegarde abîmée : copie de secours chargée');
- let last=performance.now(),acc=0;
- (function loop(n){const dt=Math.min(0.1,(n-last)/1000);{const ft=n-last;if(ft>0&&ft<200){PERF.avg=PERF.avg*0.97+ft*0.03;if(PERF.avg>24)PERF.low=1;else if(PERF.avg<15)PERF.low=0}}last=n;
+ let last=performance.now(),acc=0,fc=0;
+ // v1.78 : le premier dessin attend la police pixel (2 s au plus) : Safari peut garder la police de secours pour un texte dessine avant son chargement (le 2e lancement, police en cache, etait juste)
+ const go=()=>{if(go.d)return;go.d=1;g.font='10px monospace';last=performance.now();(function loop(n){if(++fc%30===0)cvFit();const dt=Math.min(0.1,(n-last)/1000);{const ft=n-last;if(ft>0&&ft<200){PERF.avg=PERF.avg*0.97+ft*0.03;if(PERF.avg>24)PERF.low=1;else if(PERF.avg<15)PERF.low=0}}last=n;
   try{if(!ERR){for(let k=0;k<(S.speed||1);k++)update(dt);draw();drawBI();acc+=dt;if(acc>5){save();acc=0}}else drawErr()}catch(e){ERR=String(e&&e.message||e)+' @'+String((e&&e.stack||'').split('\n')[0]).slice(-60);drawErr()}
-  requestAnimationFrame(loop)})(last);
+  requestAnimationFrame(loop)})(last)};
+ try{if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('12px Pix'),new Promise(r=>setTimeout(r,2000))]).then(go,go)}else go()}catch(e){go()}
 });
