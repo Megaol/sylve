@@ -6,11 +6,13 @@ let TSH=1,REPAIRED=0,NEWSV=161,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,
 // v1.78 : taille du canevas calculee depuis la boite reelle de la page (body fixe), recalculee au moindre changement : au premier lancement d'une appli d'ecran d'accueil, iOS donne parfois une mauvaise hauteur (100dvh) puis la corrige sans prevenir.
 let FITK='';function cvFit(){const b=document.body;if(!b)return;const w=b.clientWidth||innerWidth,h=b.clientHeight||innerHeight;if(!w||!h)return;const k=w+'x'+h;if(k===FITK)return;FITK=k;const s=Math.min(w/W,h/H);cv.style.width=Math.floor(W*s)+'px';cv.style.height=Math.floor(H*s)+'px';cv.style.maxWidth='none'}
 ['resize','orientationchange','pageshow','load'].forEach(e=>window.addEventListener(e,()=>{FITK='';cvFit();setTimeout(cvFit,120)}));if(window.visualViewport)visualViewport.addEventListener('resize',()=>{FITK='';cvFit()});cvFit();[60,300,1000,2500].forEach(t=>setTimeout(()=>{FITK='';cvFit()},t));
-const BUILD=178,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=179,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],DEAD=[],GUARDS=[],WHT={},PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,GJ=0,AMB=[],lastDraw=0;
 // Zoom de la carte (v1.56) : pincer, molette ou bouton Zoom ; centre sur l'arbre, 0.6 a 1.25, garde dans OPT.zoom
 const ZMIN=0.6,ZMAX=1.25;let ZM=Math.max(ZMIN,Math.min(ZMAX,+OPT.zoom||1));
-function zOn(){ZT++;g.save();g.translate(CX,CY);g.scale(ZM,ZM);g.translate(-CX,-CY)}
+// v1.79 : coup de grace d'un boss = ralenti (le temps du jeu passe a 25 % puis revient) et zoom leger vers lui (Effets oui)
+let SLO=null;function sloK(){if(!SLO)return 0;const p=SLO.t/SLO.d;return Math.min(1,p*3)}
+function zOn(){ZT++;g.save();const k=sloK();if(k>0){const z=1+0.12*k;g.translate(SLO.x,SLO.y);g.scale(z,z);g.translate(-SLO.x,-SLO.y)}g.translate(CX,CY);g.scale(ZM,ZM);g.translate(-CX,-CY)}
 function zOff(){ZT=Math.max(0,ZT-1);g.restore()}
 // Largeur maximale d'un texte d'ecran pose en x (selon l'alignement) : au-dela, fillText le resserre au lieu de le laisser sortir de l'ecran (texte grand ou classique). Pas dans le monde zoome (ZT).
 let ZT=0;function txM(x){if(ZT)return null;const a=g.textAlign,m=a==='center'?2*Math.min(x,W-x)-4:a==='right'||a==='end'?x-2:W-x-2;return m>8?m:null}

@@ -628,7 +628,8 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.75,
- "build": 178,
+ "build": 179,
+ "slowmo": 1.2,
  "biomes": [
   {
    "name": "Foret",
