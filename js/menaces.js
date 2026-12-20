@@ -12,7 +12,7 @@ function mnOk(t,bi){const w=B.biomes[bi].from;return !t.mul||Object.keys(t.mul).
 function mnRoll(bi){const X=B.threats;if(!X||bi<X.minBiome||!B.biomes[bi]||(S.best||0)<(X.from||0))return null;if(window.MNFORCE!==undefined)return window.MNFORCE;const L=X.list.filter(t=>mnOk(t,bi)&&t.key!==S.mn);return L.length?L[Math.floor(Math.random()*L.length)].key:null}
 // Appele par spawn() a chaque vague : au changement de monde la menace annoncee devient celle du monde, et la suivante est tiree
 // (pas de menace dans une Epreuve ; une partie deja en cours lors de la mise a jour garde son monde sans menace)
-function mnTick(bi,chg){if(!B.threats||!S.tutDone||S.chal)return;const first=S.mnNb==null;if(!first&&!chg)return;S.mn=first?(S.wave>1&&!S.guards.length?mnRoll(bi):null):S.mnNb===bi?(S.mnN||null):mnRoll(bi);S.mnN=mnRoll(bi+1);S.mnNb=bi+1;
+function mnTick(bi,chg){if(!B.threats||!S.tutDone||S.chal)return;const first=S.mnNb==null;if(!first&&!chg)return;S.mn=first?(S.wave>1&&!S.guards.length?mnRoll(bi):null):S.mnNb===bi?(S.mnN||null):mnRoll(bi);if(S.mn)(S.mnH=S.mnH||{})[bi]=S.mn;S.mnN=mnRoll(bi+1);S.mnNb=bi+1;
  const t=mnO();if(t){S.stats.threats=(S.stats.threats||0)+1;S.texts.push({x:180,y:246,t:4.5,s:'MENACE : '+t.name.toUpperCase()})}}
 // Gardien gene par la menace du monde (next : par celle du monde suivant)
 function mnWk(t,type){return !!(t&&t.weak&&t.weak.includes(type)&&!(t.unless&&bnL(t.unless)>0))}

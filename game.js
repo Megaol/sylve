@@ -6,7 +6,7 @@ let TSH=1,REPAIRED=0,NEWSV=161,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,
 // v1.78 : taille du canevas calculee depuis la boite reelle de la page (body fixe), recalculee au moindre changement : au premier lancement d'une appli d'ecran d'accueil, iOS donne parfois une mauvaise hauteur (100dvh) puis la corrige sans prevenir.
 let FITK='';function cvFit(){const b=document.body;if(!b)return;const w=b.clientWidth||innerWidth,h=b.clientHeight||innerHeight;if(!w||!h)return;const k=w+'x'+h;if(k===FITK)return;FITK=k;const s=Math.min(w/W,h/H);cv.style.width=Math.floor(W*s)+'px';cv.style.height=Math.floor(H*s)+'px';cv.style.maxWidth='none'}
 ['resize','orientationchange','pageshow','load'].forEach(e=>window.addEventListener(e,()=>{FITK='';cvFit();setTimeout(cvFit,120)}));if(window.visualViewport)visualViewport.addEventListener('resize',()=>{FITK='';cvFit()});cvFit();[60,300,1000,2500].forEach(t=>setTimeout(()=>{FITK='';cvFit()},t));
-const BUILD=179,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=180,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],DEAD=[],GUARDS=[],WHT={},PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,GJ=0,AMB=[],lastDraw=0;
 // Zoom de la carte (v1.56) : pincer, molette ou bouton Zoom ; centre sur l'arbre, 0.6 a 1.25, garde dans OPT.zoom
 const ZMIN=0.6,ZMAX=1.25;let ZM=Math.max(ZMIN,Math.min(ZMAX,+OPT.zoom||1));

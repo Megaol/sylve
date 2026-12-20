@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 83,
+ "ecrans": 84,
  "erreursPage": [],
  "detail": [
   {
@@ -630,6 +630,14 @@
   {
    "ecran": "bilan",
    "textes": 32,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan-chemins",
+   "textes": 38,
    "hors": [],
    "chevauche": [],
    "resserre": [],

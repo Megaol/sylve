@@ -88,6 +88,7 @@ const SC=[
  ['fin-de-partie-pub','S.over=true;S.menu=true;S.view=null;PUB.ok=true;S.adX=0;S.gained=12'],
  ['plus-soutien','S.menu=true;S.view=null;S.mtab=2'],
  ['bilan','S.over=true;S.menu=true;S.view="run";S.gained=37;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2,meute:1,brume:3,marque:2}'],
+ ['bilan-chemins','S.over=true;S.menu=true;S.view="run";S.gained=37;S.chest={s:12,c:1};S.cfH={1:"brouillard",2:"sentier",3:"carapaces",4:"defile"};S.mnH={1:"volants",2:"cuirasses",3:"vifs",4:"volants"};S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2}'],
  ['bilan-message','S.over=true;S.menu=true;S.view="run";S.gained=37;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2,meute:1,brume:3,marque:2};TOAST.s="Succes : Chasseur de boss (+4 graines)";TOAST.until=performance.now()+60000;LORE={s:"Le froid mord les racines. L arbre doit tenir.",t:6}'],
  ['menu-nouveau-monde','S.menu=true;S.view=null;S.mtab=0;LORE={s:"Le froid mord les racines. L arbre doit tenir.",t:6}'],
  ['texte-grand','OPT.tsz=1;S.menu=true;S.view=null;S.mtab=0'],
