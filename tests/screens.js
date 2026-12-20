@@ -22,6 +22,7 @@ const SC=[
  ['succes-2','S.menu=true;S.view="ach";S.achTab=0;S.achP=1'],
  ['succes-3','S.menu=true;S.view="ach";S.achTab=0;S.achP=2'],
  ['succes-4','S.menu=true;S.view="ach";S.achTab=0;S.achP=3;S.ach.h_night=1'],
+ ['records-top','S.menu=true;S.view="ach";S.achTab=1;S.wRec={0:12,1:34,2:62};S.top=[{w:132,t:9000,g:["ronce","chouette","archer"],d:Date.now()},{w:118,t:7300,g:["givre","saule","fee"],d:Date.now()-864e5},{w:97,t:4100,g:["ronce","luciole"],d:Date.now()-2*864e5},{w:62,t:1325,g:["archer"],d:Date.now()-3*864e5},{w:9,t:200,g:[],d:Date.now()-4*864e5}]'],
  ['records','S.menu=true;S.view="ach";S.achTab=1'],
  ['retour-absence','window.NODAILY=0;S.daily=null;S.herb.cur={k:B.herb.list[0].key,end:Date.now()+3e6};S.xp={k:B.expeditions.list[1].key,end:Date.now()-5,dur:60};S.away={s:20000,sap:123456789,capped:false}'],
  ['cadeau-du-jour','S.login={last:dayKey(-1),d:3};S.gift=null;window.NODAILY=0;loginCheck()'],

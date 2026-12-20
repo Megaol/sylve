@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 84,
+ "ecrans": 85,
  "erreursPage": [],
  "detail": [
   {
@@ -108,8 +108,16 @@
    "erreur": null
   },
   {
+   "ecran": "records-top",
+   "textes": 60,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "records",
-   "textes": 44,
+   "textes": 60,
    "hors": [],
    "chevauche": [],
    "resserre": [],

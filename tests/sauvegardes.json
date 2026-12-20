@@ -1,6 +1,6 @@
 {
- "date": "2026-12-20T17:25:12.625Z",
- "version": 178,
+ "date": "2026-12-20T17:34:02.502Z",
+ "version": 181,
  "cas": [
   {
    "sauvegarde": "v020 mid",
@@ -11,7 +11,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 43,
+   "vague_max": 51,
    "resultat": "OK"
   },
   {
@@ -35,7 +35,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 48,
+   "vague_max": 50,
    "resultat": "OK"
   },
   {
@@ -59,7 +59,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 52,
+   "vague_max": 53,
    "resultat": "OK"
   },
   {
@@ -71,7 +71,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 54,
+   "vague_max": 57,
    "resultat": "OK"
   },
   {
@@ -83,7 +83,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 48,
+   "vague_max": 51,
    "resultat": "OK"
   },
   {
@@ -94,7 +94,7 @@
    "ecarts": [],
    "erreurs": [],
    "nan": [],
-   "parties": 3,
+   "parties": 2,
    "vague_max": 52,
    "resultat": "OK"
   },
@@ -107,7 +107,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 53,
+   "vague_max": 56,
    "resultat": "OK"
   },
   {
@@ -119,7 +119,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 2,
-   "vague_max": 73,
+   "vague_max": 76,
    "resultat": "OK"
   },
   {
@@ -131,7 +131,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 2,
-   "vague_max": 79,
+   "vague_max": 84,
    "resultat": "OK"
   },
   {
@@ -143,7 +143,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 2,
-   "vague_max": 88,
+   "vague_max": 87,
    "resultat": "OK"
   },
   {
@@ -167,7 +167,7 @@
    "erreurs": [],
    "nan": [],
    "parties": 3,
-   "vague_max": 63,
+   "vague_max": 65,
    "resultat": "OK"
   },
   {
