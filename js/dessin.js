@@ -157,17 +157,22 @@ function drawRT(){
   g.textAlign='right';g.font='12px Pix,monospace';g.fillStyle=mx?'#8a8':'#e0c8ff';g.fillText(mx?'MAX':c+' anneau'+(c>1?'x':''),r.x+r.w-8,r.y+17);g.textAlign='left';g.globalAlpha=1});
  g.textAlign='center';g.fillStyle='#8a8a7a';g.font='12px Pix,monospace';g.fillText('Touche ailleurs pour revenir',180,H-12);g.textAlign='left'}
 const SIL={};function sil(k){if(SIL[k])return SIL[k];const a=SPR[k];if(!a)return null;const c=document.createElement('canvas');c.width=a.width;c.height=a.height;const x=c.getContext('2d');x.drawImage(a,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#070a09';x.fillRect(0,0,c.width,c.height);return SIL[k]=c}
+// v1.82 : Journal de l'arbre, une page par monde atteint (B.journal), dans la Collection
+function drawJournal(){const J=B.journal||[];g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText("Journal de l'arbre",180,74);let y=96;
+ B.biomes.forEach((b,i)=>{const ok=(S.best||0)>=b.from||i===0;g.textAlign='left';g.font='12px Pix,monospace';g.fillStyle=ok?'#f2d649':'#555';g.fillText(ok?b.name:'??? (vague '+b.from+')',20,y);
+  if(ok&&J[i]){g.font='10px Pix,monospace';g.fillStyle='#cfd8c8';const L=wrapT2(J[i],56);L.forEach((l,j)=>g.fillText(l,24,y+13+j*11));y+=20+L.length*11}else y+=18});
+ g.textAlign='center'}
 function fitImg(im,cx,cy,mw,mh){if(!im)return;const f=Math.min(1,mw/im.width,mh/im.height),w=Math.round(im.width*f),h=Math.round(im.height*f);g.drawImage(im,Math.round(cx-w/2),Math.round(cy-h/2),w,h)}
 function drawCol(){
  pbg('#0c1412');g.textAlign='center';g.fillStyle='#bfe8c8';g.font='20px Pix,monospace';pbanner('Collection',130,32);pbtn(250,14,100,26,'#2f5a4a');g.fillStyle='#fff';g.font='11px Pix,monospace';g.fillText('Gardiens >',302,29);
  const MK=Object.keys(B.monsters),nm=MK.filter(k=>S.seen[k]!=null).length,EV=[];Object.entries(B.evolution.paths).forEach(([t,p])=>p.forEach((q,i)=>EV.push({k:t+'_'+i,n:q.name})));
  const ne=EV.filter(e=>S.evoSeen[e.k]).length,nr=(S.relics||[]).length,RL=B.relics.list;
  g.font='11px Pix,monospace';g.fillStyle='#cfd8e8';g.fillText('Monstres '+nm+'/'+MK.length+'  Formes '+ne+'/'+EV.length+'  Reliques '+nr+'/'+RL.length,180,52);
- const P=S.colP||0;{const tb=(x,l,on)=>{pbtn(x,574,150,28,on?'#2f5a4a':'#22302c');g.fillStyle=on?'#fff':'#9aa';g.font='12px Pix,monospace';g.fillText(l,x+75,593)};tb(22,'Bestiaire',!P);tb(188,'Formes et reliques',P)}
+ const P=S.colP||0;{const tb=(x,l,on)=>{pbtn(x,574,104,28,on?'#2f5a4a':'#22302c');g.fillStyle=on?'#fff':'#9aa';g.font='12px Pix,monospace';g.fillText(l,x+52,593,98)};tb(18,'Bestiaire',!P);tb(128,'Formes, reliques',P===1);tb(238,'Journal',P===2)}
  if(!P){g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Bestiaire (touche un monstre)',180,74);
  MK.forEach((k,i)=>{const cx=30+(i%6)*60,cy=104+Math.floor(i/6)*62,ok=S.seen[k]!=null,M=B.monsters[k];g.fillStyle=M.boss?'#3a2430':'#1e2a26';g.fillRect(cx-28,cy-26,56,58);
   fitImg(ok?SPR[k]:sil(k),cx,cy-2,52,40);g.font='10px Pix,monospace';g.fillStyle=ok?'#ddd':'#666';g.fillText(ok?String(S.seen[k]):'?',cx,cy+28)});
- RLY=0}else{let y=78;g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Formes evoluees',180,y);
+ RLY=0}else if(P===2){drawJournal();RLY=0}else{let y=78;g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Formes evoluees',180,y);
  EV.forEach((e,i)=>{const cx=26+(i%7)*51,cy=y+30+Math.floor(i/7)*46,ok=S.evoSeen[e.k];g.fillStyle='#1e2a26';g.fillRect(cx-24,cy-20,48,42);fitImg(ok?SPR[e.k]:sil(e.k),cx,cy,44,38)});
  y+=30+Math.ceil(EV.length/7)*46;g.font='12px Pix,monospace';g.fillStyle='#e8c8a0';g.fillText('Reliques',180,y);g.textAlign='left';
  g.fillStyle='#8a8a7a';g.font='10px Pix,monospace';g.textAlign='right';g.fillText(nr+'/'+RL.length+' - touche pour l\'effet',346,y);g.textAlign='left';RLY=y;

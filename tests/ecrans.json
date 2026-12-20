@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 85,
+ "ecrans": 87,
  "erreursPage": [],
  "detail": [
   {
@@ -108,6 +108,22 @@
    "erreur": null
   },
   {
+   "ecran": "journal",
+   "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "journal-tout",
+   "textes": 40,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "records-top",
    "textes": 60,
    "hors": [],
@@ -173,7 +189,7 @@
   },
   {
    "ecran": "collection",
-   "textes": 32,
+   "textes": 33,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -181,7 +197,7 @@
   },
   {
    "ecran": "collection-reliques",
-   "textes": 29,
+   "textes": 30,
    "hors": [],
    "chevauche": [],
    "resserre": [],
