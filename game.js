@@ -6,7 +6,7 @@ let TSH=1,REPAIRED=0,NEWSV=161,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,
 // v1.78 : taille du canevas calculee depuis la boite reelle de la page (body fixe), recalculee au moindre changement : au premier lancement d'une appli d'ecran d'accueil, iOS donne parfois une mauvaise hauteur (100dvh) puis la corrige sans prevenir.
 let FITK='';function cvFit(){const b=document.body;if(!b)return;const w=b.clientWidth||innerWidth,h=b.clientHeight||innerHeight;if(!w||!h)return;const k=w+'x'+h;if(k===FITK)return;FITK=k;const s=Math.min(w/W,h/H);cv.style.width=Math.floor(W*s)+'px';cv.style.height=Math.floor(H*s)+'px';cv.style.maxWidth='none'}
 ['resize','orientationchange','pageshow','load'].forEach(e=>window.addEventListener(e,()=>{FITK='';cvFit();setTimeout(cvFit,120)}));if(window.visualViewport)visualViewport.addEventListener('resize',()=>{FITK='';cvFit()});cvFit();[60,300,1000,2500].forEach(t=>setTimeout(()=>{FITK='';cvFit()},t));
-const BUILD=178,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=187,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],DEAD=[],GUARDS=[],WHT={},PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,GJ=0,AMB=[],lastDraw=0;
 // Zoom de la carte (v1.56) : pincer, molette ou bouton Zoom ; centre sur l'arbre, 0.6 a 1.25, garde dans OPT.zoom
 const ZMIN=0.6,ZMAX=1.25;let ZM=Math.max(ZMIN,Math.min(ZMAX,+OPT.zoom||1));
@@ -40,6 +40,7 @@ let TIP=null,TIPL=0;const TIPS=[
  ['path',()=>!!S.var&&S.tutDone&&!S.bnP&&!S.cfP,"Tu as pris un chemin : sa regle vaut pour tout ce monde, son nom est ecrit en haut a droite. Au prochain monde, un nouveau carrefour t'attend."],
  ['front',()=>!!S.fr&&S.tutDone&&!S.bnP&&!S.cfP,"Assaut : pendant 5 vagues, les monstres arrivent du cote des fleches rouges, plus nombreux. Glisse tes gardiens de courte portee (Ronce, Abeille, Herisson) de ce cote. Le bloc suivant est annonce en jaune."],
  ['prey',()=>typeof prOk==='function'&&prOk()&&!S.bnP&&!S.cfP,"Appeler une proie (bouton en bas a gauche) : un monstre de prime bien plus dur. Tue-le pour de la seve et une relance de benediction ; s'il touche l'arbre, il frappe fort. Plus dur a chaque appel."],
+ ['focus',()=>S.tutDone&&S.wave>=6&&S.mons.length>=6&&!FOC&&!S.bnP&&!S.cfP,"Touche un monstre pour le viser : tes gardiens qui l'ont a portee tirent sur lui en premier (viseur rouge). Vise ceux qui vont toucher l'arbre ; touche-le encore pour annuler."],
  ['zoom',()=>S.tutDone&&S.wave>=3&&ZM===1,"Pince la carte a deux doigts (ou touche le bouton Zoom) pour voir plus loin ou plus pres."],
  ['seeds',()=>S.seeds>0&&B.seedUpgrades.some(u=>S.seeds>=upCost(u)&&S.up[u.key]<u.max),'Tu as des graines ! Touche le cadre Graines en haut a droite pour acheter des ameliorations.'],
  ['grow',()=>B.growth&&S.wave>=4&&S.sap>=grCost(B.growth[0])*2,"Trop de seve ? Touche l'arbre : Croissance (degats, cadence, PV, portee) sans limite pour cette partie."],
