@@ -24,10 +24,10 @@ function tap(e){
  if(S.view==='col'&&x>246&&y<42){S.view='gard';return}
  if(S.view==='gard'){tapGard(x,y);return}
  if(S.view==='mon'){const MK=Object.keys(B.monsters).filter(k=>S.seen[k]!=null),i=MK.indexOf(S.mSel);if(y>560&&y<600&&x<120){S.mSel=MK[(i-1+MK.length)%MK.length];return}if(y>560&&y<600&&x>240){S.mSel=MK[(i+1)%MK.length];return}S.view='col';return}
- if(S.view==='col'&&y>570&&y<606){S.colP=x<180?0:1;sfx('ui');return}
+ if(S.view==='col'&&y>570&&y<606){S.colP=x<124?0:x<234?1:2;sfx('ui');return}
  if(S.view==='col'&&!S.colP&&y>78&&y<104+Math.ceil(Object.keys(B.monsters).length/6)*62-30){const MK=Object.keys(B.monsters),c=Math.floor((x-2)/60),r=Math.floor((y-78)/62),k=MK[r*6+c];if(c>=0&&c<6&&k){if(S.seen[k]!=null){S.mSel=k;S.view='mon'}else toast('Monstre jamais vu');return}}
  if(S.view==='ach'&&y>48&&y<80){S.achTab=x<180?0:1;return}if(S.view==='ach'&&!S.achTab&&y>580&&y<612){{const np=Math.ceil(B.achievements.length/11);S.achP=((S.achP||0)+(x<180?-1:1)+np)%np}return}
- if(S.view==='col'&&S.colP&&RLY&&y>RLY+4&&y<RLY+8+Math.ceil(B.relics.list.length/2)*15){const hh=Math.ceil(B.relics.list.length/2),r=B.relics.list[(x<180?0:hh)+Math.max(0,Math.min(hh-1,Math.floor((y-RLY-6)/15)))];if(r)toast((S.relics||[]).includes(r.id)?r.name+' : '+r.desc:(r.minW?'Relique inconnue : boss, record vague '+r.minW:'Relique inconnue : boss, vague '+B.relics.minWave+'+'));return}if(S.view==='run'&&x>90&&x<270&&y>552&&y<586){shareCard();return}if(S.view==='ach'||S.view==='col'||S.view==='run'){S.view=null;return}
+ if(S.view==='col'&&S.colP&&RLY&&y>RLY+4&&y<RLY+8+Math.ceil(B.relics.list.length/2)*15){const hh=Math.ceil(B.relics.list.length/2),r=B.relics.list[(x<180?0:hh)+Math.max(0,Math.min(hh-1,Math.floor((y-RLY-6)/15)))];if(r)toast((S.relics||[]).includes(r.id)?r.name+' : '+r.desc:(r.minW?'Relique inconnue : boss, record vague '+r.minW:'Relique inconnue : boss, vague '+B.relics.minWave+'+'));return}if(S.view==='run'&&x>90&&x<270&&y>552&&y<586){shareCard();return}if(S.view==='run'&&RUNHY&&y>RUNHY-16&&y<RUNHY+6){S.runT=x<180?0:1;sfx('up');return}if(S.view==='ach'||S.view==='col'||S.view==='run'){S.view=null;return}
  if(S.view==='rt'){{const tb=rtTabs().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(tb){S.rtP=tb.r;sfx('ui');return}}const h=rtRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h){S.view=null;return}const t=h.t,c=rtCost(t);if(!rtOpen(t)){const r=t.row||1;toast((r===3?'3e':'2e')+' cercle : '+rtNeed(r)+' niveaux du '+(r===3?'2e':'1er')+' cercle requis');return}if(rtL(t.key)<t.max&&ringFree()>=c){S.rt[t.key]=rtL(t.key)+1;if(t.key==='pousse'&&!S.wave)S.sap=Math.round(S.sap*(1+t.per*rtL(t.key))/(1+t.per*(rtL(t.key)-1)));sfx('up');save()}else toast(rtL(t.key)>=t.max?'Deja au maximum':'Il faut '+c+' anneaux libres');return}
  if(S.over||S.menu){const wasT=S.confirmT;S.confirmT=false;const hit=menuRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);
   if(!hit){S.confirm=false;return}
@@ -42,6 +42,7 @@ function tap(e){
   if(hit.id==='xp'){S.view='xp';return}
   if(hit.id==='oauto'){if(!S.auto){S.auto=1;S.autoSw=0}else if(!S.autoSw&&B.threats)S.autoSw=1;else{S.auto=0;S.autoSw=0}toast(!S.auto?'Mode automatique coupe':S.autoSw?'Auto remplace aussi les gardiens genes par la menace':'Esprit de la foret : pose, ameliorations et Colere automatiques');return}
   if(hit.id==='oconf'){OPT.conf=OPT.conf===0?1:0;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}
+  if(hit.id==='oprey'){S.autoPr=S.autoPr?0:1;toast(S.autoPr?'Auto appelle une proie entre deux vagues, arbre a plus de 80 %, et arrete apres une proie manquee':'Auto n appelle plus de proie');save();return}
   if(hit.id==='otsz'){OPT.tsz=((OPT.tsz|0)+1)%3;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}
   if(hit.id==='ofont'){OPT.font=OPT.font?0:1;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}return}
   if(hit.id==='onum'||hit.id==='ofx'){if(hit.id==='onum')OPT.nums=OPT.nums?0:1;else OPT.fx=OPT.fx?0:1;try{localStorage.setItem('sylveOpt',JSON.stringify(OPT))}catch(e){}if(!OPT.fx){PART.length=0;FX.length=0}if(!OPT.nums)NUM.length=0;return}
@@ -112,7 +113,7 @@ fetch('data/balance.json?v='+BUILD,{cache:'no-store'}).then(r=>r.json()).then(b=
  let last=performance.now(),acc=0,fc=0;
  // v1.78 : le premier dessin attend la police pixel (2 s au plus) : Safari peut garder la police de secours pour un texte dessine avant son chargement (le 2e lancement, police en cache, etait juste)
  const go=()=>{if(go.d)return;go.d=1;g.font='10px monospace';last=performance.now();(function loop(n){if(++fc%30===0)cvFit();const dt=Math.min(0.1,(n-last)/1000);{const ft=n-last;if(ft>0&&ft<200){PERF.avg=PERF.avg*0.97+ft*0.03;if(PERF.avg>24)PERF.low=1;else if(PERF.avg<15)PERF.low=0}}last=n;
-  try{if(!ERR){for(let k=0;k<(S.speed||1);k++)update(dt);draw();drawBI();acc+=dt;if(acc>5){save();acc=0}}else drawErr()}catch(e){ERR=String(e&&e.message||e)+' @'+String((e&&e.stack||'').split('\n')[0]).slice(-60);drawErr()}
+  try{if(!ERR){let ud=dt;if(SLO){SLO.t-=dt;if(SLO.t<=0||S.over||S.menu)SLO=null;else ud=dt*(0.25+0.75*(1-sloK()))}for(let k=0;k<(S.speed||1);k++)update(ud);draw();drawBI();acc+=dt;if(acc>5){save();acc=0}}else drawErr()}catch(e){ERR=String(e&&e.message||e)+' @'+String((e&&e.stack||'').split('\n')[0]).slice(-60);drawErr()}
   requestAnimationFrame(loop)})(last)};
  try{if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('12px Pix'),new Promise(r=>setTimeout(r,2000))]).then(go,go)}else go()}catch(e){go()}
 });

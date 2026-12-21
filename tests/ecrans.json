@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 83,
+ "ecrans": 88,
  "erreursPage": [],
  "detail": [
   {
@@ -69,7 +69,7 @@
   },
   {
    "ecran": "options-auto",
-   "textes": 15,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -108,8 +108,32 @@
    "erreur": null
   },
   {
+   "ecran": "journal",
+   "textes": 31,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "journal-tout",
+   "textes": 40,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "records-top",
+   "textes": 60,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "records",
-   "textes": 44,
+   "textes": 60,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -165,7 +189,7 @@
   },
   {
    "ecran": "collection",
-   "textes": 32,
+   "textes": 33,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -173,7 +197,7 @@
   },
   {
    "ecran": "collection-reliques",
-   "textes": 29,
+   "textes": 30,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -629,6 +653,22 @@
   },
   {
    "ecran": "bilan",
+   "textes": 34,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan-chemins",
+   "textes": 40,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan-rythme",
    "textes": 32,
    "hors": [],
    "chevauche": [],
@@ -637,7 +677,7 @@
   },
   {
    "ecran": "bilan-message",
-   "textes": 33,
+   "textes": 35,
    "hors": [],
    "chevauche": [],
    "resserre": [],
