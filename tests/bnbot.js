@@ -60,3 +60,5 @@ window.mnPivot=function(tous){if(!window.MNBOT||!B.threats||!B.rearr||S.mons.len
 window.exPose=function(i){const P=S._ex=S._ex||{},all=Object.keys(B.guardians).filter(k=>!glk(B.guardians[k])&&!mnAvoid(k));if(!all.length)return null;if(!P[i]||!all.includes(P[i]))P[i]=all[Math.floor(Math.random()*all.length)];return S.sap>=B.guardians[P[i]].cost?P[i]:null};
 // Appel de la proie (v1.73) : le joueur qui lit le jeu appelle entre deux vagues, arbre en forme, et s'arrete apres une proie qui a touche l'arbre
 window.prBot=function(){if(typeof prCan!=='function'||!prCan())return;if(S.hp>S.maxhp*0.8&&!S.mons.length&&(S.prK||0)>=(S.prN||0))prCall()};
+// v1.87 cible designee : le robot coherent vise le monstre le plus proche de l arbre quand il n a pas de cible (mesure : +0,3 a +2,6 vagues au record 50)
+window.focBot=function(){if(typeof focOk!=='function'||focOk())return;let b=null,bd=1e9;S.mons.forEach(m=>{const d=Math.hypot(m.x-CX,m.y-CY);if(m.hp>0&&!(m.bur>0)&&d<bd){bd=d;b=m}});FOC=b};
