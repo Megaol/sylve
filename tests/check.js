@@ -15,6 +15,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
   const rT=[];const act=()=>{if(S.over){runs.push(S.wave);if(rT.length<25)rT.push(S.wave+'@'+Math.round(t/60)+(S.rings?'r'+S.rings:''));const last=runs.slice(-6);if(last.length==6&&Math.max(...last.slice(3))<=Math.max(...last.slice(0,3))&&transGain()>0){S.rings+=transGain();S.stats.transc++;S.seeds=0;S.up=UP0();runs.push('T')}if(B.ringTalents){let b2=true;while(b2){b2=false;const o=B.ringTalents.filter(q=>rtL(q.key)<q.max&&rtOpen(q)).sort((x,y)=>rtCost(x)-rtCost(y))[0];if(o&&ringFree()>=rtCost(o)){S.rt[o.key]=rtL(o.key)+1;b2=true}}}S.stats.rebirths++;if(typeof rebirth=="function"){S.portal=portalOk()?1:0;rebirth()}else S=fresh(S);S.title=false;S.tutDone=true;
      let bought=true;while(bought){bought=false;const ups=B.seedUpgrades.filter(u=>S.up[u.key]<u.max).map(u=>({u,c:upCost(u)})).sort((a,b)=>a.c-b.c);if(ups.length&&S.seeds>=ups[0].c){S.seeds-=ups[0].c;S.up[ups[0].u.key]++;bought=true}}return}
    if(S.bnP){const o=S.bnP.o;if(window.BNPOL==='rand')bnTake(o[Math.floor(Math.random()*o.length)]);else bnPick();bnN++}
+   if(typeof drBot==='function')drBot();
    if(S.cfP){const o=S.cfP.o,k=window.CFPOL==='rand'?o[Math.floor(Math.random()*o.length)]:window.CFPOL==='bot'?cfBot(o):window.CFPOL==='sentier'?o[0]:cfAvg(o);cfK[k]=(cfK[k]||0)+1;cfTake(k)}
    if(S.fr&&(window.BNPOL==='expert'||cfFront()))frFace();
    const st=stage(),n=B.stages[st].slots,plan=window.BNPOL==='expert';if(plan&&bnPivot())rmN++;
