@@ -15,7 +15,9 @@ function autoPrey(){if(!S.auto||!S.autoPr||S.prMiss||S.mons.length||S.hp<S.maxhp
 function prHit(){S.prMiss=1;return S.maxhp*B.prey.hit}
 // Bouton en bas a gauche, au-dessus de la barre du prochain monde : attente, proie en cours, ou pret
 function prRect(){return{x:6,y:528,w:100,h:18}}
-function prVis(){return prOk()&&!S.over&&!S.menu&&!S.view&&!S.qOpen&&!S.bnP&&!S.cfP&&!S.bnS&&!S.rm&&S.pick===null&&!S.grow&&S.evo==null&&!S.away&&!S.news&&!S.gift}
+// Vrai quand rien d'autre n'occupe le bas de l'ecran (sert aussi au bouton du defi, js/defi.js)
+function prFree(){return !S.over&&!S.menu&&!S.view&&!S.qOpen&&!S.bnP&&!S.cfP&&!S.bnS&&!S.rm&&S.pick===null&&!S.grow&&S.evo==null&&!S.away&&!S.news&&!S.gift}
+function prVis(){return prOk()&&prFree()}
 function drawPrey(){if(!prVis())return;const r=prRect(),on=prOn(),cd=S.prCd>0,ok=!on&&!cd;pbtn(r.x,r.y,r.w,r.h,ok?'#7a3a2a':'#33333a');if(cd&&!on){g.fillStyle='#5a3a2a';g.fillRect(r.x+2,r.y+2,(r.w-4)*(1-S.prCd/B.prey.cd),r.h-5)}
  g.textAlign='center';g.font='10px Pix,monospace';g.fillStyle=ok?'#ffe0a0':'#aaa';g.fillText(on?'Proie en chasse':cd?'Proie : '+Math.ceil(S.prCd)+' s':'Appeler une proie '+bnRom((S.prN||0)+1),r.x+r.w/2,r.y+13);g.textAlign='left'}
 function prTap(x,y){const r=prRect();if(!prVis()||x<r.x||x>r.x+r.w||y<r.y-2||y>r.y+r.h+2)return false;if(prOn())toast('Une proie est deja en chasse');else if(S.prCd>0)toast('Prochaine proie dans '+Math.ceil(S.prCd)+' s');else prCall();return true}

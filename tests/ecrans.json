@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 88,
+ "ecrans": 91,
  "erreursPage": [],
  "detail": [
   {
@@ -22,6 +22,30 @@
   {
    "ecran": "proie-attente",
    "textes": 16,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "defi-boss",
+   "textes": 17,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "defi-boss-pris",
+   "textes": 17,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "defi-boss-enrage",
+   "textes": 29,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -421,7 +445,7 @@
   },
   {
    "ecran": "glisser-neige",
-   "textes": 23,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -429,7 +453,7 @@
   },
   {
    "ecran": "glisser-retirer",
-   "textes": 23,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -517,7 +541,7 @@
   },
   {
    "ecran": "menace-annonce-hiver",
-   "textes": 25,
+   "textes": 26,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -549,7 +573,7 @@
   },
   {
    "ecran": "aide",
-   "textes": 29,
+   "textes": 30,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -565,7 +589,7 @@
   },
   {
    "ecran": "aide-menaces",
-   "textes": 25,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -589,7 +613,7 @@
   },
   {
    "ecran": "aide-assauts",
-   "textes": 17,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -597,7 +621,7 @@
   },
   {
    "ecran": "aide-objectifs",
-   "textes": 14,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -605,7 +629,7 @@
   },
   {
    "ecran": "aide-paliers",
-   "textes": 12,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],

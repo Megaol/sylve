@@ -24,7 +24,7 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6},t
     // carrefour : Sentier sans choix, au hasard, ou selon l'equipe pour le robot coherent
     if(S.cfP){const o=S.cfP.o;cfTake(!pol?o[0]:pol==='hasard'?o[Math.floor(Math.random()*o.length)]:cfBot(o))}
     // menaces : seul le robot coherent lit l'annonce (il ne pose pas un type gene et remplace ses gardiens genes)
-    if(pol==='coherent'){bnPivot();mnPivot(true);prBot();focBot()}else if(pol==='explore')mnPivot(true);
+    if(pol==='coherent'){bnPivot();mnPivot(true);prBot();focBot();drBot()}else if(pol==='explore')mnPivot(true);
     if(S.fr)frFace();
     // pose : types varies, ou plan de la famille suivie pour le robot coherent
     const n=B.stages[stage()].slots;
