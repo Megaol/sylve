@@ -108,10 +108,44 @@
    "aoe": 55,
    "slow": 0.35,
    "unlock": 4
-  }
+  },
+  "herisson": {
+   "label": "Herisson",
+   "color": "#a8744a",
+   "cost": 45,
+   "damage": 3,
+   "range": 100,
+   "rate": 0.9,
+   "aoe": 0,
+   "slow": 0,
+   "unlock": 2,
+   "rings": 1,
+   "multi": 3,
+   "stun": 0.25,
+   "desc": "pique 3 cibles, peut etourdir"
+  },
+  "morille": {
+   "label": "Morille",
+   "color": "#9a6ad0",
+   "cost": 50,
+   "damage": 3,
+   "range": 115,
+   "rate": 1.3,
+   "aoe": 0,
+   "slow": 0,
+   "unlock": 3,
+   "rings": 3,
+   "poison": 1,
+   "pmax": 0.02,
+   "pdur": 3,
+   "desc": "empoisonne : degats continus"
+  },
+  "saule": {"label": "Saule", "color": "#7fb069", "cost": 60, "damage": 0, "range": 80, "rate": 1, "aoe": 0, "slow": 0.6, "unlock": 3, "rings": 5, "support": 0.04, "heal": 0.8, "zone": 1, "desc": "ralentit les monstres proches et soigne l'arbre"},
+  "renard": {"label": "Renard", "color": "#e08a3a", "cost": 55, "damage": 4, "range": 110, "rate": 0.55, "aoe": 0, "slow": 0, "unlock": 2, "rings": 8, "steal": 0.5, "desc": "vole de la seve : +50% sur les monstres tues a sa portee"}
  },
  "monsters": {
   "ronceMonstre": {
+   "label": "Ronce sauvage",
    "color": "#222",
    "hp": 1,
    "speed": 28,
@@ -121,6 +155,7 @@
    "weight": 4
   },
   "corbeau": {
+   "label": "Corbeau (vole)",
    "color": "#5a5a8a",
    "hp": 0.6,
    "speed": 48,
@@ -130,6 +165,7 @@
    "weight": 2
   },
   "limace": {
+   "label": "Limace",
    "color": "#6a3a1a",
    "hp": 2.5,
    "speed": 16,
@@ -139,6 +175,7 @@
    "weight": 1
   },
   "bucheron": {
+   "label": "Bucheron (costaud)",
    "color": "#a03a2a",
    "hp": 3.5,
    "speed": 20,
@@ -155,9 +192,11 @@
    "damage": 40,
    "from": 999,
    "weight": 0,
-   "boss": 1
+   "boss": 1,
+   "p2": {"speed": 18, "summon": {"k": "ronceMonstre", "every": 5, "n": 2, "hp": 0.4}, "desc2": "fait pousser des ronces"}, "label": "Souche maudite"
   },
   "crapaud": {
+   "label": "Crapaud",
    "color": "#6fa04a",
    "hp": 1.4,
    "speed": 26,
@@ -168,6 +207,7 @@
    "minBiome": 1
   },
   "loup": {
+   "label": "Loup (rapide)",
    "color": "#8a909c",
    "hp": 1.2,
    "speed": 55,
@@ -178,6 +218,7 @@
    "minBiome": 2
   },
   "ombre": {
+   "label": "Ombre",
    "color": "#3a2a5a",
    "hp": 2.2,
    "speed": 34,
@@ -186,10 +227,153 @@
    "from": 1,
    "weight": 3,
    "minBiome": 3
-  }
+  },
+  "chauvesouris": {
+   "color": "#6a4a90",
+   "hp": 0.7,
+   "speed": 60,
+   "sap": 3,
+   "damage": 4,
+   "from": 12,
+   "weight": 1,
+   "fly": 1,
+   "label": "Chauve-souris (vole : la ronce ne la touche pas)"
+  },
+  "scarabee": {
+   "color": "#8ccbf0",
+   "hp": 1.6,
+   "speed": 28,
+   "sap": 5,
+   "damage": 6,
+   "from": 20,
+   "weight": 0.8,
+   "plate": 0.04,
+   "label": "Scarabee (carapace : les petits coups ricochent)"
+  },
+  "champignon": {
+   "color": "#c0504a",
+   "hp": 1.2,
+   "speed": 26,
+   "sap": 5,
+   "damage": 5,
+   "from": 25,
+   "weight": 0.6,
+   "heal": 0.06,
+   "label": "Champignon (soigne les monstres proches)"
+  },
+  "taupe": {"color": "#5a5578", "hp": 1.3, "speed": 24, "sap": 9, "damage": 7, "from": 35, "weight": 0.6, "minBiome": 2, "burrow": {"every": 5, "dur": 1.6, "speed": 2.2}, "label": "Taupe (creuse sous terre : intouchable un moment)"},
+  "bouclier": {"color": "#8a8a98", "hp": 2.2, "speed": 18, "sap": 12, "damage": 9, "from": 55, "weight": 0.5, "minBiome": 3, "guard": {"r": 60, "frac": 0.5}, "label": "Porte-bouclier (protege ceux derriere lui : -50% degats)"},
+  "chamane": {"color": "#8cc76a", "hp": 1.6, "speed": 22, "sap": 14, "damage": 8, "from": 80, "weight": 0.5, "minBiome": 4, "prio": 1, "hold": 110, "pulse": {"every": 5, "r": 90, "frac": 0.04}, "label": "Chamane (soigne en zone, reste en retrait : vise en priorite)"},
+  "bossMarais": {
+   "color": "#6a9a40",
+   "hp": 12,
+   "speed": 12,
+   "sap": 90,
+   "damage": 40,
+   "from": 999,
+   "weight": 0,
+   "boss": 1,
+   "p2": {"speed": 16, "summon": {"k": "crapaud", "every": 2.5, "n": 3, "hp": 0.5}, "desc2": "appelle toute la mare"}, "label": "Reine Crapaud",
+   "summon": {
+    "k": "crapaud",
+    "every": 4,
+    "n": 2,
+    "hp": 0.5
+   },
+   "desc": "appelle des crapauds"
+  },
+  "bossHiver": {
+   "color": "#8ccbf0",
+   "hp": 13,
+   "speed": 10,
+   "sap": 100,
+   "damage": 45,
+   "from": 999,
+   "weight": 0,
+   "boss": 1,
+   "p2": {"speed": 13, "shield": {"every": 5, "frac": 0.1}, "desc2": "se couvre de glace"}, "label": "Yeti de givre",
+   "armor": 0.35,
+   "noSlow": 1,
+   "desc": "cuirasse, ne ralentit pas"
+  },
+  "bossNuit": {
+   "color": "#9a7ac0",
+   "hp": 12,
+   "speed": 14,
+   "sap": 110,
+   "damage": 45,
+   "from": 999,
+   "weight": 0,
+   "boss": 1,
+   "p2": {"speed": 17, "phase": {"every": 2.5, "dur": 1.2}, "blink": {"every": 3, "dist": 40}, "desc2": "se dedouble dans l ombre"}, "label": "Spectre",
+   "phase": {
+    "every": 4,
+    "dur": 1.2
+   },
+   "desc": "devient intangible"
+  },
+  "bossCendres": {
+   "color": "#e08a3a",
+   "hp": 10,
+   "speed": 13,
+   "sap": 130,
+   "damage": 50,
+   "from": 999,
+   "weight": 0,
+   "boss": 1,
+   "p2": {"speed": 18, "summon": {"k": "chauvesouris", "every": 4, "n": 2, "hp": 0.4}, "desc2": "souffle des braises vivantes"}, "label": "Phenix de cendre",
+   "fly": 1,
+   "revive": 0.5,
+   "desc": "vole et renait une fois"
+  },
+  "larve": {
+   "color": "#6a4a90",
+   "hp": 1.6,
+   "speed": 20,
+   "sap": 14,
+   "damage": 12,
+   "from": 100,
+   "weight": 1,
+   "label": "Larve du neant",
+   "split": {
+    "k": "ombre",
+    "n": 2,
+    "hp": 0.35
+   },
+   "minBiome": 5
+  },
+  "bossAbime": {
+   "color": "#8ccbf0",
+   "hp": 14,
+   "speed": 11,
+   "sap": 160,
+   "damage": 60,
+   "from": 999,
+   "weight": 0,
+   "boss": 1,
+   "p2": {"speed": 14, "devour": {"every": 2.5, "range": 120}, "desc2": "a de plus en plus faim"}, "label": "Devoreur",
+   "devour": {
+    "every": 5,
+    "range": 90
+   },
+   "desc": "devore les monstres proches pour grossir"
+  },
+  "golem": {"color": "#8a8a98", "hp": 3.2, "speed": 13, "sap": 18, "damage": 16, "from": 125, "weight": 1, "label": "Golem de cristal (carapace epaisse)", "plate": 0.05, "minBiome": 6},
+  "follet": {"color": "#9ae8c8", "hp": 0.9, "speed": 30, "sap": 10, "damage": 10, "from": 125, "weight": 1, "label": "Feu follet (se teleporte)", "blink": {"every": 3, "dist": 45}, "minBiome": 6},
+  "bossAurore": {"color": "#9ae8c8", "hp": 16, "speed": 10, "sap": 220, "damage": 80, "from": 999, "weight": 0, "boss": 1, "p2": {"speed": 13, "shield": {"every": 3.5, "frac": 0.15}, "blink": {"every": 4, "dist": 35}, "desc2": "se brise en eclats de lumiere"}, "label": "Colosse d'aurore", "shield": {"every": 6, "frac": 0.12}, "desc": "se couvre d'un bouclier de cristal toutes les 6 s"},
+  "termite": {"color": "#c98d4a", "hp": 0.55, "speed": 27, "sap": 6, "damage": 6, "from": 150, "weight": 1, "minBiome": 7, "pack": 2, "label": "Termite (en essaim de 3)"},
+  "bossCoeur": {"color": "#f2d649", "hp": 18, "speed": 9, "sap": 260, "damage": 90, "from": 999, "weight": 0, "boss": 1, "label": "Ver-roi", "regen": 0.012, "desc": "se regenere sans cesse, sauf s'il est empoisonne", "p2": {"speed": 11, "regen": 0.02, "summon": {"every": 4, "k": "termite", "n": 3, "hp": 1}, "desc2": "appelle ses termites"}}
  },
- "monsterBaseHp": 10,
+ "monsterBaseHp": 9,
  "monsterHpGrowth": 1.12,
+ "favorite": {"dmg": 0.25},
+ "worldEntry": {"waves": 5, "hp": 0.3, "sap": 0.5},
+ "midFrom": 12,
+ "midHpGrowth": 1.06,
+ "midTo": 30,
+ "lateFrom": 40,
+ "lateHpGrowth": 1.035,
+ "dmgPerWave": 0.03, "healLock": 4, "healWave": 0.2,
  "perWave": 4,
  "waveDelay": 6,
  "seedUpgrades": [
@@ -374,14 +558,85 @@
    "type": "transc",
    "val": 1,
    "seeds": 5
-  }
+  },
+  {
+   "id": "bestiaire",
+   "label": "Naturaliste",
+   "desc": "Rencontrer tous les monstres et boss",
+   "type": "bestiary",
+   "val": 17,
+   "seeds": 6
+  },
+  {
+   "id": "boss5",
+   "label": "Chasseur de legendes",
+   "desc": "Vaincre les 5 boss differents",
+   "type": "bossTypes",
+   "val": 5,
+   "seeds": 5
+  },
+  {
+   "id": "rt3",
+   "label": "Anneaux de maitre",
+   "desc": "3 talents d'Anneaux au maximum",
+   "type": "rtMax",
+   "val": 3,
+   "seeds": 6
+  },
+  {
+   "id": "rel10",
+   "label": "Gardien des reliques",
+   "desc": "Trouver les 10 reliques",
+   "type": "relics",
+   "val": 10,
+   "seeds": 8
+  },
+  {
+   "id": "evo14",
+   "label": "Toutes les formes",
+   "desc": "Debloquer les 16 formes evoluees",
+   "type": "evo",
+   "val": 16,
+   "seeds": 8
+  },
+  {
+   "id": "gifts10",
+   "label": "Esprit de l'hiver",
+   "desc": "Ouvrir 10 cadeaux d'hiver (boss en decembre)",
+   "type": "gifts",
+   "val": 10,
+   "seeds": 5
+  },
+  {"id": "w100", "label": "Au bout du vide", "desc": "Atteindre la vague 100", "type": "wave", "val": 100, "seeds": 7},
+  {"id": "w125", "label": "Aurore", "desc": "Atteindre la vague 125 (monde 7)", "type": "wave", "val": 125, "seeds": 10},
+  {"id": "w150", "label": "Coeur", "desc": "Atteindre la vague 150 (monde 8)", "type": "wave", "val": 150, "seeds": 12},
+  {"id": "w200", "label": "Racines du monde", "desc": "Atteindre la vague 200", "type": "wave", "val": 200, "seeds": 15},
+  {"id": "w300", "label": "Legende de Sylve", "desc": "Atteindre la vague 300", "type": "wave", "val": 300, "seeds": 25},
+  {"id": "ny1", "label": "Bonne annee !", "desc": "Vaincre un boss pendant le Nouvel An (31/12 - 2/01)", "type": "ny", "val": 1, "seeds": 5},
+  {"id": "xp1", "label": "Premier voyage", "desc": "Finir une expedition", "type": "xps", "val": 1, "seeds": 2},
+  {"id": "xp20", "label": "Grand explorateur", "desc": "Finir 20 expeditions", "type": "xps", "val": 20, "seeds": 8},
+  {"id": "deer10", "label": "Ami des cerfs", "desc": "Toucher 10 cerfs de lumiere", "type": "deer", "val": 10, "seeds": 3},
+  {"id": "deer100", "label": "Gardien de la harde", "desc": "Toucher 100 cerfs de lumiere", "type": "deer", "val": 100, "seeds": 8},
+  {"id": "wx20", "label": "Meteorologue", "desc": "Vivre 20 vagues avec une meteo", "type": "wx", "val": 20, "seeds": 3},
+  {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6},
+  {"id": "h_noronce", "hidden": 1, "label": "Sans epines", "desc": "Atteindre la vague 30 sans poser de Ronce", "type": "noRonce", "val": 30, "seeds": 5},
+  {"id": "h_solo", "hidden": 1, "label": "Loup solitaire", "desc": "Atteindre la vague 15 avec un seul gardien", "type": "solo", "val": 15, "seeds": 5},
+  {"id": "h_close", "hidden": 1, "label": "Sur le fil", "desc": "Finir une vague avec l'arbre sous 5 % de PV", "type": "close", "val": 1, "seeds": 3},
+  {"id": "h_night", "hidden": 1, "label": "Veilleur de nuit", "desc": "Jouer entre minuit et 5 h du matin", "type": "night", "val": 1, "seeds": 3},
+  {"id": "h_gold", "hidden": 1, "label": "Chercheur d'or", "desc": "Abattre 100 monstres dores", "type": "gold", "val": 100, "seeds": 5},
+  {"id": "h_wrath", "hidden": 1, "label": "Fureur sylvestre", "desc": "Lancer 200 fois la Colere de la foret", "type": "wrath", "val": 200, "seeds": 5},
+  {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
- "seedGain": 1.3,
- "build": 27,
+ "seedGain": 0.75,
+ "build": 190,
+ "slowmo": 1.2,
+ "journal": ["Je suis une graine tombee dans l'herbe. Une petite gardienne a l'arc s'est assise pres de moi et n'est plus partie. Les corbeaux ont faim, mais elle veille.", "L'eau monte entre mes racines. Des crapauds chantent la nuit et leur reine ne dort jamais. J'apprends a boire la boue sans pourrir.", "La neige m'a recouverte. Mes feuilles sont tombees mais ma seve coule encore, lente et chaude. Le grand blanc rode, il ne craint pas le gel.", "Il n'y a plus de jour. Mes lucioles sont les seules etoiles. Des ombres passent a travers les murs ; je les sens frissonner contre mon ecorce.", "Le feu a tout pris. Je suis le dernier arbre debout. Un oiseau de cendre renait chaque fois qu'on l'abat. Moi aussi, je crois.", "Mes racines ont perce le fond du monde. En dessous, rien. Le vide a une bouche et il avale ce qui s'approche. Je tiens bon.", "Au bout du vide, une lueur rose. Mes branches touchent un ciel neuf. Les gardiens rient pour la premiere fois depuis longtemps.", "Ils sont entres en moi. Je les sens ronger mon coeur. Si je tombe, la foret tombe avec moi. Alors je ne tomberai pas."],
  "biomes": [
   {
    "name": "Foret",
-   "from": 0
+   "from": 0,
+   "lore": "Une clairiere paisible. Une graine s'eveille.",
+   "boss": "boss"
   },
   {
    "name": "Marais",
@@ -391,7 +646,9 @@
    "weights": {
     "limace": 2,
     "ronceMonstre": 0.5
-   }
+   },
+   "lore": "Le sol devient boue. Quelque chose rampe dans l'eau.",
+   "boss": "bossMarais"
   },
   {
    "name": "Hiver",
@@ -402,7 +659,9 @@
     "corbeau": 0.5,
     "ronceMonstre": 0.3,
     "limace": 0.3
-   }
+   },
+   "lore": "Le froid mord les racines. L'arbre doit tenir.",
+   "boss": "bossHiver"
   },
   {
    "name": "Nuit sans fin",
@@ -414,11 +673,659 @@
     "corbeau": 0.2,
     "limace": 0.2,
     "crapaud": 0.3
-   }
-  }
+   },
+   "lore": "La lumiere s'est eteinte. Seule la seve brille encore.",
+   "boss": "bossNuit"
+  },
+  {
+   "name": "Cendres",
+   "from": 75,
+   "hpMul": 1.75,
+   "speedMul": 1.15,
+   "weights": {
+    "ronceMonstre": 0.2,
+    "corbeau": 0.3,
+    "limace": 0.1,
+    "crapaud": 0.2,
+    "scarabee": 1.5,
+    "champignon": 1.2
+   },
+   "lore": "Tout a brule autour. L'arbre est le dernier.",
+   "boss": "bossCendres"
+  },
+  {
+   "name": "Abime",
+   "from": 100,
+   "hpMul": 2.0,
+   "speedMul": 1.18,
+   "weights": {
+    "ronceMonstre": 0.1,
+    "corbeau": 0.3,
+    "limace": 0.1,
+    "crapaud": 0.2,
+    "scarabee": 1,
+    "champignon": 1,
+    "chauvesouris": 1,
+    "larve": 1.6
+   },
+   "lore": "Sous les racines, le vide. Il a faim.",
+   "boss": "bossAbime"
+  },
+  {"name": "Aurore", "from": 125, "hpMul": 2.3, "speedMul": 1.2, "weights": {"ronceMonstre": 0.1, "corbeau": 0.2, "limace": 0.1, "crapaud": 0.1, "scarabee": 0.6, "champignon": 0.6, "chauvesouris": 0.8, "larve": 0.8, "golem": 1.5, "follet": 1.5}, "lore": "Au bout du vide, une lumiere. Les racines touchent le ciel.", "boss": "bossAurore"},
+  {"name": "Coeur de l'arbre", "from": 150, "hpMul": 2.6, "speedMul": 1.22, "weights": {"ronceMonstre": 0.1, "limace": 0.1, "crapaud": 0.1, "bucheron": 0.3, "loup": 0.4, "ombre": 0.5, "corbeau": 0.2, "scarabee": 0.5, "champignon": 0.5, "chauvesouris": 0.6, "larve": 0.8, "golem": 1, "follet": 1, "taupe": 1, "bouclier": 1, "termite": 1.6}, "lore": "Au coeur du bois, la seve bat comme un coeur. Ici, on te ronge de l'interieur.", "boss": "bossCoeur"}
  ],
  "ringAdd": 0.25,
  "transcendWave": 25,
  "maxPerWave": 22,
- "ringPow": 1.5
+ "ringPow": 1.5,
+ "offline": {
+  "capHours": 8,
+  "rate": 0.08,
+  "perLevel": 0.25,
+  "minSeconds": 60
+ },
+ "login": {"seeds": [2, 3, 3, 4, 5, 6, 8], "charmDay": 7, "minBest": 3},
+ "daily": {
+  "tiers": [{"frac": 0.6, "name": "Bronze", "color": "#c9962a"}, {"frac": 0.85, "name": "Argent", "color": "#d0d0d8", "seeds": 4}, {"frac": 1.1, "name": "Or", "color": "#f2d649", "seeds": 8, "charm": 1}],
+  "baseReward": 2,
+  "streakCap": 7,
+  "targetFrac": 0.6,
+  "minTarget": 5,
+  "mods": [
+   {
+    "name": "Horde",
+    "desc": "+25% monstres PV, +30% seve",
+    "hpMul": 1.25,
+    "sapMul": 1.3
+   },
+   {
+    "name": "Vent rapide",
+    "desc": "monstres +20% vitesse, +20% seve",
+    "speedMul": 1.2,
+    "sapMul": 1.2
+   },
+   {
+    "name": "Seve doree",
+    "desc": "+40% seve, -15% degats",
+    "sapMul": 1.4,
+    "dmgMul": 0.85
+   },
+   {
+    "name": "Rage des bois",
+    "desc": "+25% degats, +15% PV monstres",
+    "dmgMul": 1.25,
+    "hpMul": 1.15
+   },
+   {
+    "name": "Brume lente",
+    "desc": "monstres -15% vitesse, -15% seve",
+    "speedMul": 0.85,
+    "sapMul": 0.85
+   },
+   {
+    "name": "Calme",
+    "desc": "aucune regle speciale",
+    "sapMul": 1
+   }
+  ]
+ },
+ "quests": {
+  "active": 3,
+  "rewardBase": 1,
+  "rewardPerBest": 15,
+  "killBase": 25,
+  "killPerBest": 4,
+  "upBase": 4,
+  "placeBase": 4
+ },
+ "evolution": {
+  "costMul": 8,
+  "awaken": {"lv": 15, "minBest": 100, "costMul": 6, "paths": {"archer": {"name": "Archer d'aurore", "desc": "degats x1.6, portee +15%", "damage": 1.6, "range": 1.15}, "luciole": {"name": "Etoile filante", "desc": "zone +40%, degats x1.4", "aoe": 1.4, "damage": 1.4}, "ronce": {"name": "Ronce millenaire", "desc": "degats x1.8", "damage": 1.8}, "abeille": {"name": "Reine des abeilles", "desc": "cadence +40%, degats x1.2", "rate": 0.71, "damage": 1.2}, "chouette": {"name": "Hibou des neiges", "desc": "degats x1.6, portee +15%", "damage": 1.6, "range": 1.15}, "fee": {"name": "Fee d'aurore", "desc": "aura x1.5", "support": 1.5, "heal": 1.5}, "givre": {"name": "Coeur de glace", "desc": "ralenti plus fort, degats x1.5", "slow": 0.8, "damage": 1.5}, "herisson": {"name": "Herisson titan", "desc": "1 cible de plus, degats x1.4", "multi": 1.2, "damage": 1.4}, "morille": {"name": "Morille royale", "desc": "poison x1.5, degats x1.3", "poison": 1.5, "damage": 1.3}, "saule": {"name": "Saule eternel", "desc": "soin x1.6, zone +20%", "heal": 1.6, "range": 1.2}, "renard": {"name": "Renard aux neuf queues", "desc": "vol de seve x1.5, cadence +20%", "steal": 1.5, "rate": 0.83}}},
+  "paths": {
+   "archer": [
+    {
+     "name": "Sniper",
+     "desc": "degats x2.2, portee +25%",
+     "damage": 2.2,
+     "range": 1.25
+    },
+    {
+     "name": "Rafale",
+     "desc": "tire 2x plus vite",
+     "rate": 0.5
+    }
+   ],
+   "luciole": [
+    {
+     "name": "Brasier",
+     "desc": "zone +60%, degats x1.5",
+     "aoe": 1.6,
+     "damage": 1.5
+    },
+    {
+     "name": "Lueur froide",
+     "desc": "ralentit plus, degats x1.3",
+     "slow": 0.6,
+     "damage": 1.3
+    }
+   ],
+   "ronce": [
+    {
+     "name": "Ronce geante",
+     "desc": "portee +30%, degats x1.5",
+     "range": 1.3,
+     "damage": 1.5
+    },
+    {
+     "name": "Epines",
+     "desc": "degats x2.4",
+     "damage": 2.4
+    }
+   ],
+   "abeille": [
+    {
+     "name": "Essaim",
+     "desc": "pique 1.8x plus vite",
+     "rate": 0.55
+    },
+    {
+     "name": "Dard royal",
+     "desc": "degats x2.5",
+     "damage": 2.5
+    }
+   ],
+   "chouette": [
+    {
+     "name": "Grand-duc",
+     "desc": "degats x2.4",
+     "damage": 2.4
+    },
+    {
+     "name": "Oeil percant",
+     "desc": "portee +30%, cadence +33%",
+     "range": 1.3,
+     "rate": 0.75
+    }
+   ],
+   "fee": [
+    {
+     "name": "Reine des fees",
+     "desc": "aura de degats x1.8",
+     "support": 1.8
+    },
+    {
+     "name": "Fee guerisseuse",
+     "desc": "soigne l'arbre, aura x1.2",
+     "support": 1.2,
+     "heal": 1.5
+    }
+   ],
+   "givre": [
+    {
+     "name": "Blizzard",
+     "desc": "zone +50%, degats x1.4",
+     "aoe": 1.5,
+     "damage": 1.4
+    },
+    {
+     "name": "Zero absolu",
+     "desc": "ralentit bien plus, degats x1.5",
+     "slow": 0.6,
+     "damage": 1.5
+    }
+   ],
+   "herisson": [
+    {
+     "name": "Porc-epic d'acier",
+     "desc": "pique 5 cibles, degats x1.3",
+     "multi": 1.6666666666666667,
+     "damage": 1.3
+    },
+    {
+     "name": "Herisson de braise",
+     "desc": "etourdit bien plus, degats x1.4",
+     "stun": 2,
+     "damage": 1.4
+    }
+   ],
+   "renard": [{"name": "Renard roux", "desc": "vol de seve x1.8", "steal": 1.8}, {"name": "Kitsune", "desc": "tire 1.4x plus vite, degats x1.2", "rate": 0.7, "damage": 1.2}], "saule": [{"name": "Saule ancien", "desc": "zone +40%, ralentit plus fort", "range": 1.4, "slow": 0.8, "heal": 0.8}, {"name": "Saule des sources", "desc": "soigne bien plus l'arbre", "heal": 2.5, "support": 1.5}], "morille": [
+    {"name": "Morille noire", "desc": "poison plus fort, degats x1.3", "poison": 1.5, "pdur": 1.67, "damage": 1.3},
+    {"name": "Amanite", "desc": "tir plus rapide, % PV max x1.6", "rate": 0.75, "pmax": 1.6, "damage": 1.2}
+   ]
+  },
+  "minBest": 30
+ },
+ "relics": {
+  "dropChance": 0.07,
+  "list": [
+   {
+    "id": "gland",
+    "name": "Gland d'or",
+    "desc": "+8% degats",
+    "dmg": 0.08
+   },
+   {
+    "id": "rosee",
+    "name": "Goutte de rosee",
+    "desc": "+10% seve",
+    "sap": 0.1
+   },
+   {
+    "id": "ecorce",
+    "name": "Ecorce ancienne",
+    "desc": "+25 PV de l'arbre",
+    "hp": 25
+   },
+   {
+    "id": "plume",
+    "name": "Plume de chouette",
+    "desc": "+8% degats",
+    "dmg": 0.08
+   },
+   {
+    "id": "miel",
+    "name": "Pot de miel",
+    "desc": "+12% seve",
+    "sap": 0.12
+   },
+   {
+    "id": "graine",
+    "name": "Graine millenaire",
+    "desc": "+15% graines gagnees",
+    "seeds": 0.15
+   },
+   {
+    "id": "lune",
+    "name": "Eclat de lune",
+    "desc": "+20% gains hors-ligne",
+    "offline": 0.2
+   },
+   {
+    "id": "cristal",
+    "name": "Cristal de givre",
+    "desc": "+10% degats",
+    "dmg": 0.1
+   },
+   {
+    "id": "racine",
+    "name": "Racine profonde",
+    "desc": "+40 PV de l'arbre",
+    "hp": 40
+   },
+   {
+    "id": "couronne",
+    "name": "Couronne sylvestre",
+    "desc": "+10% degats et +10% seve",
+    "dmg": 0.1,
+    "sap": 0.1
+   },
+   {"id": "plumeA", "name": "Plume d'aurore", "desc": "+8% cadence", "rate": 0.08, "minW": 100},
+   {"id": "oeil", "name": "Oeil de follet", "desc": "+8% portee", "range": 0.08, "minW": 100},
+   {"id": "pepite", "name": "Pepite d'ambre", "desc": "+30% monstres dores", "gold": 0.3, "minW": 100},
+   {"id": "braise", "name": "Braise ancienne", "desc": "-15% recharge de la Colere", "wrath": 0.15, "minW": 100},
+   {"id": "carte", "name": "Carte des racines", "desc": "-10% duree des expeditions", "xp": 0.1, "minW": 100},
+   {"id": "eclatG", "name": "Eclat de golem", "desc": "+5% coups critiques", "crit": 0.05, "minW": 125},
+   {"id": "banniere", "name": "Banniere d'elite", "desc": "+2 graines par elite", "elite": 2, "minW": 125},
+   {"id": "trophee", "name": "Trophee de titan", "desc": "+2 graines par mini-boss", "mini": 2, "minW": 125},
+   {"id": "croc", "name": "Croc du Ver-roi", "desc": "+15% degats aux boss", "boss": 0.15, "minW": 150},
+   {"id": "coeur", "name": "Seve du coeur", "desc": "l'arbre regagne 0,5% PV/s", "heal": 0.005, "minW": 150}
+  ],
+  "minWave": 20
+ },
+ "ringTalents": [
+  {
+   "key": "force",
+   "name": "Seve ancienne",
+   "desc": "+10% degats",
+   "per": 0.1,
+   "max": 10,
+   "base": 1
+  },
+  {
+   "key": "or",
+   "name": "Graines d'or",
+   "desc": "+10% graines a la renaissance",
+   "per": 0.1,
+   "max": 10,
+   "base": 1
+  },
+  {
+   "key": "pousse",
+   "name": "Pousse vigoureuse",
+   "desc": "+100% seve de depart",
+   "per": 1,
+   "max": 5,
+   "base": 1
+  },
+  {
+   "key": "memoire",
+   "name": "Memoire des racines",
+   "desc": "hors-ligne +2 h max et +25% gains",
+   "per": 0.25,
+   "hours": 2,
+   "max": 4,
+   "base": 2
+  },
+  {
+   "key": "chasse",
+   "name": "Oeil du chasseur",
+   "desc": "+25% chance de relique",
+   "per": 0.25,
+   "max": 4,
+   "base": 2
+  },
+  {
+   "key": "ancien",
+   "name": "Arbre ancien",
+   "desc": "+5% degats et seve",
+   "per": 0.05,
+   "max": 20,
+   "base": 5,
+   "row": 2
+  },
+  {
+   "key": "racines",
+   "name": "Racines profondes",
+   "desc": "gardiens poses au niveau +1",
+   "per": 1,
+   "max": 2,
+   "base": 10,
+   "row": 2
+  },
+  {
+   "key": "trophee",
+   "name": "Trophees",
+   "desc": "+1 graine par boss",
+   "per": 1,
+   "max": 5,
+   "base": 4,
+   "row": 2
+  },
+  {
+   "key": "metamorph",
+   "name": "Metamorphose",
+   "desc": "evolutions -15% de seve",
+   "per": 0.15,
+   "max": 3,
+   "base": 6,
+   "row": 2
+  },
+  {
+   "key": "halo",
+   "name": "Halo d'anneaux",
+   "desc": "+1 Anneau par transcendance",
+   "per": 1,
+   "max": 5,
+   "base": 8,
+   "row": 2
+  },
+  {"key": "eclat", "name": "Eclat d'aurore", "desc": "+10% degats aux boss", "per": 0.1, "max": 10, "base": 12, "row": 3},
+  {"key": "cristal", "name": "Ecorce de cristal", "desc": "+10% PV de l'arbre", "per": 0.1, "max": 10, "base": 10, "row": 3},
+  {"key": "vent", "name": "Vent des cimes", "desc": "+5% cadence de tous les gardiens", "per": 0.05, "max": 6, "base": 15, "row": 3},
+  {"key": "gemme", "name": "Joyaux des socles", "desc": "+1 socle special par partie", "per": 1, "max": 2, "base": 25, "row": 3}
+ ],
+ "ringRow2": 20,
+ "ringRow3": 20,
+ "wquests": {"from": 40, "list": [
+  {"t": "kill", "base": 600, "per": 30, "r": "charm", "label": "Vaincre {n} monstres", "rl": "+1 charme"},
+  {"t": "boss", "base": 8, "per": 0.12, "r": "ring", "label": "Vaincre {n} boss", "rl": "+1 Anneau"},
+  {"t": "wave", "base": 60, "per": 1.5, "r": "seeds", "seeds": 12, "label": "Jouer {n} vagues", "rl": "+{s} graines"}
+ ]},
+ "weekly": {
+  "targetFrac": 0.6,
+  "minTarget": 15,
+  "rings": 1,
+  "seeds": 10,
+  "kinds": [
+   {
+    "id": "maxG",
+    "text": "avec 4 gardiens max",
+    "n": 4
+   },
+   {
+    "id": "lowLv",
+    "text": "sans gardien au-dessus du niv. 3",
+    "n": 3
+   },
+   {
+    "id": "mono",
+    "text": "avec un seul type de gardien",
+    "n": 1
+   },
+   {
+    "id": "fast",
+    "text": "en moins de 25 min de partie",
+    "n": 25
+   }
+  ]
+ },
+ "milestones": {
+  "every": 25,
+  "dmg": 0.05,
+  "sap": 0.05,
+  "seedsPer": 5,
+  "big": [{"w": 150, "r": "ring", "n": 1}, {"w": 175, "r": "charm"}, {"w": 200, "r": "ring", "n": 2}, {"w": 225, "r": "relic"}, {"w": 250, "r": "ring", "n": 2}, {"w": 275, "r": "charm"}, {"w": 300, "r": "ring", "n": 3}],
+  "after": {"from": 300, "every": 50, "r": "ring", "n": 1}
+ },
+ "newYear": {"bossSeeds": 5, "rockets": 6},
+ "winter": {
+  "giftSeeds": 3
+ },
+ "growth": [
+  {
+   "key": "dmg",
+   "name": "Racines",
+   "desc": "+4% degats",
+   "per": 0.04,
+   "base": 60,
+   "growth": 1.25,
+   "max": 999
+  },
+  {
+   "key": "rate",
+   "name": "Seve vive",
+   "desc": "+2% cadence",
+   "per": 0.02,
+   "base": 80,
+   "growth": 1.27,
+   "max": 40
+  },
+  {
+   "key": "hp",
+   "name": "Ecorce",
+   "desc": "+6% PV, regen",
+   "per": 0.06,
+   "regen": 0.0004,
+   "base": 50,
+   "growth": 1.22,
+   "max": 60
+  },
+  {
+   "key": "range",
+   "name": "Ramure",
+   "desc": "+2% portee",
+   "per": 0.02,
+   "base": 100,
+   "growth": 1.27,
+   "max": 25
+  }
+ ],
+ "maxLv": 25,
+ "lvGrowthPost": 1.3,
+ "lvPost2": {"from": 100, "max": 50, "per": 0.2, "extra": 1.15},
+ "offering": {
+  "base": 300,
+  "growth": 2.2,
+  "frac": 0.15,
+  "charmP": 0.35,
+  "herbMin": 10
+ },
+ "lure": {
+    "minBest": 0,
+    "from": 1,
+    "cd": 40,
+    "t": 8,
+    "r": 110,
+    "near": 70,
+    "rage": 1
+  },
+  "dare": {"minBest": 20, "from": 10, "before": 5, "hp": 4, "speed": 1.15},
+ "wrath": {
+  "from": 5,
+  "cd": 45,
+  "pct": 0.25,
+  "boss": 0.05,
+  "slow": 3,
+  "slowF": 0.4
+ },
+ "special": {
+  "goldFrom": 6,
+  "goldP": 0.015,
+  "goldSpeed": 1.6,
+  "goldSap": 15,
+  "goldSeeds": 0.04,
+  "eliteFrom": 12,
+  "eliteP": 0.1,
+  "eliteHp": 3,
+  "eliteCount": 0.6,
+  "eliteSap": 3,
+  "eliteSeeds": 2
+ },
+ "poisonCap": 1,
+ "migration": {"from": 15, "chance": 0.05, "n": 6, "speed": 38, "seeds": 0.03, "sap": 6},
+ "expeditions": {"from": 30, "list": [
+  {"key": "lisiere", "name": "Lisiere", "min": 30, "seeds": 0.4, "charm": 0.05, "desc": "Une courte balade au bord du bois."},
+  {"key": "marais", "name": "Marais profond", "min": 120, "seeds": 1.2, "charm": 0.25, "relic": 0.05, "desc": "Des tresors dorment sous la vase."},
+  {"key": "monts", "name": "Monts geles", "min": 480, "seeds": 3.5, "charm": 0.7, "relic": 0.2, "desc": "Longue route : parfait pour la nuit."}
+ ], "leaders": [{"k": "abeille", "name": "Abeille", "desc": "+50% graines", "seeds": 0.5}, {"k": "chouette", "name": "Chouette", "desc": "chance de relique x2", "relic": 2}, {"k": "luciole", "name": "Luciole", "desc": "-25% duree", "dur": 0.75}, {"k": "renard", "name": "Renard", "desc": "chance de charme x2", "charm": 2, "rings": 8}], "troop": {"max": 20, "base": 4, "growth": 1.35, "seeds": 0.1, "charm": 0.01, "speed": 0.02, "speedMin": 0.7}},
+ "weather": {"from": 10, "chance": 0.2, "list": [
+  {"key": "pluie", "name": "Pluie fine", "desc": "monstres ralentis -15%", "speed": 0.85, "color": "#9ac0ff"},
+  {"key": "vent", "name": "Vent du nord", "desc": "cadence des gardiens +20%", "rate": 1.2, "color": "#d8f4ff"},
+  {"key": "lune", "name": "Lune rousse", "desc": "monstres +15% vitesse, +60% seve", "speed": 1.15, "sap": 1.6, "color": "#e08a3a"},
+  {"key": "brume", "name": "Brume", "desc": "portee -15%, +30% seve", "range": 0.85, "sap": 1.3, "color": "#c8c8d8"},
+  {"key": "etoiles", "name": "Pluie d'etoiles", "desc": "3x plus de monstres dores", "gold": 3, "w": 0.35, "color": "#ffe680"}
+ ]},
+ "synergies": [{"a": "renard", "b": "abeille", "name": "Butin", "dmg": 0.2, "txt": "+20% degats", "color": "#f0a040"}, {"a": "renard", "b": "chouette", "name": "Nocturnes", "rate": 0.12, "txt": "+12% cadence", "color": "#e08a3a"}, {"a": "saule", "b": "givre", "name": "Bruine glacee", "dmg": 0.25, "only": "givre", "txt": "+25% degats au Givre", "color": "#9fdcff"}, {"a": "saule", "b": "ronce", "name": "Racines", "dmg": 0.25, "only": "ronce", "txt": "+25% degats a la Ronce", "color": "#7fb069"}, 
+  {"a": "archer", "b": "chouette", "name": "Chasseurs", "dmg": 0.2, "txt": "+20% degats", "color": "#e8c070"},
+  {"a": "luciole", "b": "givre", "name": "Lumiere froide", "dmg": 0.2, "txt": "+20% degats", "color": "#a0e0ff"},
+  {"a": "ronce", "b": "herisson", "name": "Epines", "dmg": 0.25, "txt": "+25% degats", "color": "#c080e0"},
+  {"a": "abeille", "b": "fee", "name": "Pollen", "rate": 0.15, "txt": "+15% cadence", "color": "#f2d649"},
+  {"a": "archer", "b": "abeille", "name": "Nuee", "rate": 0.12, "txt": "+12% cadence", "color": "#f0a040"},
+  {"a": "chouette", "b": "givre", "name": "Nuit d'hiver", "dmg": 0.2, "txt": "+20% degats", "color": "#8090ff"},
+  {"a": "luciole", "b": "ronce", "name": "Feu follet", "dmg": 0.2, "txt": "+20% degats", "color": "#b8f080"},
+  {"a": "fee", "b": "herisson", "name": "Protecteurs", "dmg": 0.25, "only": "herisson", "txt": "+25% degats au Herisson", "color": "#ffb0e0"},
+  {"a": "archer", "b": "archer", "name": "Duo", "dmg": 0.1, "txt": "+10% degats", "color": "#ffffff"},
+  {"a": "luciole", "b": "luciole", "name": "Essaim", "dmg": 0.1, "txt": "+10% degats", "color": "#ffffff"},
+  {"a": "morille", "b": "ronce", "name": "Sous-bois", "dmg": 0.25, "txt": "+25% degats", "color": "#9a6ad0"},
+  {"a": "morille", "b": "givre", "name": "Brume", "dmg": 0.2, "txt": "+20% degats", "color": "#b0a0e0"}
+ ],
+ "charms": {
+  "from": 12,
+  "elite": 0.025,
+  "boss": 0.012,
+  "lvAdd": 0.15,
+  "max": 10,
+  "dupSeeds": 3,
+  "list": [
+   {"key": "croc", "name": "Croc de loup", "stat": "dmg", "per": 0.3, "desc": "+#% degats", "color": "#e04040"},
+   {"key": "plume", "name": "Plume de vent", "stat": "rate", "per": 0.2, "desc": "+#% cadence de tir", "color": "#8ccbf0"},
+   {"key": "oeil", "name": "Oeil de chouette", "stat": "range", "per": 0.2, "desc": "+#% portee", "color": "#f2d649"},
+   {"key": "trefle", "name": "Trefle", "stat": "crit", "per": 0.12, "desc": "+#% chance de coup x2", "color": "#8cc76a"},
+   {"key": "ecaille", "name": "Ecaille de dragon", "stat": "boss", "per": 0.6, "desc": "+#% contre les boss", "color": "#c080e0"},
+   {"key": "rosee", "name": "Goutte de rosee", "stat": "slowed", "per": 0.4, "desc": "+#% sur ralentis", "color": "#9fdcff"},
+   {"key": "pepite", "name": "Pepite d'ambre", "stat": "gold", "per": 0.5, "desc": "+#% sur dores/elites", "color": "#e0a030"},
+   {"key": "coeur", "name": "Coeur de chene", "stat": "near", "per": 0.35, "desc": "+#% pres de l'arbre", "color": "#5fa05a"}
+  ]
+ },
+ "portal": {
+  "from": 40,
+  "frac": 0.5,
+  "min": 10,
+  "avgSap": 6,
+  "keep": 0.8,
+  "delay": 12,
+  "seedKeep": 0.25, "keepCap": 0.5,
+  "minPlay": 15,
+  "firstCap": 100,
+  "repairCap": 250
+ },
+ "auto": {
+  "from": 25,
+  "buys": 3,
+  "wrathMons": 8
+ },
+ "herb": {
+  "from": 10,
+  "costG": 1.7,
+  "timeG": 1.6,
+  "rush": 40,
+  "q2": 1,
+  "list": [
+   {"key": "germe", "name": "Germe d'or", "desc": "+#% graines a chaque renaissance", "per": 0.06, "cost": 5, "min": 3, "max": 10},
+   {"key": "ecorce", "name": "Ecorce ancienne", "desc": "+#% PV de l'arbre", "per": 0.05, "cost": 4, "min": 2, "max": 10},
+   {"key": "reveil", "name": "Sommeil fertile", "desc": "+#% gains hors-ligne", "per": 0.12, "cost": 6, "min": 4, "max": 10},
+   {"key": "colere", "name": "Racines furieuses", "desc": "-#% recharge de la Colere", "per": 0.05, "cost": 8, "min": 5, "max": 8},
+   {"key": "or", "name": "Pollen dore", "desc": "+#% monstres dores", "per": 0.25, "cost": 8, "min": 5, "max": 8},
+   {"key": "elite", "name": "Trophees d'elite", "desc": "+1 graine par elite vaincue (niv.)", "per": 1, "cost": 10, "min": 6, "max": 10},
+   {"key": "xpv", "name": "Sentiers connus", "desc": "-#% duree des expeditions", "per": 0.05, "cost": 8, "min": 5, "max": 8},
+   {"key": "mig", "name": "Appel des cerfs", "desc": "+#% migrations de cerfs", "per": 0.2, "cost": 7, "min": 4, "max": 8},
+   {"key": "ciel", "name": "Ciel clement", "desc": "+#% vagues avec meteo", "per": 0.1, "cost": 7, "min": 4, "max": 8}
+  ]
+ },
+ "sanct": {"from": 50, "list": [
+  {"key": "autel", "name": "Autel des racines", "desc": "+# % degats des gardiens", "per": 0.05, "base": 50000, "growth": 1.9, "max": 30},
+  {"key": "source", "name": "Source vive", "desc": "+# % seve gagnee", "per": 0.05, "base": 60000, "growth": 1.9, "max": 30},
+  {"key": "grenier", "name": "Grenier", "desc": "+# % graines gagnees", "per": 0.03, "base": 150000, "growth": 2.2, "max": 20},
+  {"key": "rempart", "name": "Rempart d'ecorce", "desc": "+# % PV de l'arbre", "per": 0.05, "base": 40000, "growth": 1.9, "max": 20},
+  {"key": "cloche", "name": "Cloche du soir", "desc": "+# % gains hors-ligne", "per": 0.1, "base": 200000, "growth": 2.3, "max": 10}
+ ]},
+ "forest": {"from": 100, "ringsDiv": 4, "bestStep": 10, "branches": ["Attaque", "Economie", "Automatisation"], "talents": [
+  {"key": "force_f", "b": 0, "name": "Seve ancienne", "desc": "+#% degats", "per": 0.2, "max": 10, "base": 2},
+  {"key": "boss_f", "b": 0, "name": "Chasseur", "desc": "+#% sur les boss", "per": 0.2, "max": 5, "base": 3},
+  {"key": "ecorce_f", "b": 0, "name": "Vieille ecorce", "desc": "+#% PV arbre", "per": 0.1, "max": 5, "base": 3},
+  {"key": "sap_f", "b": 1, "name": "Humus", "desc": "+#% seve", "per": 0.2, "max": 10, "base": 2},
+  {"key": "seeds_f", "b": 1, "name": "Semis", "desc": "+#% graines", "per": 0.15, "max": 10, "base": 2},
+  {"key": "rings_f", "b": 1, "name": "Cernes", "desc": "+#% anneaux", "per": 0.1, "max": 10, "base": 3},
+  {"key": "auto_evo", "b": 2, "name": "Mue", "desc": "Evolution auto", "per": 1, "max": 1, "base": 4},
+  {"key": "auto_off", "b": 2, "name": "Offrande", "desc": "Offrandes auto", "per": 1, "max": 1, "base": 4},
+  {"key": "auto_sanct", "b": 2, "name": "Batisseur", "desc": "Sanctuaire auto", "per": 1, "max": 1, "base": 6}
+ ]},
+ "challenges": {"from": 40, "tiers": [20, 40, 60, 80, 100, 125], "list": [
+  {"key": "sansronce", "name": "Sans Ronce", "rule": "La Ronce est interdite", "type": "dmg", "per": 0.03},
+  {"key": "trio", "name": "Trio", "rule": "3 gardiens au maximum", "type": "sap", "per": 0.04},
+  {"key": "solo", "name": "Solitaire", "rule": "Un seul type de gardien", "type": "seeds", "per": 0.03},
+  {"key": "fragile", "name": "Arbre fragile", "rule": "L'arbre commence a 50 % de PV", "type": "hp", "per": 0.04},
+  {"key": "calme", "name": "Calme plat", "rule": "Sans Colere ni Croissance", "type": "dmg", "per": 0.04}
+ ]},
+ "threats": {"from": 20, "refund": 1, "minBiome": 1, "hp": 1, "announce": 3, "list": [{"key": "volants", "name": "Volants", "desc": "des chauves-souris en nuee, hors d'atteinte des Ronces", "mul": {"chauvesouris": 6}, "weak": ["ronce"], "unless": "lianes", "color": "#b89ae0"}, {"key": "cuirasses", "name": "Cuirasses", "desc": "des carapaces : les petits coups ricochent", "res": 0.3, "word": "ricoche", "weak": ["abeille", "luciole", "herisson"], "color": "#b8b8c8"}, {"key": "vifs", "name": "Vifs", "desc": "des monstres vifs : les tireurs les ratent souvent", "res": 0.35, "word": "rate", "weak": ["archer", "chouette"], "color": "#e0a070"}]},
+ "variants": {"from": 30, "minBiome": 1, "pick": 3, "autoWait": 45, "lock": 0.7, "tags": {"pari": "Pari", "prudent": "Prudent"}, "list": [{"key": "sentier", "name": "Sentier", "safe": 1, "desc": "rien ne change", "long": "Le chemin connu. Rien ne change dans ce monde.", "hint": "Pour : ne rien risquer", "color": "#b8d89a"}, {"key": "brouillard", "name": "Brouillard", "kind": "pari", "desc": "portee limitee a 110, seve +40%", "long": "Aucun gardien ne voit a plus de 110 pas (Archer 135, Chouette 210). Seve gagnee +40%.", "hint": "Pour : les equipes de courte portee", "rcap": 110, "sap": 1.4, "color": "#c8c8d8"}, {"key": "nuit", "name": "Nuit noire", "kind": "pari", "desc": "monstres +40% PV, 2x plus de dores, seve +20%", "long": "Monstres +40% de PV. Deux fois plus de monstres dores et seve gagnee +20%.", "hint": "Pour : une equipe qui domine deja", "hp": 1.4, "gold": 2, "sap": 1.2, "color": "#8a9ad8"}, {"key": "tempete", "name": "Vent fort", "kind": "pari", "desc": "monstres +30% vitesse, seve +35%", "long": "Monstres 30% plus rapides. Seve gagnee +35%.", "hint": "Pour : les equipes qui ralentissent", "speed": 1.3, "sap": 1.35, "color": "#d8f4ff"}, {"key": "taniere", "name": "Taniere", "kind": "pari", "desc": "3x plus de vagues d'elite, graines d'elite x3", "long": "Trois fois plus de vagues d'elite (PV x3). Chaque elite vaincue donne 3 fois plus de graines.", "hint": "Pour : faire le plein de graines", "elite": 3, "eseeds": 3, "color": "#e08a5a"}, {"key": "autel", "name": "Autel", "kind": "pari", "desc": "1 benediction de plus, monstres +20% PV", "long": "Une benediction de plus tout de suite. Monstres +20% de PV dans ce monde.", "hint": "Pour : completer ta famille de benedictions", "boon": 1, "hp": 1.2, "color": "#f0a0d0"}, {"key": "carapaces", "name": "Carapaces", "kind": "pari", "only": "plate", "desc": "que des carapaces, seve +50%", "long": "Ce monde n'envoie que des monstres a carapace : les petits coups ricochent. Seve gagnee +50%.", "hint": "Pour : les gros coups et les poisons", "sap": 1.5, "color": "#b8b8c8"},
+   {"key": "source", "name": "Source", "kind": "prudent", "desc": "arbre soigne puis +10% PV par vague, seve -15%", "long": "L'arbre est soigne tout de suite, puis regagne 10% de ses PV a chaque vague. Seve gagnee -15%.", "hint": "Pour : un arbre blesse", "heal": 1, "regen": 0.1, "sap": 0.85, "color": "#8cf0b0"}, {"key": "defile", "name": "Defile", "kind": "prudent", "desc": "tout arrive par #, seve -35%", "long": "Tous les monstres de ce monde arrivent par # : tourne ton equipe une fois. Seve gagnee -35%.", "hint": "Pour : tenir un monde trop dur", "front": 1, "more": 0, "sap": 0.65, "color": "#e0b070"}, {"key": "clairiere", "name": "Clairiere", "kind": "prudent", "desc": "monstres -30% PV, seve -30%", "long": "Monstres -30% de PV dans ce monde. Seve gagnee -30%.", "hint": "Pour : souffler quand ca devient dur", "hp": 0.7, "sap": 0.7, "color": "#d8e8a0"}]},
+ "slotFx": {"from": 20, "from2": 75, "n": 2, "list": [{"key": "range", "name": "Socle de mousse", "desc": "+20% portee", "v": 0.2, "color": "#8cc76a"}, {"key": "rate", "name": "Socle d'ambre", "desc": "+20% cadence", "v": 0.2, "color": "#e08a3a"}, {"key": "dmg", "name": "Socle de quartz", "desc": "+20% degats", "v": 0.2, "color": "#c8b8ff"}]},
+ "endurance": {"from": 25, "per": 0.02, "max": 2},
+ "chest": {"minBest": 25, "frac": 0.25, "min": 1, "charmP": 0.2},
+ "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.15, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]},
+ "plateMin": 0.25,
+ "front": {"from": 11, "block": 5, "more": 0.3, "pAssaut": 0.4, "pTenaille": 0.2, "spread": 50, "dirs": [0, 60, 120, 180, 240, 300], "names": {"0": "l'est", "60": "le sud-est", "120": "le sud-ouest", "180": "l'ouest", "240": "le nord-ouest", "300": "le nord-est"}},
+ "rearr": {"refund": 0.6, "settle": 1.5},
+ "pub": {"seedsX": 2, "support": "https://megaol1.itch.io/sylve"},
+ "prey": {"from": 10, "cd": 45, "hp": 0.35, "grow": 1.35, "speed": 0.7, "hit": 0.3, "sapMul": 12, "sapGrow": 0.25, "rrMax": 4},
+ "boons": {"every": 5, "first": 5, "max": 5, "ranks": 3, "portalPer": 10, "portalMax": 3, "autoWait": 45, "lock": 0.7, "reson": 0.5, "slowMin": 0.22, "pctMax": 0.6, "rerolls": 2, "swap": 1,
+  "fams": {"chasse": {"name": "Chasse", "color": "#e8c070"}, "epine": {"name": "Epines", "color": "#c080e0"}, "givre": {"name": "Givre", "color": "#9fdcff"}, "esprit": {"name": "Esprit", "color": "#f0a0d0"}},
+  "generic": {"key": "bourgeon", "name": "Bourgeon", "desc": "+{v} % de degats pour tous les gardiens (se cumule)", "v": 0.05},
+  "list": [
+   {"key": "meute", "fam": "chasse", "name": "Meute", "desc": "+{v} % de degats par autre gardien du meme type. Un gardien seul de son type : -{c} %", "v": [0.15, 0.3, 0.45], "cost": 0.2},
+   {"key": "percant", "fam": "chasse", "name": "Tir percant", "desc": "Archer, Abeille, Chouette, Renard : le tir traverse et touche {n} monstre(s) de plus ({p} % des degats)", "v": [2, 3, 4], "pct": 0.5, "g": ["archer", "abeille", "chouette", "renard"], "r": 70, "int": 1},
+   {"key": "elite", "fam": "chasse", "name": "Oeil de lynx", "desc": "Archer, Abeille, Chouette, Renard : +{v} % de chance de coup critique, et leurs critiques font x{m} au lieu de x2", "v": [0.08, 0.16, 0.24], "mul": 3, "g": ["archer", "abeille", "chouette", "renard"]},
+   {"key": "brume", "fam": "givre", "name": "Brume givrante", "desc": "Les monstres proches de l'arbre sont ralentis de {v} %, mais la portee de tes gardiens baisse de {c} %", "v": [0.08, 0.16, 0.24], "cost": 0.1, "r": 150, "cap": 0.5},
+   {"key": "marque", "fam": "givre", "name": "Proie figee", "desc": "Les monstres ralentis ou etourdis subissent +{v} % de degats. Les autres : -{c} %", "v": [0.25, 0.5, 0.75], "cost": 0.3, "cap": 1.5},
+   {"key": "gel", "fam": "givre", "name": "Gel profond", "desc": "Ralentissements 2x plus longs et {v} % plus forts. Luciole et Givre : degats -{c} %", "v": [0.1, 0.2, 0.3], "cost": 0.3, "g": ["luciole", "givre"], "cap": 0.5},
+   {"key": "eclats", "fam": "givre", "name": "Eclats de glace", "desc": "Un monstre ralenti qui meurt explose : ses voisins perdent {v} % de leurs PV max (1 fois par monstre)", "v": [0.12, 0.25, 0.38], "r": 70, "boss": 0.3, "cap": 0.45},
+   {"key": "lianes", "fam": "epine", "name": "Lianes", "desc": "Ronce : touche aussi les volants et portee +{v} %, mais elle frappe {c} % plus lentement", "v": [0.1, 0.2, 0.3], "cost": 0.25, "need": ["ronce"]},
+   {"key": "venin", "fam": "epine", "name": "Epines venimeuses", "desc": "Ronce et Herisson empoisonnent chaque monstre une fois : il perd {v} % de ses PV max en 3 s. Leurs degats directs : -{c} %", "v": [0.1, 0.2, 0.3], "cost": 0.15, "g": ["ronce", "herisson"], "need": ["ronce", "herisson"], "dur": 3, "boss": 0.3, "cap": 0.45},
+   {"key": "ecorce", "fam": "epine", "name": "Ecorce d'epines", "desc": "Quand un monstre frappe l'arbre, les monstres proches perdent {v} % de leurs PV max (1 fois par monstre)", "v": [0.12, 0.25, 0.38], "r": 110, "boss": 0.25, "cap": 0.45},
+   {"key": "colere", "fam": "esprit", "name": "Colere nourrie", "desc": "Chaque monstre tue avance la recharge de la Colere de {n} s, mais elle ne ralentit plus", "v": [0.35, 0.7, 1.0], "cap": 1.6},
+   {"key": "rempart", "fam": "esprit", "name": "Dernier rempart", "desc": "Arbre sous la moitie de ses PV : +{v} % de degats. Au-dessus : -{c} %", "v": [0.35, 0.7, 1.0], "cost": 0.2, "hp": 0.5},
+   {"key": "pacte", "fam": "esprit", "name": "Pacte de seve", "desc": "+{v} % de seve gagnee, mais PV max de l'arbre -{c} %", "v": [0.1, 0.2, 0.3], "cost": 0.3},
+   {"key": "canopee", "fam": "esprit", "name": "Canopee", "desc": "+{v} % de degats par type de gardien different pose", "v": [0.025, 0.05, 0.075]}
+  ]}
 }
