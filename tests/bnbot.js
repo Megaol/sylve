@@ -64,3 +64,5 @@ window.prBot=function(){if(typeof prCan!=='function'||!prCan())return;if(S.hp>S.
 window.focBot=function(){if(typeof focOk!=='function'||focOk())return;let b=null,bd=1e9;S.mons.forEach(m=>{const d=Math.hypot(m.x-CX,m.y-CY);if(m.hp>0&&!(m.bur>0)&&d<bd){bd=d;b=m}});FOC=b};
 // v1.89 defi du boss : le robot coherent defie dans la premiere partie de sa course (boss avant 65 % du record), pas pres du record (mesure dans BACKLOG.md, N15)
 window.drBot=function(){if(typeof drOk!=='function'||!drOk())return;if((drNext()<=0.65*(S.best||0))!==drOn())drToggle()};
+// v1.90 appel de la vague suivante : le robot coherent appelle quand il reste 4 monstres au plus, tous loin de l arbre, et que l arbre est en forme (tot : appelle des que possible)
+window.cwBot=function(tot){if(typeof cwCan!=='function'||!cwCan())return;if(tot||(S.hp>S.maxhp*0.6&&S.mons.length<=4&&!S.mons.some(m=>Math.hypot(m.x-CX,m.y-CY)<60)))cwCall()};

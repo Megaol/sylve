@@ -628,7 +628,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.75,
- "build": 189,
+ "build": 190,
  "slowmo": 1.2,
  "journal": ["Je suis une graine tombee dans l'herbe. Une petite gardienne a l'arc s'est assise pres de moi et n'est plus partie. Les corbeaux ont faim, mais elle veille.", "L'eau monte entre mes racines. Des crapauds chantent la nuit et leur reine ne dort jamais. J'apprends a boire la boue sans pourrir.", "La neige m'a recouverte. Mes feuilles sont tombees mais ma seve coule encore, lente et chaude. Le grand blanc rode, il ne craint pas le gel.", "Il n'y a plus de jour. Mes lucioles sont les seules etoiles. Des ombres passent a travers les murs ; je les sens frissonner contre mon ecorce.", "Le feu a tout pris. Je suis le dernier arbre debout. Un oiseau de cendre renait chaque fois qu'on l'abat. Moi aussi, je crois.", "Mes racines ont perce le fond du monde. En dessous, rien. Le vide a une bouche et il avale ce qui s'approche. Je tiens bon.", "Au bout du vide, une lueur rose. Mes branches touchent un ciel neuf. Les gardiens rient pour la premiere fois depuis longtemps.", "Ils sont entres en moi. Je les sens ronger mon coeur. Si je tombe, la foret tombe avec moi. Alors je ne tomberai pas."],
  "biomes": [
@@ -1297,6 +1297,7 @@
  "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.15, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]},
  "plateMin": 0.25,
  "front": {"from": 11, "block": 5, "more": 0.3, "pAssaut": 0.4, "pTenaille": 0.2, "spread": 50, "dirs": [0, 60, 120, 180, 240, 300], "names": {"0": "l'est", "60": "le sud-est", "120": "le sud-ouest", "180": "l'ouest", "240": "le nord-ouest", "300": "le nord-est"}},
+ "call": {"from": 5, "minBest": 15, "sap": 0.25, "hp": 0.1, "gap": 1.5, "max": 8},
  "rearr": {"refund": 0.6, "settle": 1.5},
  "pub": {"seedsX": 2, "support": "https://megaol1.itch.io/sylve"},
  "prey": {"from": 10, "cd": 45, "hp": 0.35, "grow": 1.35, "speed": 0.7, "hit": 0.3, "sapMul": 12, "sapGrow": 0.25, "rrMax": 4},

@@ -1,11 +1,11 @@
 {
  "resultat": "OK",
- "ecrans": 91,
+ "ecrans": 95,
  "erreursPage": [],
  "detail": [
   {
    "ecran": "jeu",
-   "textes": 16,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -13,7 +13,7 @@
   },
   {
    "ecran": "proie",
-   "textes": 19,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -21,7 +21,7 @@
   },
   {
    "ecran": "proie-attente",
-   "textes": 16,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -29,7 +29,31 @@
   },
   {
    "ecran": "defi-boss",
-   "textes": 17,
+   "textes": 18,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "appel-vague",
+   "textes": 26,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "appel-vague-attends",
+   "textes": 24,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "appel-vague-defi",
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -37,7 +61,7 @@
   },
   {
    "ecran": "defi-boss-pris",
-   "textes": 17,
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -47,7 +71,11 @@
    "ecran": "defi-boss-enrage",
    "textes": 29,
    "hors": [],
-   "chevauche": [],
+   "chevauche": [
+    "MENACE : CUIRASSES / PV 5.2M / 5.2M",
+    "TENAILLE : L'EST ET L'OUEST / Degats a l arbre : 140",
+    "ENRAGE : PV x4 / Touche-le encore pour le viser"
+   ],
    "resserre": [],
    "erreur": null
   },
@@ -325,7 +353,7 @@
   },
   {
    "ecran": "deplacer",
-   "textes": 23,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -333,7 +361,7 @@
   },
   {
    "ecran": "retirer-zone",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -349,7 +377,7 @@
   },
   {
    "ecran": "assaut",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -357,7 +385,7 @@
   },
   {
    "ecran": "assaut-tenaille",
-   "textes": 17,
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -413,7 +441,7 @@
   },
   {
    "ecran": "chemin-en-jeu",
-   "textes": 17,
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -421,7 +449,7 @@
   },
   {
    "ecran": "chemin-en-jeu-2",
-   "textes": 17,
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -429,7 +457,7 @@
   },
   {
    "ecran": "chemin-en-jeu-3",
-   "textes": 17,
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -445,7 +473,7 @@
   },
   {
    "ecran": "glisser-neige",
-   "textes": 24,
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -453,7 +481,7 @@
   },
   {
    "ecran": "glisser-retirer",
-   "textes": 24,
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -469,7 +497,7 @@
   },
   {
    "ecran": "astuce-soins",
-   "textes": 29,
+   "textes": 30,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -477,7 +505,7 @@
   },
   {
    "ecran": "menace-en-jeu",
-   "textes": 29,
+   "textes": 30,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -485,7 +513,7 @@
   },
   {
    "ecran": "menace-annonce",
-   "textes": 31,
+   "textes": 32,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -493,7 +521,7 @@
   },
   {
    "ecran": "menace-fiche",
-   "textes": 34,
+   "textes": 35,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -501,7 +529,7 @@
   },
   {
    "ecran": "menace-fiche-annonce",
-   "textes": 34,
+   "textes": 35,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -509,7 +537,7 @@
   },
   {
    "ecran": "menace-retirer",
-   "textes": 30,
+   "textes": 31,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -525,7 +553,7 @@
   },
   {
    "ecran": "menace-lianes",
-   "textes": 20,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -541,7 +569,7 @@
   },
   {
    "ecran": "menace-annonce-hiver",
-   "textes": 26,
+   "textes": 27,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -557,7 +585,7 @@
   },
   {
    "ecran": "menace-monde-long",
-   "textes": 18,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -573,7 +601,7 @@
   },
   {
    "ecran": "aide",
-   "textes": 30,
+   "textes": 31,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -589,7 +617,15 @@
   },
   {
    "ecran": "aide-menaces",
-   "textes": 17,
+   "textes": 25,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "aide-vague",
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -613,7 +649,7 @@
   },
   {
    "ecran": "aide-assauts",
-   "textes": 22,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -621,7 +657,7 @@
   },
   {
    "ecran": "aide-objectifs",
-   "textes": 16,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -629,7 +665,7 @@
   },
   {
    "ecran": "aide-paliers",
-   "textes": 14,
+   "textes": 12,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -729,6 +765,16 @@
    "hors": [],
    "chevauche": [],
    "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "classique-grand/appel-vague",
+   "textes": 23,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [
+    "Vague, PV +40% x0.79"
+   ],
    "erreur": null
   },
   {
