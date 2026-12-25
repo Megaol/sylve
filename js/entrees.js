@@ -10,7 +10,7 @@ function tap(e){
  if(S.gift){S.gift=null;save();return}
  if(S.bnP&&!S.menu&&!S.over){bnTap(x,y);return}if(S.cfP&&!S.menu&&!S.over){cfTap(x,y);return}if(S.rm&&!S.menu&&!S.over){rmTap(x,y);return}if(S.bnS){S.bnS=0;return}
  if(TIP&&S.pick===null&&!S.grow&&S.evo==null&&!S.menu&&!S.over&&y>H-140-(22+wrapT(TIP.s,40).length*14)&&y<H-140){TIP=null;return}
- if(!S.bnP&&!S.cfP&&!S.bnS&&!S.rm&&(prTap(x,y)||drTap(x,y)))return;
+ if(!S.bnP&&!S.cfP&&!S.bnS&&!S.rm&&(prTap(x,y)||cwTap(x,y)||drTap(x,y)))return;
  if(!S.over&&!S.menu&&y>611&&x<172&&wrathOk()){if(S.wrathCd>0)toast('Colere de la foret : encore '+Math.ceil(S.wrathCd)+' s');else wrath();return}
  if(!S.over&&!S.menu&&y>606&&x>286){toggleSound();return}
  if(!S.over&&!S.menu&&y>606&&x>172&&x<=230){toggleMusic();return}
