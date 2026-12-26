@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 95,
+ "ecrans": 98,
  "erreursPage": [],
  "detail": [
   {
@@ -72,8 +72,7 @@
    "textes": 29,
    "hors": [],
    "chevauche": [
-    "MENACE : CUIRASSES / PV 5.2M / 5.2M",
-    "TENAILLE : L'EST ET L'OUEST / Degats a l arbre : 140",
+    "ASSAUT PAR L'OUEST / Degats a l arbre : 140",
     "ENRAGE : PV x4 / Touche-le encore pour le viser"
    ],
    "resserre": [],
@@ -321,14 +320,6 @@
   },
   {
    "ecran": "benediction-debut",
-   "textes": 24,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "benediction-choix",
    "textes": 25,
    "hors": [],
    "chevauche": [],
@@ -336,8 +327,40 @@
    "erreur": null
   },
   {
+   "ecran": "benediction-choix",
+   "textes": 26,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "benediction-echange",
-   "textes": 24,
+   "textes": 25,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "benediction-double",
+   "textes": 26,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "benediction-double-2e",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "benediction-double-sans-relance",
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "resserre": [],
