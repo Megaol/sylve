@@ -20,7 +20,9 @@ window.bnBest=function(o){const f=bnFocus(),has=k=>bnL(k)>0,types=S.guards.map(u
  const r=o.map(k=>[sc(k)+Math.random()*0.3,k]).sort((a,b)=>b[0]-a[0])[0];return{k:r[1],s:r[0]}};
 window.bnBot=function(o){return bnBest(o).k};
 // Decision complete sur le choix ouvert : relance si rien ne sert le plan, puis prend la meilleure carte
-window.bnPick=function(){let b=bnBest(S.bnP.o);const need=bnFocus()?2.9:2.3;while(b.s<need&&bnRr()>0&&bnReroll())b=bnBest(S.bnP.o);bnTake(b.k)};
+window.bnPick=function(){let b=bnBest(S.bnP.o);const need=bnFocus()?2.9:2.3;while(!twBot(b)&&b.s<need&&bnRr()>0&&bnReroll())b=bnBest(S.bnP.o);const d=twBot(b);if(d)S.bnP.tw=1;bnTake(b.k);if(d&&S.bnP&&S.bnP.n2)bnTake(bnBest(S.bnP.o).k)};
+// v1.91 double benediction (une relance contre une 2e carte) : le robot coherent double quand la 2e carte sert aussi sa famille. window.TW force la conduite : 0 jamais, 2 toujours
+window.twBot=function(b){if(typeof twCan!=='function'||!twCan()||window.TW===0)return false;if(window.TW===2)return true;return b.s>=2.9&&bnBest(S.bnP.o.filter(k=>k!==b.k)).s>=(window.TWN||2.9)};
 // Plan de pose selon la famille suivie (null = varier les types)
 window.bnPlan=function(){const f=bnFocus();
  if(f==='epine')return{slots:['ronce','archer','ronce','luciole','ronce','herisson']};

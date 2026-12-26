@@ -8,7 +8,10 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
 (async()=>{const port=srv.address().port,b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${port}/index.html`);await p.waitForTimeout(1500);await p.addScriptTag({path:path.join(__dirname,'bnbot.js')});await p.evaluate(([pol,cf])=>{window.BNPOL=pol;window.MNBOT=pol!=='rand';window.CFPOL=cf||(pol==='rand'?'rand':pol==='expert'?'bot':'avg')},[process.env.BN||'smart',process.env.CF||'']);
- const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52,76,101]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}try{const w0=S.stats.wrath||0;S.mons=[];S.over=false;wrath();out.push(S.stats.wrath-w0===1?'ok':'colere compte '+(S.stats.wrath-w0)+' fois')}catch(e){out.push('colere: '+e.message)}return {ERR,out,version:VERSION}});
+ const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52,76,101]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}try{const w0=S.stats.wrath||0;S.mons=[];S.over=false;wrath();out.push(S.stats.wrath-w0===1?'ok':'colere compte '+(S.stats.wrath-w0)+' fois')}catch(e){out.push('colere: '+e.message)}
+  // double benediction : au doigt, 2 cartes prises, 1 relance payee ; sans relance, une seule carte
+  try{const q=(rr)=>{S.best=50;S.bn={};S.bnR=rr;S.maxhp=S.hp=100;S.bnP={o:['brume','gel','marque'],sel:-1,t:5,a:9,s:9};const r=twRect(),c=i=>{const k=bnRects(3)[i];S.bnP.a=S.bnP.s=9;bnTap(k.x+9,k.y+9);S.bnP.s=9;bnTap(k.x+9,k.y+9)};bnTap(r.x+9,r.y+9);c(0);const two=!!S.bnP;if(two)c(0);return[Object.keys(S.bn).join('+'),bnRr(),S.bnP?1:0,two?1:0].join(' ')};const a=q(2),z=q(0);out.push(a==='brume+gel 1 0 1'&&z==='brume 0 0 0'?'ok':'double benediction : '+a+' / '+z)}catch(e){out.push('double benediction : '+e.message)}
+  return {ERR,out,version:VERSION}});
  const sim=await p.evaluate((H)=>{
   window.NODAILY=true;S=fresh(null);S.title=false;S.tutDone=true;const dt=0.05,steps=Math.round(H*3600/dt),firsts={},runs=[];let t=0,runBest=0;
   const keys=Object.keys(B.guardians);
