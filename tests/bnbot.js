@@ -49,9 +49,11 @@ window.cfScore=function(k){const v=cfT(k),types=S.guards.map(u=>u.type),nb=t=>ty
  if(v.speed)return nb('givre')+nb('luciole')+nb('saule')>=1?1.6:0.6;
  if(v.elite)return 0.3;
  return 0.2};
-window.cfBot=function(o){return o.map(k=>[cfScore(k)+Math.random()*0.2,k]).sort((a,b)=>b[0]-a[0])[0][1]};
+// Bifurcation (v1.92) : au milieu d'un monde il garde son chemin, sauf arbre blesse (prudent) ou arbre en pleine forme loin du record (pari)
+window.cfMidBot=function(o){const hp=S.hp/S.maxhp,kd=hp<0.5?'prudent':hp>0.9&&S.wave+1<0.5*(S.best||0)?'pari':null;return o.find(k=>kd&&k!==cfCur()&&cfT(k).kind===kd)||cfCur()};
+window.cfBot=function(o){if(S.cfP&&S.cfP.mid)return cfMidBot(o);return o.map(k=>[cfScore(k)+Math.random()*0.2,k]).sort((a,b)=>b[0]-a[0])[0][1]};
 // Joueur moyen au carrefour : il regarde seulement son arbre (en forme = pari, blesse = prudent, entre les deux = Sentier)
-window.cfAvg=function(o){const hp=S.hp/S.maxhp,kd=hp>0.7?'pari':hp<0.5?'prudent':null;return o.find(k=>kd&&cfT(k).kind===kd)||o.find(k=>cfT(k).safe)||o[0]};
+window.cfAvg=function(o){if(S.cfP&&S.cfP.mid)return cfMidBot(o);const hp=S.hp/S.maxhp,kd=hp>0.7?'pari':hp<0.5?'prudent':null;return o.find(k=>kd&&cfT(k).kind===kd)||o.find(k=>cfT(k).safe)||o[0]};
 // Menaces (v1.61) : le robot lit l'annonce (window.MNBOT). Entre deux vagues il remplace un gardien gene par la menace du monde
 // ou par celle qui arrive (tous=false : seulement ceux qui ne sont pas evolues) ; la pose suivante met un type qui n'est pas gene
 window.mnAvoid=function(k){return !!(window.MNBOT&&B.threats&&(mnBad(k)||(mnSoon()&&mnBad(k,1))))};
