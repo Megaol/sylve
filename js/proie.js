@@ -14,10 +14,10 @@ function prKill(m,s){const X=B.prey,n=Math.max(0,(S.prN||1)-1),v=s*X.sapMul*(1+X
 function autoPrey(){if(!S.auto||!S.autoPr||S.prMiss||S.mons.length||S.hp<S.maxhp*0.8||!prCan()||(typeof autoOk==='function'&&!autoOk()))return;prCall()}
 function prHit(){S.prMiss=1;return S.maxhp*B.prey.hit}
 // Bouton en bas a gauche, au-dessus de la barre du prochain monde : attente, proie en cours, ou pret
-function prRect(){return{x:6,y:528,w:100,h:18}}
+function prRect(){return{x:6,y:532,w:62,h:34}}
 // Vrai quand rien d'autre n'occupe le bas de l'ecran (sert aussi au bouton du defi, js/defi.js)
-function prFree(){return !S.over&&!S.menu&&!S.view&&!S.qOpen&&!S.bnP&&!S.cfP&&!S.bnS&&!S.rm&&S.pick===null&&!S.grow&&S.evo==null&&!S.away&&!S.news&&!S.gift}
+function prFree(){return !S.over&&!S.menu&&!S.view&&!S.qOpen&&!S.bnP&&!S.cfP&&!S.rm&&S.pick===null&&!S.grow&&S.evo==null&&!S.away&&!S.news&&!S.gift}
 function prVis(){return prOk()&&prFree()}
-function drawPrey(){if(!prVis())return;const r=prRect(),on=prOn(),cd=S.prCd>0,ok=!on&&!cd;pbtn(r.x,r.y,r.w,r.h,ok?'#7a3a2a':'#33333a');if(cd&&!on){g.fillStyle='#5a3a2a';g.fillRect(r.x+2,r.y+2,(r.w-4)*(1-S.prCd/B.prey.cd),r.h-5)}
- g.textAlign='center';g.font='10px Pix,monospace';g.fillStyle=ok?'#ffe0a0':'#aaa';g.fillText(on?'Proie en chasse':cd?'Proie : '+Math.ceil(S.prCd)+' s':'Appeler une proie '+bnRom((S.prN||0)+1),r.x+r.w/2,r.y+13);g.textAlign='left'}
-function prTap(x,y){const r=prRect();if(!prVis()||x<r.x||x>r.x+r.w||y<r.y-2||y>r.y+r.h+2)return false;if(prOn())toast('Une proie est deja en chasse');else if(S.prCd>0)toast('Prochaine proie dans '+Math.ceil(S.prCd)+' s');else prCall();return true}
+function prBul(){return{k:'prey',c:'#e08a3a',t:'Appeler une proie',s:prOn()?'Une proie est deja en chasse.':S.prCd>0?'Prochaine proie dans '+Math.ceil(S.prCd)+' s.':'Un monstre de prime arrive (appel '+((S.prN||0)+1)+', plus dur a chaque fois). Vaincu : 1 relance et de la seve. S\'il touche l\'arbre : gros degats.'}}
+function drawPrey(){if(!prVis()||DRG)return;const r=prRect(),on=prOn(),cd=S.prCd>0;icBtn(r,'prey','#7a3a2a',!on&&!cd,on?'...':cd?Math.ceil(S.prCd)+'s':String((S.prN||0)+1),on||cd?'#aaa':'#ffe0a0',cd&&!on?1-S.prCd/B.prey.cd:null);hot(r.x,r.y,r.w,r.h,prBul,1)}
+function prTap(x,y){const r=prRect();if(!prVis()||x<r.x||x>r.x+r.w||y<r.y-2||y>r.y+r.h+2)return false;if(prOn())toast('Une proie est deja en chasse');else if(S.prCd>0)toast('Prochaine proie dans '+Math.ceil(S.prCd)+' s');else if(!icFirst('prey',{...r,f:prBul}))prCall();return true}
