@@ -8,7 +8,7 @@ function frName(F){const N=B.front.names,d=frDirs(F).map(a=>N[String(((a%360)+36
 // Appele par spawn() quand la vague vient de changer
 function frTick(){const X=B.front;if(!X)return;const b=frBk(S.wave),D=cfFront(),o=S.fr,nw=S.frB!==b;if(nw){S.frB=b;S.fr=S.frNb===b?(S.frN||null):frRoll(S.wave);S.frN=frRoll((b+1)*X.block+1);S.frNb=b+1}
  if(D){S.fr=D;if(biomeIdx(S.frNb*X.block+1)===biomeIdx(S.wave))S.frN=D}else if(!nw)return;
- if(S.fr&&!(D&&o&&o.k===D.k&&o.a===D.a)){S.stats.fronts=(S.stats.fronts||0)+1;S.texts.push({x:180,y:212,t:4,s:frName(S.fr).toUpperCase()});if(S.auto&&autoOk()&&frFace())S.texts.push({x:180,y:228,t:3,s:"Auto : l'equipe se tourne"})}}
+ if(S.fr&&!(D&&o&&o.k===D.k&&o.a===D.a)){S.stats.fronts=(S.stats.fronts||0)+1;if(S.auto&&autoOk())frFace()}}
 // Un assaut ou une tenaille amene plus de monstres (et donc plus de seve)
 function frMore(){const v=cfFront()&&varO();return S.fr&&B.front?1+(v&&v.more!=null?v.more:(B.front.more||0)):1}
 // Angle d'apparition d'un monstre (radians)

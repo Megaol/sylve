@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 118,
+ "ecrans": 113,
  "erreursPage": [],
  "detail": [
   {
@@ -13,7 +13,7 @@
   },
   {
    "ecran": "proie",
-   "textes": 11,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -29,7 +29,7 @@
   },
   {
    "ecran": "defi-boss",
-   "textes": 9,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 15,
+   "textes": 10,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -45,7 +45,7 @@
   },
   {
    "ecran": "appel-vague-attends",
-   "textes": 15,
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -53,7 +53,7 @@
   },
   {
    "ecran": "appel-vague-defi",
-   "textes": 9,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -61,7 +61,7 @@
   },
   {
    "ecran": "defi-boss-pris",
-   "textes": 9,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -69,11 +69,10 @@
   },
   {
    "ecran": "defi-boss-enrage",
-   "textes": 19,
+   "textes": 15,
    "hors": [],
    "chevauche": [
-    "MENACE : VIFS / Degats a l arbre : 140",
-    "ENRAGE : PV x4 / Touche-le encore pour le viser"
+    "ENRAGE : PV x4 / Degats a l arbre : 140"
    ],
    "resserre": [],
    "erreur": null
@@ -495,30 +494,6 @@
    "erreur": null
   },
   {
-   "ecran": "bifurcation",
-   "textes": 14,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "bifurcation-choix",
-   "textes": 17,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "bifurcation-defile",
-   "textes": 16,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
    "ecran": "carrefour-3",
    "textes": 14,
    "hors": [],
@@ -600,7 +575,7 @@
   },
   {
    "ecran": "astuce-soins",
-   "textes": 21,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -672,7 +647,7 @@
   },
   {
    "ecran": "menace-annonce-hiver",
-   "textes": 16,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -704,7 +679,7 @@
   },
   {
    "ecran": "aide",
-   "textes": 31,
+   "textes": 13,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -712,30 +687,6 @@
   },
   {
    "ecran": "aide-bases",
-   "textes": 22,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "aide-menaces",
-   "textes": 25,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "aide-vague",
-   "textes": 14,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "aide-croissance",
    "textes": 12,
    "hors": [],
    "chevauche": [],
@@ -743,32 +694,40 @@
    "erreur": null
   },
   {
-   "ecran": "aide-carrefour",
-   "textes": 28,
+   "ecran": "aide-hors",
+   "textes": 11,
    "hors": [],
    "chevauche": [],
    "resserre": [],
    "erreur": null
   },
   {
-   "ecran": "aide-assauts",
-   "textes": 17,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "aide-objectifs",
-   "textes": 14,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "aide-paliers",
+   "ecran": "aide-graines",
    "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "monde-nouveau",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "vague-suivante-boss",
+   "textes": 8,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "vague-suivante-debut",
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -870,7 +829,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 23,
+   "textes": 28,
    "hors": [],
    "chevauche": [],
    "resserre": [],
