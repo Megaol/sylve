@@ -25,9 +25,7 @@ const SC=[
  ['options','S.menu=true;S.view="opt"'],
  ['options-auto','S.menu=true;S.view="opt";S.best=Math.max(S.best||0,60);S.auto=1;S.autoSw=1;S.autoPr=1'],
  ['succes-1','S.menu=true;S.view="ach";S.achTab=0;S.achP=0'],
- ['succes-2','S.menu=true;S.view="ach";S.achTab=0;S.achP=1'],
- ['succes-3','S.menu=true;S.view="ach";S.achTab=0;S.achP=2'],
- ['succes-4','S.menu=true;S.view="ach";S.achTab=0;S.achP=3;S.ach.h_night=1'],
+ ['succes-2','S.menu=true;S.view="ach";S.achTab=0;S.best=60;S.stats.kills=4200;["h_night","k100","k1000","w10","w20","b1","it16"].forEach(k=>S.ach[k]=1)'],
  ['journal','S.menu=true;S.view="col";S.colP=2;S.best=80'],
  ['journal-tout','S.menu=true;S.view="col";S.colP=2;S.best=160'],
  ['records-top','S.menu=true;S.view="ach";S.achTab=1;S.wRec={0:12,1:34,2:62};S.top=[{w:132,t:9000,g:["ronce","chouette","archer"],d:Date.now()},{w:118,t:7300,g:["givre","saule","fee"],d:Date.now()-864e5},{w:97,t:4100,g:["ronce","luciole"],d:Date.now()-2*864e5},{w:62,t:1325,g:["archer"],d:Date.now()-3*864e5},{w:9,t:200,g:[],d:Date.now()-4*864e5}]'],
@@ -162,6 +160,14 @@ const SC=[
   for(const [v,x,y,q] of [['herb',60,120,'!!S.herb.cur'],['rt',40,150,'rtL("force")===1'],['forest',60,120,'fL("force_f")===1']]){await go(v);await c(x,y);ck('tuile_'+v+'_explique',await ev(`!!BUL&&!(${q})`));await c(x,y);ck('tuile_'+v+'_achete',await ev(q))}
   await go('opt');const t0=await ev('optTxt()');await c(90,215);ck('options_texte',await ev('optTxt()')!==t0);await ev('OPT.font=0;OPT.tsz=0');await c(180,606);ck('options_retour',await ev('!S.view'));
   await ev('S.mtab=1');await c(90,160);ck('menu_tuile_butin',await ev('S.view==="loot"'))}
+ // Gains (v1.98) : bilan, forge, Sanctuaire, seve qui vole
+ {const c=async(x,y)=>{await p.mouse.click(x,y);await p.waitForTimeout(90)},ev=q=>p.evaluate(q),ck=(n,ok)=>{taps[n]=!!ok;if(!ok){bad++;console.log('KO toucher : '+n)}},go=v=>ev(`BUL=null;TSEL=null;S=fresh(null);${BASE}S.menu=true;S.view='${v}';S.over=${v==='run'}`);
+  await go('run');await ev('S.run={t:300,k:20,b:1,sap:50,dmg:{archer:9},w0:1,wt:[0,20,50]};S.gained=5;lootS().ch=3');await c(260,257);ck('bilan_rythme',await ev('S.runT===1'));await c(140,107);ck('bilan_infobulle',await ev('!!BUL&&S.view==="run"'));await ev('BUL=null');await c(262,574);ck('bilan_coffres',await ev('S.view==="loot"&&lootS().ch===0&&!!LO'));await ev('LO=null');
+  await go('loot');await ev('lootS().it.croc={lv:1,c:2};S.ltSel="croc"');await c(286,500);ck('forge_tremble',await ev('!!LTF&&ltLv("croc")===1'));await p.waitForTimeout(1100);ck('forge_reussie',await ev('ltLv("croc")>1'));
+  await go('sanct');await ev('S.sap=1e9;S.sanct={}');await c(60,140);ck('sanct_explique',await ev('!!BUL&&!snL("autel")'));await c(60,140);if(!await ev('snL("autel")'))await c(60,140);ck('sanct_achete',await ev('snL("autel")===1'));
+  await go('');await ev('S.menu=false;S.view=null;OPT.fx=1;window.NODAILY=0;FLY.length=0;gaFly("sap",180,200,4)');const n0=await ev('FLY.length');await p.waitForTimeout(1500);ck('seve_vole',n0===4&&await ev('FLY.length===0'))}
+ // Hors-ligne : chaque script d'index.html est dans FILES de sw.js, avec la version courante
+ {const fs=require('fs'),R=require('path').join(__dirname,'..')+'/',sw=fs.readFileSync(R+'sw.js','utf8'),F=new Function('self',sw+';return FILES')({addEventListener(){}});const m=[...fs.readFileSync(R+'index.html','utf8').matchAll(/<script src="([^"]+)"/g)].map(q=>q[1]).filter(s=>!F.includes(s));taps.hors_ligne=!m.length;if(m.length){bad++;console.log('KO hors-ligne : '+m.join(' '))}}
  await p.evaluate('OPT.conf=1');rep.push({touchers:taps});
  const res={resultat:bad||errs.length?'ECHEC':'OK',ecrans:SC.length,erreursPage:errs,detail:rep};
  fs.writeFileSync(path.join(__dirname,'ecrans.json'),JSON.stringify(res,null,1));console.log('resultat',res.resultat,'captures',OUT);await b.close();srv.close();process.exit(bad?1:0)})();

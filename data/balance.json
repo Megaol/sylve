@@ -629,8 +629,8 @@
   {"id": "h_wrath", "hidden": 1, "label": "Fureur sylvestre", "desc": "Lancer 200 fois la Colere de la foret", "type": "wrath", "val": 200, "seeds": 5},
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
- "seedGain": 0.65,
- "build": 197,
+ "seedGain": 0.61,
+ "build": 198,
  "slowmo": 1.2,
  "journal": ["Je suis une graine tombee dans l'herbe. Une petite gardienne a l'arc s'est assise pres de moi et n'est plus partie. Les corbeaux ont faim, mais elle veille.", "L'eau monte entre mes racines. Des crapauds chantent la nuit et leur reine ne dort jamais. J'apprends a boire la boue sans pourrir.", "La neige m'a recouverte. Mes feuilles sont tombees mais ma seve coule encore, lente et chaude. Le grand blanc rode, il ne craint pas le gel.", "Il n'y a plus de jour. Mes lucioles sont les seules etoiles. Des ombres passent a travers les murs ; je les sens frissonner contre mon ecorce.", "Le feu a tout pris. Je suis le dernier arbre debout. Un oiseau de cendre renait chaque fois qu'on l'abat. Moi aussi, je crois.", "Mes racines ont perce le fond du monde. En dessous, rien. Le vide a une bouche et il avale ce qui s'approche. Je tiens bon.", "Au bout du vide, une lueur rose. Mes branches touchent un ciel neuf. Les gardiens rient pour la premiere fois depuis longtemps.", "Ils sont entres en moi. Je les sens ronger mon coeur. Si je tombe, la foret tombe avec moi. Alors je ne tomberai pas."],
  "biomes": [
@@ -1244,10 +1244,10 @@
   ]
  },
  "sanct": {"from": 50, "list": [
-  {"key": "autel", "name": "Autel des racines", "desc": "+# % degats des gardiens", "per": 0.05, "base": 50000, "growth": 1.9, "max": 30},
+  {"key": "autel", "name": "Autel", "desc": "+# % degats des gardiens", "per": 0.05, "base": 50000, "growth": 1.9, "max": 30},
   {"key": "source", "name": "Source vive", "desc": "+# % seve gagnee", "per": 0.05, "base": 60000, "growth": 1.9, "max": 30},
   {"key": "grenier", "name": "Grenier", "desc": "+# % graines gagnees", "per": 0.03, "base": 150000, "growth": 2.2, "max": 20},
-  {"key": "rempart", "name": "Rempart d'ecorce", "desc": "+# % PV de l'arbre", "per": 0.05, "base": 40000, "growth": 1.9, "max": 20},
+  {"key": "rempart", "name": "Rempart", "desc": "+# % PV de l'arbre", "per": 0.05, "base": 40000, "growth": 1.9, "max": 20},
   {"key": "cloche", "name": "Cloche du soir", "desc": "+# % gains hors-ligne", "per": 0.1, "base": 200000, "growth": 2.3, "max": 10}
  ]},
  "forest": {"from": 100, "ringsDiv": 4, "bestStep": 10, "branches": ["Attaque", "Economie", "Automatisation"], "talents": [

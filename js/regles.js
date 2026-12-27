@@ -51,11 +51,6 @@ function snOk(){return B.sanct&&(S.best||0)>=B.sanct.from}
 function snL(k,p){p=p||S;return (p&&p.sanct&&p.sanct[k])||0}
 function snV(k,p){const t=B.sanct&&B.sanct.list.find(q=>q.key===k);return t?t.per*snL(k,p):0}
 function snCost(t){return Math.round(t.base*Math.pow(t.growth,snL(t.key)))}
-function snRects(){return B.sanct.list.map((t,i)=>({t,x:14,y:84+i*64,w:332,h:58}))}
-function drawSanct(){pbg('#1a1410');g.textAlign='center';g.font='20px Pix,monospace';pbanner('Sanctuaire',180,34);icn('sap',150,60,Z15);g.font='14px Pix,monospace';g.fillStyle='#9fe8a8';g.textAlign='left';g.fillText(fmtI(S.sap),164,65);
- snRects().forEach(r=>{const t=r.t,L=snL(t.key),mx=L>=t.max,c=snCost(t),ok=!mx&&S.sap>=c;pbtn(r.x,r.y,r.w,r.h,ok?'#4a3a20':'#2a2218');icBox(SNIC[t.key]||'dmg',r.x+8,r.y+10,38,'#8a6a3a',3);g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText(t.name,r.x+56,r.y+22);g.textAlign='right';g.font='12px Pix,monospace';g.fillStyle='#e8d8b0';g.fillText(L+'/'+t.max,r.x+r.w-10,r.y+22);g.fillStyle=mx?'#9fe8a8':ok?'#f2d649':'#888';g.fillText(mx?'Max':fmtI(c),r.x+r.w-10,r.y+44);if(!mx)icn('sap',r.x+r.w-20-g.measureText(fmtI(c)).width,r.y+40,1);g.textAlign='left';g.fillStyle='#9fe8a8';g.font='14px Pix,monospace';g.fillText('+'+Math.round(t.per*100*L)+'%'+(mx?'':'  > '+Math.round(t.per*100*(L+1))+'%'),r.x+56,r.y+44);hot(r.x,r.y,r.w,r.h,()=>({k:SNIC[t.key],t:t.name,s:t.desc.replace('#',Math.round(t.per*100*L))+(mx?'':', +'+Math.round(t.per*100)+' par niveau')+'. Batiment permanent, paye avec la seve de la partie.'}),1)});
- g.textAlign='center';pbtn(90,520,180,28,'#6a6a6a');g.fillStyle='#fff';g.font='13px Pix,monospace';g.fillText('Fermer',180,539);g.textAlign='left'}
-function tapSanct(x,y){const h=snRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h){S.view=null;return}const t=h.t,c=snCost(t);if(snL(t.key)>=t.max)return;if(S.sap<c){toast('Il faut '+fmtI(c)+' seve');return}S.sap-=c;S.sanct[t.key]=snL(t.key)+1;S.stats.sanct=(S.stats.sanct||0)+1;sfx('up')}
 function fOk(){return B.forest&&((S.best||0)>=B.forest.from||S.gold>0||(S.stats&&S.stats.forests>0))}
 function fL(k,p){p=p||S;return (p&&p.ft&&p.ft[k])||0}
 function fV(k,p){const t=B.forest&&B.forest.talents.find(q=>q.key===k);return t?t.per*fL(k,p):0}
