@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 98,
+ "ecrans": 101,
  "erreursPage": [],
  "detail": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 26,
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -72,7 +72,8 @@
    "textes": 29,
    "hors": [],
    "chevauche": [
-    "ASSAUT PAR L'OUEST / Degats a l arbre : 140",
+    "MENACE : CUIRASSES / PV 5.2M / 5.2M",
+    "ASSAUT PAR L'EST / Degats a l arbre : 140",
     "ENRAGE : PV x4 / Touche-le encore pour le viser"
    ],
    "resserre": [],
@@ -439,6 +440,30 @@
    "erreur": null
   },
   {
+   "ecran": "bifurcation",
+   "textes": 19,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bifurcation-choix",
+   "textes": 23,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bifurcation-defile",
+   "textes": 23,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "carrefour-3",
    "textes": 21,
    "hors": [],
@@ -664,7 +689,7 @@
   },
   {
    "ecran": "aide-carrefour",
-   "textes": 25,
+   "textes": 28,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -704,7 +729,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -788,16 +813,6 @@
    "hors": [],
    "chevauche": [],
    "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "classique-grand/appel-vague",
-   "textes": 23,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [
-    "Vague, PV +40% x0.79"
-   ],
    "erreur": null
   },
   {
