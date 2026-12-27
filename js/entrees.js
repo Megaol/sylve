@@ -26,8 +26,8 @@ function tap(e){
  if(S.view==='mon'){const MK=Object.keys(B.monsters).filter(k=>S.seen[k]!=null),i=MK.indexOf(S.mSel);if(y>560&&y<600&&x<120){S.mSel=MK[(i-1+MK.length)%MK.length];return}if(y>560&&y<600&&x>240){S.mSel=MK[(i+1)%MK.length];return}S.view='col';return}
  if(S.view==='col'&&y>570&&y<606){S.colP=x<124?0:x<234?1:2;sfx('ui');return}
  if(S.view==='col'&&!S.colP&&y>78&&y<104+Math.ceil(Object.keys(B.monsters).length/6)*62-30){const MK=Object.keys(B.monsters),c=Math.floor((x-2)/60),r=Math.floor((y-78)/62),k=MK[r*6+c];if(c>=0&&c<6&&k){if(S.seen[k]!=null){S.mSel=k;S.view='mon'}else toast('Monstre jamais vu');return}}
- if(S.view==='ach'&&y>48&&y<80){S.achTab=x<180?0:1;return}if(S.view==='ach'&&!S.achTab&&y>580&&y<612){{const np=Math.ceil(B.achievements.length/11);S.achP=((S.achP||0)+(x<180?-1:1)+np)%np}return}
- if(S.view==='run'&&x>90&&x<270&&y>552&&y<586){shareCard();return}if(S.view==='run'&&RUNHY&&y>RUNHY-16&&y<RUNHY+6){S.runT=x<180?0:1;sfx('up');return}if(S.view==='ach'||S.view==='col'||S.view==='run'){S.view=null;return}
+ if(S.view==='ach'&&y>48&&y<80){S.achTab=x<180?0:1;return}
+ if(S.view==='run'){tapRun(x,y);return}if(S.view==='ach'||S.view==='col'){S.view=null;return}
  if(S.view==='rt'){tapRT(x,y);return}
  if(S.over||S.menu){const wasT=S.confirmT;S.confirmT=false;const hit=menuRects().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);
   if(!hit){S.confirm=false;return}
