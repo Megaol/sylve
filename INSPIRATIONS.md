@@ -36,7 +36,7 @@ La loi mesuree de Sylve reste vraie : un bonus de moins de x1,5 ne se voit pas d
 - **Gardiens vivants** (style EHT, dessin a la main dans pixel.js) : courte animation d'attaque (recul ou leve de bras), sursaut quand l'arbre est touche. Affichage seul.
 
 # King Dies Rich (Outlane, decembre 2026 ; etude du 27/12/2026)
-Demande de Corentin du 27/12 : s'en inspirer fortement. Etude faite sur les fiches (Steam, App Store, Google Play), le site officiel, deux tests et un guide de joueurs ; jeu pas essaye, captures pas vues. On prend les mecaniques, jamais les dessins, noms ou textes.
+Demande de Corentin du 27/12 : s'en inspirer fortement. Etude faite sur les fiches (Steam, App Store, Google Play), le site officiel, deux tests et un guide de joueurs ; plus 8 captures de Google Play ; jeu pas essaye. On prend les mecaniques, jamais les dessins, noms ou textes.
 
 ## Ce que c'est
 - Defense roguelike en pixel art : le roi EST la tour, au centre, les morts arrivent de partout. Il tire seul ; le joueur glisse un doigt pour deplacer un cercle de visee. Meme squelette que Sylve (arbre au centre), avec un geste continu en plus.
@@ -46,6 +46,14 @@ Demande de Corentin du 27/12 : s'en inspirer fortement. Etude faite sur les fich
 - Ennemis de roles differents : melee, tireurs a distance, invocateurs, corps lances sur le trone.
 - La mort paie : or, objets et gemmes sont gardes tout de suite, puis depenses dans un arbre de 6 batiments. Course de la semaine classee sur l'or.
 - Accueil : 4,8 sur l'App Store (83 notes, fin novembre) mais 54 % d'avis positifs sur Steam (112). Reproches : salles qui se repetent, or trop lent, tri d'objets qui coupe le jeu, eclairs fatigants pour les yeux, pubs obligatoires (Google Play).
+
+## Ce que montrent les captures (presentation)
+- En combat, presque aucun texte : temps, or, monstres tues (icone crane + nombre), barre de vie en bas, un seul bouton (pause). Pas de phrase au milieu de l'ecran ; le nom du boss est ecrit petit, en haut, avec sa barre.
+- Les pouvoirs sont des icones dans une case. Bord de la case = rarete ; petite pastille dans un coin = ecole (flamme, flocon, goutte, eclair). Rien n'est ecrit sur la case.
+- Arbre d'ameliorations : une icone par case, des points dessous pour le niveau, une couleur par branche, seul le nom de la branche est ecrit.
+- Le texte n'apparait que pour l'element choisi, dans une seule fiche a cote (bestiaire : nom, une phrase, nombre tues).
+- Sol tres sombre et peu charge : monstres, or et effets ressortent. Les anneaux de portee sont fins et gris, le cercle de visee est jaune vif.
+- L'or jaillit de chaque monstre et file vers le compteur ; a la mort, le tresor explose autour du trone et le total s'affiche en grand. Perdre est une petite fete : c'est le titre du jeu.
 
 ## Compare a Sylve
 | King Dies Rich | Sylve |
@@ -58,11 +66,12 @@ Demande de Corentin du 27/12 : s'en inspirer fortement. Etude faite sur les fich
 | Boss avec un point faible a toucher | MANQUE : les boss de Sylve ont des pouvoirs, mais rien a faire contre eux |
 | Bombe de zone placee a la main | en partie : la Colere frappe partout et ne vaut qu'environ 1 vague (N14) |
 
-## Ce qu'on prend (elements N24 a N27 de la File de nuit)
+## Ce qu'on prend (elements N24 a N28 de la File de nuit)
 1. **Regne de famille** : s'engager dans une famille de benedictions change une regle et se voit a l'ecran.
 2. **Lanceurs** : des monstres qui s'arretent a distance et tirent sur l'arbre.
 3. **Boss a briser** : un point faible a toucher.
 4. **Colere visee** : la poser ou l'on veut.
+5. **Gains visibles** (N28, affichage seul) : la seve file vers son compteur et la fin de partie montre les graines gagnees en grand.
 Pourquoi eux : ils changent ce qu'on fait et ce qu'on voit, pas un pourcentage. C'est la reponse la plus directe au retour du 16/12 (repetitif, pas assez de profondeur).
 
 ## Ce qu'on laisse
