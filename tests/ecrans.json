@@ -1,5 +1,5 @@
 {
- "resultat": "ECHEC",
+ "resultat": "OK",
  "ecrans": 108,
  "erreursPage": [],
  "detail": [
@@ -45,7 +45,7 @@
   },
   {
    "ecran": "appel-vague-attends",
-   "textes": 13,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -72,8 +72,8 @@
    "textes": 19,
    "hors": [],
    "chevauche": [
-    "MENACE : VOLANTS / Degats a l arbre : 140",
-    "TENAILLE : LE SUD-OUEST ET LE NORD-EST / Touche-le encore pour le viser"
+    "MENACE : CUIRASSES / Degats a l arbre : 140",
+    "ENRAGE : PV x4 / Touche-le encore pour le viser"
    ],
    "resserre": [],
    "erreur": null
@@ -680,7 +680,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -888,8 +888,8 @@
     "icone_retouchee_ferme": true,
     "bouton_appuye_explique": true,
     "ailleurs_ferme": true,
-    "premier_usage_explique": false,
-    "bouton_agit": false,
+    "premier_usage_explique": true,
+    "bouton_agit": true,
     "vitesse": true,
     "vitesse_appui_long": true,
     "carte_montre_texte": true,
