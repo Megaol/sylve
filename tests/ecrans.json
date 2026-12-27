@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 113,
+ "ecrans": 117,
  "erreursPage": [],
  "detail": [
   {
@@ -79,7 +79,7 @@
   },
   {
    "ecran": "objectifs",
-   "textes": 14,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -95,7 +95,7 @@
   },
   {
    "ecran": "graines-onglet2",
-   "textes": 15,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -103,7 +103,7 @@
   },
   {
    "ecran": "graines-onglet3",
-   "textes": 13,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -111,7 +111,7 @@
   },
   {
    "ecran": "options",
-   "textes": 15,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -119,7 +119,7 @@
   },
   {
    "ecran": "options-auto",
-   "textes": 16,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -223,7 +223,7 @@
   },
   {
    "ecran": "talents-anneaux",
-   "textes": 23,
+   "textes": 50,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -231,7 +231,7 @@
   },
   {
    "ecran": "talents-anneaux-3",
-   "textes": 20,
+   "textes": 48,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -255,15 +255,52 @@
   },
   {
    "ecran": "gardiens",
-   "textes": 18,
+   "textes": 24,
    "hors": [],
    "chevauche": [],
    "resserre": [],
    "erreur": null
   },
   {
+   "ecran": "gardiens-fee",
+   "textes": 21,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "evolution",
+   "textes": 15,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "eveil",
+   "textes": 13,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "infobulle-achat",
+   "textes": 51,
+   "hors": [],
+   "chevauche": [
+    "Cercle 2 / Seve ancienne (0 sur 10)",
+    "max / +10% degats par niveau, pour toujours.",
+    "0 / +10% degats par niveau, pour toujours.",
+    "3 / +10% degats par niveau, pour toujours."
+   ],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "herbier",
-   "textes": 34,
+   "textes": 48,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -279,7 +316,7 @@
   },
   {
    "ecran": "forets",
-   "textes": 45,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -287,7 +324,7 @@
   },
   {
    "ecran": "epreuves",
-   "textes": 54,
+   "textes": 49,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -295,7 +332,7 @@
   },
   {
    "ecran": "forets-confirmer",
-   "textes": 45,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -303,7 +340,7 @@
   },
   {
    "ecran": "expeditions",
-   "textes": 20,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -311,7 +348,7 @@
   },
   {
    "ecran": "expeditions-en-cours",
-   "textes": 21,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -407,7 +444,7 @@
   },
   {
    "ecran": "choix-gardien",
-   "textes": 21,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -567,7 +604,7 @@
   },
   {
    "ecran": "objectifs-message",
-   "textes": 15,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -829,7 +866,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 28,
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -853,7 +890,7 @@
   },
   {
    "ecran": "plus-soutien",
-   "textes": 13,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -909,10 +946,30 @@
   },
   {
    "ecran": "texte-classique",
-   "textes": 15,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "grand/objectifs",
+   "textes": 20,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [
+    "Semaine avec un seul type de gardien x0.82"
+   ],
+   "erreur": null
+  },
+  {
+   "ecran": "grand/herbier",
+   "textes": 48,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [
+    "Ecorce ancienne x0.83"
+   ],
    "erreur": null
   },
   {
@@ -922,6 +979,16 @@
    "chevauche": [],
    "resserre": [
     "Vitesse des monstres x0.85"
+   ],
+   "erreur": null
+  },
+  {
+   "ecran": "classique-grand/objectifs",
+   "textes": 20,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [
+    "Semaine avec un seul type de gardien x0.84"
    ],
    "erreur": null
   },
@@ -938,7 +1005,16 @@
     "vitesse": true,
     "vitesse_appui_long": true,
     "carte_montre_texte": true,
-    "carte_prise": true
+    "carte_prise": true,
+    "tuile_herb_explique": true,
+    "tuile_herb_achete": true,
+    "tuile_rt_explique": true,
+    "tuile_rt_achete": true,
+    "tuile_forest_explique": true,
+    "tuile_forest_achete": true,
+    "options_texte": true,
+    "options_retour": true,
+    "menu_tuile_butin": true
    }
   }
  ]
