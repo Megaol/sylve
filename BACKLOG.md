@@ -2,6 +2,9 @@
 La session de nuit prend les DEUX PREMIERS elements non coches de la section « File de nuit » ci-dessous (19/12 : Corentin double le travail de nuit), les fait l'un apres l'autre (une PR chacun) et les coche. File vide : Claude choisit et code lui-meme ce qui ameliore le plus la profondeur en partie.
 Corentin peut reordonner, ajouter ou supprimer des lignes a tout moment.
 
+## Series du 27/12 (Corentin : « 4 boucles de 10 ameliorations, simplifier l'existant, ajouter un aspect gambling avec equipement a ameliorer ou collection, libre de supprimer »)
+- [x] v1.95 Butin (js/butin.js, B.loot) : 1 coffres (chances affichees, legendaire garanti en 30) ; 2 seize objets, 4 emplacements, remplacent les charmes (reprise ltMig) ; 3 forge risquee ; 4 paires de couleur ; 5 album ; 6 quitte ou double apres un boss ; 7 roue du jour a la place du cadeau ; 8 puits aux voeux a la place de l offrande ; 9 toutes les recompenses en coffres, achat en graines ; 10 ouverture en fin de partie, 3 succes. Bogue corrige : quetes de la semaine et options Auto perdues a chaque renaissance.
+
 ## File de nuit (17/12 : la tache de nuit repart, pour la profondeur en partie)
 Contexte : le 16/12 Corentin a trouve le jeu repetitif apres le debut, sans assez de profondeur. Le 17/12 il a lu le bilan de la nuit (14 versions, v1.56 a v1.69), a tout valide et laisse Claude choisir la suite. Choix de Claude : la tache de nuit repart, une petite amelioration par nuit, en consolidant d'abord ce qui marche (benedictions, carrefour, menaces). La courbe des PV ne se touche pas sans le ressenti de Corentin. (Remplace le 22/12 : voir le chantier P1-P2 ci-dessous, la mesure d abord.)
 Le 19/12 Corentin a demande de coder sans attendre son avis et de doubler le travail de nuit. Ses deux jeux de reference (Evil Hunter Tycoon, Coop TD) sont etudies dans INSPIRATIONS.md : les elements N8 a N11 en viennent.

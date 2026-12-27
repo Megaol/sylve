@@ -31,7 +31,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    for(const k of [1,8,15,25]){const E=avg(k,tr);out['max_'+(tr?'trans_':'')+'abandon_apres_'+k]=E;
     if(E[key]>Math.max(N[key]*2,N[key]+(tr?8:200)))fails.push('bonus max, '+key+' : abandon apres '+k+' vagues = '+E[key]+' contre '+N[key])}}FULL=0;
   // C. offrandes en boucle avec une sève enorme
-  base();S.sap=1e30;let n=0;while(n<5000&&S.sap>=offCost()){S.sap-=offCost();S.off=(S.off||0)+1;S.seeds+=offGain();n++}
+  base();S.sap=1e30;let n=0;while(n<5000&&S.sap>=offCost()){wlGo(1);n++}
   out.offrandes_seve_1e30={achats:n,graines:S.seeds};if(n>=1000)fails.push('offrandes sans limite');
   // D. valeurs numeriques saines
   const bad=[];(function walk(o,pre){for(const k in o){const v=o[k];if(typeof v==='number'&&!isFinite(v))bad.push(pre+k);else if(v&&typeof v==='object'&&pre.length<40)walk(v,pre+k+'.')}})(S,'');

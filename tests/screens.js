@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`INFO=null;BUL=null;S.grow=false;if(typeof PUB!=="undefined")PUB.ok=false;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;LORE=null;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`INFO=null;S.qd=null;S.gift=null;LO=null;WL=null;LTMSG=null;S.ltOdds=0;S.ltSel=null;window.NODAILY=true;S.loot={it:{croc:{lv:4,c:3},epine:{lv:2,c:1},oeil:{lv:3,c:0},flocon:{lv:1,c:1},peau:{lv:2,c:2},carapace:{lv:5,c:4},miel:{lv:10,c:0},ambre:{lv:1,c:0},perle:{lv:3,c:2}},eq:{rameau:"croc",feuille:"oeil",ecorce:"carapace",fleur:"miel"},ch:5,pity:12,mig:1};ltDirty();BUL=null;S.grow=false;if(typeof PUB!=="undefined")PUB.ok=false;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;LORE=null;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
@@ -105,7 +105,17 @@ const SC=[
  ['aide-assauts','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Assauts")'],
  ['aide-objectifs','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Objectifs")'],
  ['aide-paliers','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Paliers et seuils")'],
- ['charmes','S.menu=true;S.view="charm"'],
+ ['butin','S.menu=true;S.view="loot"'],
+ ['butin-objet','S.menu=true;S.view="loot";S.ltSel="carapace"'],
+ ['butin-forge','S.menu=true;S.view="loot";S.ltSel="croc";LTMSG={t:60,s:"Rate... doublons perdus",c:"#ff8a8a"}'],
+ ['butin-vide','S.menu=true;S.view="loot";S.loot={it:{},eq:{},ch:0,pity:0,mig:1};ltDirty();S.ltSel="lune"'],
+ ['butin-chances','S.menu=true;S.view="loot";S.ltOdds=1'],
+ ['butin-ouverture','S.menu=true;S.view="loot";loShow(["croc","trefle","miel","lune","epine","oeil","ambre","perle"].map((k,i)=>({k,st:["dup","new","max","lv"][i%4],s:12,lv:3})));LO.t=9'],
+ ['quitte-ou-double','window.NODAILY=0;S.auto=0;S.qd={n:2,i:1,t:1,st:"ask"}'],
+ ['quitte-ou-double-8','window.NODAILY=0;S.auto=0;S.qd={n:8,i:3,t:-9,st:"ask"}'],
+ ['quitte-ou-double-perdu','window.NODAILY=0;S.auto=0;S.qd={n:2,i:1,t:-9,st:"lost"}'],
+ ['roue-gagnee','S.gift={k:dayKey(0),d:4,i:1,t:3,txt:"+3 coffres"}'],
+ ['puits','S.grow=true;S.sap=1e12;WL={t:2,r:["graine","graine","graine"],s:"+12 graines",q:B.loot.well[0],Y:["graine"]}'],
  ['nouveautes','S.news=1'],
  ['fin-de-partie','S.over=true;S.menu=true;S.view=null'],
  ['fin-de-partie-pub','S.over=true;S.menu=true;S.view=null;PUB.ok=true;S.adX=0;S.gained=12'],

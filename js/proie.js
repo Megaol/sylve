@@ -16,7 +16,7 @@ function prHit(){S.prMiss=1;return S.maxhp*B.prey.hit}
 // Bouton en bas a gauche, au-dessus de la barre du prochain monde : attente, proie en cours, ou pret
 function prRect(){return{x:6,y:532,w:62,h:34}}
 // Vrai quand rien d'autre n'occupe le bas de l'ecran (sert aussi au bouton du defi, js/defi.js)
-function prFree(){return !S.over&&!S.menu&&!S.view&&!S.qOpen&&!S.bnP&&!S.cfP&&!S.rm&&S.pick===null&&!S.grow&&S.evo==null&&!S.away&&!S.news&&!S.gift}
+function prFree(){return !S.over&&!S.menu&&!S.view&&!S.qOpen&&!S.qd&&!S.bnP&&!S.cfP&&!S.rm&&S.pick===null&&!S.grow&&S.evo==null&&!S.away&&!S.news&&!S.gift}
 function prVis(){return prOk()&&prFree()}
 function prBul(){return{k:'prey',c:'#e08a3a',t:'Appeler une proie',s:prOn()?'Une proie est deja en chasse.':S.prCd>0?'Prochaine proie dans '+Math.ceil(S.prCd)+' s.':'Un monstre de prime arrive (appel '+((S.prN||0)+1)+', plus dur a chaque fois). Vaincu : 1 relance et de la seve. S\'il touche l\'arbre : gros degats.'}}
 function drawPrey(){if(!prVis()||DRG)return;const r=prRect(),on=prOn(),cd=S.prCd>0;icBtn(r,'prey','#7a3a2a',!on&&!cd,on?'...':cd?Math.ceil(S.prCd)+'s':String((S.prN||0)+1),on||cd?'#aaa':'#ffe0a0',cd&&!on?1-S.prCd/B.prey.cd:null);hot(r.x,r.y,r.w,r.h,prBul,1)}

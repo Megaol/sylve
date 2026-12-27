@@ -618,7 +618,10 @@
   {"id": "deer10", "label": "Ami des cerfs", "desc": "Toucher 10 cerfs de lumiere", "type": "deer", "val": 10, "seeds": 3},
   {"id": "deer100", "label": "Gardien de la harde", "desc": "Toucher 100 cerfs de lumiere", "type": "deer", "val": 100, "seeds": 8},
   {"id": "wx20", "label": "Meteorologue", "desc": "Vivre 20 vagues avec une meteo", "type": "wx", "val": 20, "seeds": 3},
-  {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux de charmes au total", "type": "charmLv", "val": 20, "seeds": 6},
+  {"id": "ch20", "label": "Porte-bonheur", "desc": "20 niveaux d objets au total", "type": "charmLv", "val": 20, "seeds": 6},
+  {"id": "it16", "label": "Collection complete", "desc": "Trouver les 16 objets", "type": "lootN", "val": 16, "seeds": 15},
+  {"id": "qd8", "label": "Nerfs d acier", "desc": "Quitte ou double : repartir avec 8 coffres", "type": "qdMax", "val": 8, "seeds": 10},
+  {"id": "fo20", "label": "Forgeron", "desc": "Tenter 20 forges", "type": "forge", "val": 20, "seeds": 5},
   {"id": "h_noronce", "hidden": 1, "label": "Sans epines", "desc": "Atteindre la vague 30 sans poser de Ronce", "type": "noRonce", "val": 30, "seeds": 5},
   {"id": "h_solo", "hidden": 1, "label": "Loup solitaire", "desc": "Atteindre la vague 15 avec un seul gardien", "type": "solo", "val": 15, "seeds": 5},
   {"id": "h_close", "hidden": 1, "label": "Sur le fil", "desc": "Finir une vague avec l'arbre sous 5 % de PV", "type": "close", "val": 1, "seeds": 3},
@@ -628,7 +631,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.65,
- "build": 194,
+ "build": 195,
  "slowmo": 1.2,
  "journal": ["Je suis une graine tombee dans l'herbe. Une petite gardienne a l'arc s'est assise pres de moi et n'est plus partie. Les corbeaux ont faim, mais elle veille.", "L'eau monte entre mes racines. Des crapauds chantent la nuit et leur reine ne dort jamais. J'apprends a boire la boue sans pourrir.", "La neige m'a recouverte. Mes feuilles sont tombees mais ma seve coule encore, lente et chaude. Le grand blanc rode, il ne craint pas le gel.", "Il n'y a plus de jour. Mes lucioles sont les seules etoiles. Des ombres passent a travers les murs ; je les sens frissonner contre mon ecorce.", "Le feu a tout pris. Je suis le dernier arbre debout. Un oiseau de cendre renait chaque fois qu'on l'abat. Moi aussi, je crois.", "Mes racines ont perce le fond du monde. En dessous, rien. Le vide a une bouche et il avale ce qui s'approche. Je tiens bon.", "Au bout du vide, une lueur rose. Mes branches touchent un ciel neuf. Les gardiens rient pour la premiere fois depuis longtemps.", "Ils sont entres en moi. Je les sens ronger mon coeur. Si je tombe, la foret tombe avec moi. Alors je ne tomberai pas."],
  "biomes": [
@@ -1067,7 +1070,7 @@
  "ringRow2": 20,
  "ringRow3": 20,
  "wquests": {"from": 40, "list": [
-  {"t": "kill", "base": 600, "per": 30, "r": "charm", "label": "Vaincre {n} monstres", "rl": "+1 charme"},
+  {"t": "kill", "base": 600, "per": 30, "r": "charm", "label": "Vaincre {n} monstres", "rl": "+1 coffre"},
   {"t": "boss", "base": 8, "per": 0.12, "r": "ring", "label": "Vaincre {n} boss", "rl": "+1 Anneau"},
   {"t": "wave", "base": 60, "per": 1.5, "r": "seeds", "seeds": 12, "label": "Jouer {n} vagues", "rl": "+{s} graines"}
  ]},
@@ -1189,7 +1192,7 @@
   {"key": "lisiere", "name": "Lisiere", "min": 30, "seeds": 0.4, "charm": 0.05, "desc": "Une courte balade au bord du bois."},
   {"key": "marais", "name": "Marais profond", "min": 120, "seeds": 1.2, "charm": 0.25, "relic": 0.05, "desc": "Des tresors dorment sous la vase."},
   {"key": "monts", "name": "Monts geles", "min": 480, "seeds": 3.5, "charm": 0.7, "relic": 0.2, "desc": "Longue route : parfait pour la nuit."}
- ], "leaders": [{"k": "abeille", "name": "Abeille", "desc": "+50% graines", "seeds": 0.5}, {"k": "chouette", "name": "Chouette", "desc": "chance de relique x2", "relic": 2}, {"k": "luciole", "name": "Luciole", "desc": "-25% duree", "dur": 0.75}, {"k": "renard", "name": "Renard", "desc": "chance de charme x2", "charm": 2, "rings": 8}], "troop": {"max": 20, "base": 4, "growth": 1.35, "seeds": 0.1, "charm": 0.01, "speed": 0.02, "speedMin": 0.7}},
+ ], "leaders": [{"k": "abeille", "name": "Abeille", "desc": "+50% graines", "seeds": 0.5}, {"k": "chouette", "name": "Chouette", "desc": "chance de relique x2", "relic": 2}, {"k": "luciole", "name": "Luciole", "desc": "-25% duree", "dur": 0.75}, {"k": "renard", "name": "Renard", "desc": "chance de coffre x2", "charm": 2, "rings": 8}], "troop": {"max": 20, "base": 4, "growth": 1.35, "seeds": 0.1, "charm": 0.01, "speed": 0.02, "speedMin": 0.7}},
  "weather": {"from": 10, "chance": 0.2, "list": [
   {"key": "pluie", "name": "Pluie fine", "desc": "monstres ralentis -15%", "speed": 0.85, "color": "#9ac0ff"},
   {"key": "vent", "name": "Vent du nord", "desc": "cadence des gardiens +20%", "rate": 1.2, "color": "#d8f4ff"},
@@ -1211,24 +1214,6 @@
   {"a": "morille", "b": "ronce", "name": "Sous-bois", "dmg": 0.25, "txt": "+25% degats", "color": "#9a6ad0"},
   {"a": "morille", "b": "givre", "name": "Brume", "dmg": 0.2, "txt": "+20% degats", "color": "#b0a0e0"}
  ],
- "charms": {
-  "from": 12,
-  "elite": 0.025,
-  "boss": 0.012,
-  "lvAdd": 0.15,
-  "max": 10,
-  "dupSeeds": 3,
-  "list": [
-   {"key": "croc", "name": "Croc de loup", "stat": "dmg", "per": 0.3, "desc": "+#% degats", "color": "#e04040"},
-   {"key": "plume", "name": "Plume de vent", "stat": "rate", "per": 0.2, "desc": "+#% cadence de tir", "color": "#8ccbf0"},
-   {"key": "oeil", "name": "Oeil de chouette", "stat": "range", "per": 0.2, "desc": "+#% portee", "color": "#f2d649"},
-   {"key": "trefle", "name": "Trefle", "stat": "crit", "per": 0.12, "desc": "+#% chance de coup x2", "color": "#8cc76a"},
-   {"key": "ecaille", "name": "Ecaille de dragon", "stat": "boss", "per": 0.6, "desc": "+#% contre les boss", "color": "#c080e0"},
-   {"key": "rosee", "name": "Goutte de rosee", "stat": "slowed", "per": 0.4, "desc": "+#% sur ralentis", "color": "#9fdcff"},
-   {"key": "pepite", "name": "Pepite d'ambre", "stat": "gold", "per": 0.5, "desc": "+#% sur dores/elites", "color": "#e0a030"},
-   {"key": "coeur", "name": "Coeur de chene", "stat": "near", "per": 0.35, "desc": "+#% pres de l'arbre", "color": "#5fa05a"}
-  ]
- },
  "portal": {
   "from": 40,
   "frac": 0.5,
@@ -1294,8 +1279,8 @@
    {"key": "source", "ic": [["hp","+10%",1],["sap","-15%",0]], "name": "Source", "kind": "prudent", "desc": "arbre soigne puis +10% PV par vague, seve -15%", "long": "L'arbre est soigne tout de suite, puis regagne 10% de ses PV a chaque vague. Seve gagnee -15%.", "keep": "L'arbre regagne 10% de ses PV a chaque vague. Seve gagnee -15%.", "hint": "Pour : un arbre blesse", "heal": 1, "regen": 0.1, "sap": 0.85, "color": "#8cf0b0"}, {"key": "defile", "ic": [["defile","1 cote",1],["sap","-35%",0]], "name": "Defile", "kind": "prudent", "desc": "tout arrive par #, seve -35%", "long": "Tous les monstres de ce monde arrivent par # : tourne ton equipe une fois. Seve gagnee -35%.", "hint": "Pour : tenir un monde trop dur", "front": 1, "more": 0, "sap": 0.65, "color": "#e0b070"}, {"key": "clairiere", "ic": [["mhp","-30%",1],["sap","-30%",0]], "name": "Clairiere", "kind": "prudent", "desc": "monstres -30% PV, seve -30%", "long": "Monstres -30% de PV dans ce monde. Seve gagnee -30%.", "hint": "Pour : souffler quand ca devient dur", "hp": 0.7, "sap": 0.7, "color": "#d8e8a0"}]},
  "slotFx": {"from": 20, "from2": 75, "n": 2, "list": [{"key": "range", "name": "Socle de mousse", "desc": "+20% portee", "v": 0.2, "color": "#8cc76a"}, {"key": "rate", "name": "Socle d'ambre", "desc": "+20% cadence", "v": 0.2, "color": "#e08a3a"}, {"key": "dmg", "name": "Socle de quartz", "desc": "+20% degats", "v": 0.2, "color": "#c8b8ff"}]},
  "endurance": {"from": 25, "per": 0.02, "max": 2},
- "chest": {"minBest": 25, "frac": 0.25, "min": 1, "charmP": 0.2},
- "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.15, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]},
+ "chest": {"minBest": 25, "frac": 0.25, "min": 1, "n": 1},
+ "miniboss": {"from": 15, "every": 5, "hp": 5, "seeds": 1, "seedsPer": 30, "charm": 0.25, "sapMul": 6, "names": ["Grogne", "Crocs-Noirs", "Vieille Ecorce", "Ombre-Vive", "Pique-Feu", "Mange-Racines", "Brumeux", "Gros-Os", "Sans-Nom", "Griffe-Lente"]},
  "plateMin": 0.25,
  "front": {"from": 11, "block": 5, "more": 0.3, "pAssaut": 0.4, "pTenaille": 0.2, "spread": 50, "dirs": [0, 60, 120, 180, 240, 300], "names": {"0": "l'est", "60": "le sud-est", "120": "le sud-ouest", "180": "l'ouest", "240": "le nord-ouest", "300": "le nord-est"}},
  "call": {"from": 5, "minBest": 15, "sap": 0.25, "hp": 0.1, "gap": 1.5, "max": 8},
@@ -1320,5 +1305,44 @@
    {"key": "rempart", "ic": [["hp","<50%",0],["dmg","+{v}%",1],["dmg","-{c}%",0]], "fam": "esprit", "name": "Dernier rempart", "desc": "Arbre sous la moitie de ses PV : +{v} % de degats. Au-dessus : -{c} %", "v": [0.35, 0.7, 1.0], "cost": 0.2, "hp": 0.5},
    {"key": "pacte", "ic": [["sap","+{v}%",1],["hp","-{c}%",0]], "fam": "esprit", "name": "Pacte de seve", "desc": "+{v} % de seve gagnee, mais PV max de l'arbre -{c} %", "v": [0.1, 0.2, 0.3], "cost": 0.3},
    {"key": "canopee", "ic": [["dmg","+{v}% / type",1]], "fam": "esprit", "name": "Canopee", "desc": "+{v} % de degats par type de gardien different pose", "v": [0.025, 0.05, 0.075]}
-  ]}
+  ]},
+ "loot": {"from": 5, "max": 10, "lvAdd": 0.2, "crit": 0.1, "pity": 30, "price": 0.3, "minPrice": 4, "dup": 0.1, "set2": 0.1, "album": {"every": 10, "per": 0.03}, "autoWait": 8, "eliteP": 0.15, "dbl": [0.65, 0.5, 0.4], "whFrac": 0.15, "wellFrom": 10, "slots": [
+    {"key": "rameau", "name": "Rameau"}, 
+    {"key": "feuille", "name": "Feuille"}, 
+    {"key": "ecorce", "name": "Ecorce"}, 
+    {"key": "fleur", "name": "Fleur"}], "rar": [
+    {"name": "Commun", "color": "#8fa08a", "w": 60, "mul": 1}, 
+    {"name": "Rare", "color": "#4a8ad0", "w": 27, "mul": 1.4}, 
+    {"name": "Epique", "color": "#a85ad0", "w": 10, "mul": 1.9}, 
+    {"name": "Legendaire", "color": "#f0a030", "w": 3, "mul": 2.6}], "list": [
+    {"key": "croc", "slot": "rameau", "fam": "chasse", "name": "Croc de loup", "stat": "dmg", "per": 0.1, "desc": "+#% degats", "r": 0}, 
+    {"key": "epine", "slot": "rameau", "fam": "epine", "name": "Epine noire", "stat": "near", "per": 0.13, "desc": "+#% degats pres de l'arbre", "r": 1}, 
+    {"key": "stalactite", "slot": "rameau", "fam": "givre", "name": "Stalactite", "stat": "slowed", "per": 0.13, "desc": "+#% degats sur ralentis", "r": 2}, 
+    {"key": "trefle", "slot": "rameau", "fam": "esprit", "name": "Trefle", "stat": "crit", "per": 0.03, "desc": "+#% de coups critiques", "r": 3}, 
+    {"key": "oeil", "slot": "feuille", "fam": "chasse", "name": "Oeil de chouette", "stat": "range", "per": 0.04, "desc": "+#% portee", "r": 1}, 
+    {"key": "dard", "slot": "feuille", "fam": "epine", "name": "Dard", "stat": "rate", "per": 0.06, "desc": "+#% cadence", "r": 2}, 
+    {"key": "flocon", "slot": "feuille", "fam": "givre", "name": "Flocon ancien", "stat": "boss", "per": 0.12, "desc": "+#% degats aux boss", "r": 3}, 
+    {"key": "plume", "slot": "feuille", "fam": "esprit", "name": "Plume de vent", "stat": "wrath", "per": 0.08, "desc": "-#% attente de la Colere", "r": 0}, 
+    {"key": "peau", "slot": "ecorce", "fam": "chasse", "name": "Peau tannee", "stat": "hp", "per": 0.08, "desc": "+#% PV de l'arbre", "r": 2}, 
+    {"key": "mousse", "slot": "ecorce", "fam": "epine", "name": "Mousse vive", "stat": "heal", "per": 0.0006, "desc": "l'arbre se soigne : #% PV/s", "r": 3}, 
+    {"key": "carapace", "slot": "ecorce", "fam": "givre", "name": "Carapace", "stat": "guard", "per": 0.05, "desc": "-#% de degats a l'arbre", "r": 0}, 
+    {"key": "coeur", "slot": "ecorce", "fam": "esprit", "name": "Coeur de chene", "stat": "start", "per": 0.4, "desc": "+#% de seve au depart", "r": 1}, 
+    {"key": "ambre", "slot": "fleur", "fam": "chasse", "name": "Ambre", "stat": "gold", "per": 0.35, "desc": "+#% de monstres dores", "r": 3}, 
+    {"key": "miel", "slot": "fleur", "fam": "epine", "name": "Pot de miel", "stat": "sap", "per": 0.07, "desc": "+#% seve", "r": 0}, 
+    {"key": "perle", "slot": "fleur", "fam": "givre", "name": "Perle", "stat": "seeds", "per": 0.05, "desc": "+#% graines", "r": 1}, 
+    {"key": "lune", "slot": "fleur", "fam": "esprit", "name": "Croissant de lune", "stat": "luck", "per": 0.06, "desc": "#% de chance d'un objet de plus", "r": 2}], "from95": {"croc": "croc", "plume": "dard", "oeil": "oeil", "trefle": "trefle", "ecaille": "flocon", "rosee": "stalactite", "pepite": "ambre", "coeur": "epine"}, "wheel": [
+    {"r": "seeds", "v": 1, "w": 24, "color": "#5a8a3a"}, 
+    {"r": "chest", "v": 1, "w": 20, "color": "#4a6a9a"}, 
+    {"r": "seeds", "v": 2, "w": 16, "color": "#7a9a3a"}, 
+    {"r": "chest", "v": 2, "w": 11, "color": "#6a5a9a"}, 
+    {"r": "seeds", "v": 1.5, "w": 18, "color": "#5a8a3a"}, 
+    {"r": "chest", "v": 3, "w": 5, "color": "#9a4a8a"}, 
+    {"r": "ring", "v": 1, "w": 3, "color": "#c0504a", "jack": 1}, 
+    {"r": "seeds", "v": 5, "w": 3, "color": "#d09a2a", "jack": 1}], "well": [
+    {"r": "seeds", "v": 1.5, "w": 32, "sym": "graine"}, 
+    {"r": "sap", "v": 3, "w": 17, "sym": "seve"}, 
+    {"r": "chest", "v": 1, "w": 18, "sym": "coffre0"}, 
+    {"r": "rr", "w": 7, "sym": "relance"}, 
+    {"r": "chest", "v": 5, "w": 3, "sym": "coffre2", "jack": 1}, 
+    {"w": 23}]}
 }
