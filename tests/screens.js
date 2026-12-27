@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`INFO=null;S.qd=null;S.gift=null;LO=null;WL=null;LTMSG=null;S.ltOdds=0;S.ltSel=null;window.NODAILY=true;S.loot={it:{croc:{lv:4,c:3},epine:{lv:2,c:1},oeil:{lv:3,c:0},flocon:{lv:1,c:1},peau:{lv:2,c:2},carapace:{lv:5,c:4},miel:{lv:10,c:0},ambre:{lv:1,c:0},perle:{lv:3,c:2}},eq:{rameau:"croc",feuille:"oeil",ecorce:"carapace",fleur:"miel"},ch:5,pity:12,mig:1};ltDirty();BUL=null;S.grow=false;if(typeof PUB!=="undefined")PUB.ok=false;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;LORE=null;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`INFO=null;S.qd=null;S.gift=null;LO=null;WL=null;LTMSG=null;S.ltOdds=0;S.ltSel=null;window.NODAILY=true;S.loot={it:{croc:{lv:4,c:3},epine:{lv:2,c:1},oeil:{lv:3,c:0},flocon:{lv:1,c:1},peau:{lv:2,c:2},carapace:{lv:5,c:4},miel:{lv:10,c:0},ambre:{lv:1,c:0},perle:{lv:3,c:2}},eq:{rameau:"croc",feuille:"oeil",ecorce:"carapace",fleur:"miel"},ch:5,pity:12,mig:1};ltDirty();BUL=null;S.grow=false;if(typeof PUB!=="undefined")PUB.ok=false;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;WB=null;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
@@ -70,9 +70,6 @@ const SC=[
  ['carrefour','S.wave=29;S.cfH={1:"brouillard"};S.cfP={o:["sentier","autel","defile"],sel:-1,t:5,a:5,s:5,bi:2,fa:300}'],
  ['carrefour-choix','S.auto=1;S.wave=49;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","nuit","source"],sel:1,t:5,a:5,s:5,bi:3,fa:0}'],
  ['carrefour-carapaces','S.auto=0;S.wave=49;S.cfH={1:"sentier",2:"brouillard"};S.cfP={o:["sentier","carapaces","clairiere"],sel:1,t:5,a:5,s:5,bi:3,fa:0}'],
- ['bifurcation','S.auto=0;S.wave=40;S.best=80;S.var=null;S.cfH={1:"brouillard",2:"sentier"};S.cfM={1:"sentier"};S.cfP={o:["sentier","tempete","defile"],mid:1,sel:-1,t:5,a:5,s:5,bi:2,fa:300}'],
- ['bifurcation-choix','S.auto=1;S.wave=62;S.var="autel";S.cfH={1:"sentier",2:"taniere",3:"autel"};S.cfP={o:["autel","sentier","source"],mid:1,sel:0,t:5,a:5,s:5,bi:3,fa:0}'],
- ['bifurcation-defile','S.auto=0;S.wave=87;S.var="defile";S.cfA=240;S.cfH={1:"sentier",2:"taniere",3:"autel",4:"defile"};S.cfP={o:["defile","sentier","carapaces"],mid:1,sel:2,t:5,a:5,s:5,bi:4,fa:0}'],
  ['carrefour-3','S.auto=0;S.wave=74;S.cfH={1:"autel",2:"defile",3:"nuit"};S.cfP={o:["sentier","brouillard","clairiere"],sel:-1,t:5,a:5,s:5,bi:4,fa:0}'],
  ['carrefour-4','S.wave=99;S.cfH={1:"autel",2:"defile",3:"nuit",4:"clairiere"};S.cfP={o:["sentier","taniere","defile"],sel:2,t:5,a:5,s:5,bi:5,fa:240}'],
  ['carrefour-5','S.wave=149;S.cfH={1:"tempete",2:"source",3:"nuit",4:"clairiere",5:"taniere",6:"sentier"};S.cfP={o:["sentier","tempete","source"],sel:-1,t:5,a:5,s:5,bi:7,fa:0}'],
@@ -83,7 +80,7 @@ const SC=[
  ['glisser-neige','S.wave=35;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"ronce",lv:4,cd:0},{slot:2,type:"fee",lv:3,cd:0}];DRG={u:S.guards[0],x:150,y:420}'],
  ['glisser-retirer','S.wave=35;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"ronce",lv:4,cd:0},{slot:2,type:"fee",lv:3,cd:0}];DRG={u:S.guards[0],x:180,y:570}'],
  ['objectifs-message','S.wave=35;S.qOpen=true;TOAST.s="Synergie avec le voisin : Chasseurs +20% degats";TOAST.until=performance.now()+60000'],
- ['astuce-soins','S.wave=40;S.hp=S.maxhp*0.4;S.guards=[{slot:0,type:"saule",lv:5,cd:0},{slot:1,type:"fee",lv:4,cd:0}];TIP={s:TIPS.find(t=>t[0]==="heal")[2],t:0};NUM.push({x:CX,y:CY-72,v:"soins epuises",c:"#ffd27a",t:0})'],
+ ['astuce-soins','S.wave=40;S.hp=S.maxhp*0.4;S.guards=[{slot:0,type:"saule",lv:5,cd:0},{slot:1,type:"fee",lv:4,cd:0}];{const q=TIPS.find(t=>t[0]==="threat");TIP={s:q[2],k:q[3],t:1}};NUM.push({x:CX,y:CY-72,v:"soins epuises",c:"#ffd27a",t:0})'],
  ['menace-en-jeu','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],
  ['menace-annonce','S.wave=73;S.mn="volants";S.mnN="vifs";S.mnNb=4;S.frB=frBk(73);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}]'],
  ['menace-fiche','S.wave=52;S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"abeille",lv:4,cd:0},{slot:2,type:"luciole",lv:6,evo:0,cd:0},{slot:3,type:"ronce",lv:3,cd:0},{slot:4,type:"herisson",lv:2,cd:0},{slot:5,type:"chouette",lv:5,cd:0}];INFO={h:{u:S.guards[1]}}'],
@@ -98,13 +95,11 @@ const SC=[
  ['carrefour-menace','S.wave=49;S.mn="vifs";S.mnN="volants";S.mnNb=3;S.cfH={1:"sentier",2:"taniere"};S.cfP={o:["sentier","brouillard","defile"],sel:2,t:5,a:5,s:5,bi:3,fa:120}'],
  ['aide','DRG=null;S.menu=true;S.view="codex";S.cdx=null'],
  ['aide-bases','S.menu=true;S.view="codex";S.cdx=0'],
- ['aide-menaces','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Menaces")'],
- ['aide-vague','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Vague suivante")'],
- ['aide-croissance','S.menu=true;S.view="codex";S.cdx=2'],
- ['aide-carrefour','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Carrefour")'],
- ['aide-assauts','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Assauts")'],
- ['aide-objectifs','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Objectifs")'],
- ['aide-paliers','S.menu=true;S.view="codex";S.cdx=CODEX.findIndex(c=>c[0]==="Paliers et seuils")'],
+ ['aide-hors','S.menu=true;S.view="codex";S.cdx=8'],
+ ['aide-graines','S.menu=true;S.view="codex";S.cdx=7'],
+ ['monde-nouveau','S.wave=50;S.var="nuit";S.mn="cuirasses";WB={bi:3,t:2.5}'],
+ ['vague-suivante-boss','S.wave=59;S.mons=[];S.wpN={w:60,l:["loup","chauvesouris","scarabee"],v:""}'],
+ ['vague-suivante-debut','S.wave=3;S.best=3;S.wpN={w:4,l:["ronceMonstre","corbeau","limace"],v:""}'],
  ['butin','S.menu=true;S.view="loot"'],
  ['butin-objet','S.menu=true;S.view="loot";S.ltSel="carapace"'],
  ['butin-forge','S.menu=true;S.view="loot";S.ltSel="croc";LTMSG={t:60,s:"Rate... doublons perdus",c:"#ff8a8a"}'],
@@ -123,8 +118,8 @@ const SC=[
  ['bilan','S.over=true;S.menu=true;S.view="run";S.gained=37;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2,meute:1,brume:3,marque:2}'],
  ['bilan-chemins','S.over=true;S.menu=true;S.view="run";S.gained=37;S.chest={s:12,c:1};S.cfH={1:"brouillard",2:"sentier",3:"carapaces",4:"defile"};S.mnH={1:"volants",2:"cuirasses",3:"vifs",4:"volants"};S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2}'],
  ['bilan-rythme','S.over=true;S.menu=true;S.view="run";S.runT=1;S.gained=37;S.wave=62;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9},w0:1,wt:Array.from({length:62},(_,i)=>Math.round(i*i*0.33+i*4))};S.bn={percant:3,elite:2}'],
- ['bilan-message','S.over=true;S.menu=true;S.view="run";S.gained=37;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2,meute:1,brume:3,marque:2};TOAST.s="Succes : Chasseur de boss (+4 graines)";TOAST.until=performance.now()+60000;LORE={s:"Le froid mord les racines. L arbre doit tenir.",t:6}'],
- ['menu-nouveau-monde','S.menu=true;S.view=null;S.mtab=0;LORE={s:"Le froid mord les racines. L arbre doit tenir.",t:6}'],
+ ['bilan-message','S.over=true;S.menu=true;S.view="run";S.gained=37;S.run={t:1325,k:2140,b:6,sap:3.4e8,dmg:{ronce:5e9,chouette:2e9,archer:1.4e9,abeille:9e8,luciole:6e8,givre:1e8}};S.bn={percant:3,elite:2,meute:1,brume:3,marque:2};TOAST.s="Succes : Chasseur de boss (+4 graines)";TOAST.until=performance.now()+60000;'],
+ ['menu-nouveau-monde','S.menu=true;S.view=null;S.mtab=0;'],
  ['texte-grand','OPT.tsz=1;S.menu=true;S.view=null;S.mtab=0'],
  ['texte-classique','OPT.font=1;OPT.tsz=0;S.menu=true;S.view="opt"'],
 ];
