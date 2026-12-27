@@ -53,6 +53,7 @@ const SFX={
  mile:()=>{[392,494,587].forEach(f=>pluck(f,.3,.035,0));[523,659,784].forEach(f=>{pluck(f,.6,.04,.2);bell(f*2,.8,.015,.2)})},
  world:()=>{tone(196,392,.9,'sine',.05);[784,988,1175,1568].forEach((f,i)=>bell(f,1.4,.028,.25+i*.22))},
  bossKill:()=>{[523,659,784,1046].forEach((f,i)=>{bell(f,.9,.035,i*.09);pluck(f,.4,.04,i*.09)})}};
+SFX.spin=()=>{for(let i=0;i<9;i++)tone(500+i*45,560+i*45,.05,'square',.02,i*.07)};SFX.jackpot=()=>{[523,659,784,1047,1319].forEach((f,i)=>bell(f,.7,.05,i*.09))};
 function sfx(n){if(!AU.on||!AU.ctx)return;const now=performance.now();if(AU.last[n]&&now-AU.last[n]<70)return;AU.last[n]=now;(SFX[n]||(n.startsWith('shoot')&&SFX.shoot)||(()=>{}))()}
 function toggleSound(){AU.on=!AU.on;localStorage.setItem('sylveMute',AU.on?'0':'1');if(AU.on)sfx('up')}
 

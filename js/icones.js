@@ -95,7 +95,7 @@ function icn(k,cx,cy,z){const c=icnC(k);if(!c)return 0;z=z||1;g.imageSmoothingEn
 const Z15=Math.round(1.5*RES)/RES;
 // Correspondances : cle du jeu vers cle d'icone
 const BNIC={elite:'lynx',ecorce:'epines'},BIC=['canopee','marais','hiver','monde4','cendres','abime','aurore','coeur8'],WXIC={brume:'brouillard'},STIC={slowed:'slow',near:'canopee'},UPIC={start:'rosee',haste:'rate',seedb:'seed'},SNIC={autel:'dmg',source:'sap',grenier:'seed',rempart:'hp',cloche:'nuitoff'};
-const MNIC={ach:'trophee',col:'coffre',codex:'livre',opt:'rouage',soutien:'hp',herb:'bourgeon',sanct:'autel',forest:'canopee',chal:'defi',rt:'ring',charm:'trefle',xp:'carte'};
+const MNIC={ach:'trophee',col:'coffre',codex:'livre',opt:'rouage',soutien:'hp',herb:'bourgeon',sanct:'autel',forest:'canopee',chal:'defi',rt:'ring',loot:'coffre',xp:'carte'};
 function bnIc(k){return BNIC[k]||k}
 function bIc(i){return BIC[Math.min(BIC.length-1,Math.max(0,i|0))]}
 function wxIc(k){return WXIC[k]||k}
@@ -112,7 +112,7 @@ function hot(x,y,w,h,f,act){HOT.push({x,y,w,h,f,act:act?1:0})}
 function hotAt(x,y){for(let i=HOT.length-1;i>=0;i--){const q=HOT[i];if(x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h)return q}return null}
 function bulOpen(q,foot){const d=q.f&&q.f();if(!d)return false;BUL={d,x:q.x+q.w/2,y0:q.y,y1:q.y+q.h,until:performance.now()+(foot?12000:7000),foot,r:null,scr:bulScr()};sfx('ui');return true}
 // Une bulle ne survit pas a un changement d'ecran
-function bulScr(){return [S.menu,S.view,S.over,!!S.bnP,!!S.cfP,!!S.rm,S.pick,S.grow,S.mtab,S.colP].join()}
+function bulScr(){return [S.menu,S.view,S.over,!!S.qd,!!S.bnP,!!S.cfP,!!S.rm,S.pick,S.grow,S.mtab,S.colP].join()}
 function drawBul(){if(!BUL)return;if(performance.now()>BUL.until||BUL.scr!==bulScr()){BUL=null;return}const d=BUL.d,GL=(d.g||[]).filter(k=>SPR[k]),L=wrapT((d.s||'').replace(/^./,c=>c.toUpperCase()),46),w=316,x=22,h=38+L.length*15+(GL.length?36:0)+(BUL.foot?18:0);let y=BUL.y1+8,up=0;if(y+h>H-6){y=BUL.y0-h-10;up=1}y=Math.max(6,Math.min(H-h-6,y));
  const c=d.c||'#f2d649',px=Math.round(Math.max(x+14,Math.min(x+w-14,BUL.x)));g.fillStyle='rgba(10,6,14,.55)';g.fillRect(x+4,y+4,w,h);g.fillStyle='#2b1d2a';g.fillRect(x-1,y-1,w+2,h+2);g.fillStyle=c;g.fillRect(x,y,w,h);for(let i=0;i<5;i++)g.fillRect(px-5+i,up?y+h+i:y-1-i,11-i*2,1);g.fillStyle='#1c1628';g.fillRect(x+2,y+2,w-4,h-4);
  g.textAlign='left';if(d.k)icn(d.k,x+21,y+20,2);g.font='15px Pix,monospace';g.fillStyle=c;g.fillText(d.t,x+(d.k?40:12),y+25,w-52);g.font='12px Pix,monospace';g.fillStyle='#e8e4f0';L.forEach((l,i)=>g.fillText(l,x+12,y+46+i*15,w-22));

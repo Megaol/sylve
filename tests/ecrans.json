@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 108,
+ "ecrans": 118,
  "erreursPage": [],
  "detail": [
   {
@@ -72,7 +72,7 @@
    "textes": 19,
    "hors": [],
    "chevauche": [
-    "MENACE : CUIRASSES / Degats a l arbre : 140",
+    "MENACE : VIFS / Degats a l arbre : 140",
     "ENRAGE : PV x4 / Touche-le encore pour le viser"
    ],
    "resserre": [],
@@ -80,7 +80,7 @@
   },
   {
    "ecran": "objectifs",
-   "textes": 17,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -152,7 +152,7 @@
   },
   {
    "ecran": "succes-4",
-   "textes": 26,
+   "textes": 38,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -200,7 +200,7 @@
   },
   {
    "ecran": "cadeau-du-jour",
-   "textes": 21,
+   "textes": 11,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -256,7 +256,7 @@
   },
   {
    "ecran": "gardiens",
-   "textes": 20,
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -408,7 +408,7 @@
   },
   {
    "ecran": "choix-gardien",
-   "textes": 20,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -592,7 +592,7 @@
   },
   {
    "ecran": "objectifs-message",
-   "textes": 18,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -680,7 +680,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 22,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -775,15 +775,93 @@
    "erreur": null
   },
   {
-   "ecran": "charmes",
-   "textes": 19,
+   "ecran": "butin",
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],
    "erreur": null
   },
   {
-   "ecran": "nouveautes",
+   "ecran": "butin-objet",
+   "textes": 28,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "butin-forge",
+   "textes": 28,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "butin-vide",
+   "textes": 15,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "butin-chances",
+   "textes": 34,
+   "hors": [],
+   "chevauche": [
+    "3 / Chances par coffre",
+    "5 / Chances par coffre",
+    "3 / Legendaire garanti dans 18 coffres",
+    "2 / Legendaire garanti dans 18 coffres",
+    "1 / Legendaire garanti dans 18 coffres"
+   ],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "butin-ouverture",
+   "textes": 9,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "quitte-ou-double",
+   "textes": 6,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "quitte-ou-double-8",
+   "textes": 4,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "quitte-ou-double-perdu",
+   "textes": 2,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "roue-gagnee",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "puits",
    "textes": 21,
    "hors": [],
    "chevauche": [],
@@ -791,8 +869,16 @@
    "erreur": null
   },
   {
+   "ecran": "nouveautes",
+   "textes": 23,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "fin-de-partie",
-   "textes": 38,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -800,7 +886,7 @@
   },
   {
    "ecran": "fin-de-partie-pub",
-   "textes": 39,
+   "textes": 40,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -816,22 +902,6 @@
   },
   {
    "ecran": "bilan",
-   "textes": 33,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "bilan-chemins",
-   "textes": 39,
-   "hors": [],
-   "chevauche": [],
-   "resserre": [],
-   "erreur": null
-  },
-  {
-   "ecran": "bilan-rythme",
    "textes": 31,
    "hors": [],
    "chevauche": [],
@@ -839,8 +909,24 @@
    "erreur": null
   },
   {
+   "ecran": "bilan-chemins",
+   "textes": 37,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "bilan-rythme",
+   "textes": 29,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "bilan-message",
-   "textes": 34,
+   "textes": 32,
    "hors": [],
    "chevauche": [],
    "resserre": [],

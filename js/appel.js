@@ -6,7 +6,7 @@ function cwLeft(){return S.mons.filter(m=>m.hp>0).length}
 // Raison qui empeche d'appeler, ou null
 function cwNo(){const X=B.call;if(S.mons.some(m=>m.hp>0&&B.monsters[m.k].boss))return'un boss est en vie';if(S.eliteW===S.wave&&S.mons.length)return'vague d elite en cours';if(prOn())return'une proie est en chasse';
  if(S.bnQ>0||S.drR>0||bnDue())return'une benediction t attend apres cette vague';if(cfDue())return'un carrefour t attend apres cette vague';if(S.mons.length>=X.max)return'trop de monstres sur la carte';if(S.cwT>0)return'la vague vient d arriver';return null}
-function cwCan(){return cwOk()&&!S.bnP&&!S.cfP&&!S.bi&&!cwNo()}
+function cwCan(){return cwOk()&&!S.qd&&!S.bnP&&!S.cfP&&!S.bi&&!cwNo()}
 function cwCall(){if(!cwCan())return false;const X=B.call,L=new Set(S.mons);const n=cwLeft();spawn();S.timer=B.waveDelay;S.mons.forEach(m=>{if(!L.has(m)){m.cw=1;m.hp*=1+X.hp*n;m.max=m.hp}});S.cwT=X.gap;S.stats.calls=(S.stats.calls||0)+1;S.texts.push({x:180,y:200,t:1.6,s:'VAGUE '+S.wave+' APPELEE'});return true}
 function cwSap(m){return m.cw&&B.call?1+B.call.sap:1}
 // Bouton en bas, entre celui de la proie et celui du defi
