@@ -1,11 +1,11 @@
 {
  "resultat": "OK",
- "ecrans": 103,
+ "ecrans": 108,
  "erreursPage": [],
  "detail": [
   {
    "ecran": "jeu",
-   "textes": 17,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -13,7 +13,7 @@
   },
   {
    "ecran": "proie",
-   "textes": 20,
+   "textes": 11,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -21,7 +21,7 @@
   },
   {
    "ecran": "proie-attente",
-   "textes": 17,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -29,7 +29,7 @@
   },
   {
    "ecran": "defi-boss",
-   "textes": 18,
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 26,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -45,7 +45,7 @@
   },
   {
    "ecran": "appel-vague-attends",
-   "textes": 26,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -53,7 +53,7 @@
   },
   {
    "ecran": "appel-vague-defi",
-   "textes": 18,
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -61,7 +61,7 @@
   },
   {
    "ecran": "defi-boss-pris",
-   "textes": 18,
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -69,11 +69,10 @@
   },
   {
    "ecran": "defi-boss-enrage",
-   "textes": 29,
+   "textes": 19,
    "hors": [],
    "chevauche": [
-    "MENACE : CUIRASSES / PV 5.2M / 5.2M",
-    "ASSAUT PAR LE NORD-EST / Degats a l arbre : 140",
+    "MENACE : CUIRASSES / Degats a l arbre : 140",
     "ENRAGE : PV x4 / Touche-le encore pour le viser"
    ],
    "resserre": [],
@@ -81,7 +80,7 @@
   },
   {
    "ecran": "objectifs",
-   "textes": 23,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -89,7 +88,7 @@
   },
   {
    "ecran": "graines",
-   "textes": 32,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -249,7 +248,7 @@
   },
   {
    "ecran": "collection-reliques",
-   "textes": 30,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -273,7 +272,7 @@
   },
   {
    "ecran": "sanctuaire",
-   "textes": 19,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -321,7 +320,7 @@
   },
   {
    "ecran": "benediction-debut",
-   "textes": 25,
+   "textes": 13,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -329,7 +328,7 @@
   },
   {
    "ecran": "benediction-choix",
-   "textes": 26,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -337,7 +336,7 @@
   },
   {
    "ecran": "benediction-echange",
-   "textes": 25,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -345,7 +344,7 @@
   },
   {
    "ecran": "benediction-double",
-   "textes": 26,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -353,7 +352,7 @@
   },
   {
    "ecran": "benediction-double-2e",
-   "textes": 19,
+   "textes": 10,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -361,15 +360,55 @@
   },
   {
    "ecran": "benediction-double-sans-relance",
-   "textes": 25,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
    "erreur": null
   },
   {
-   "ecran": "benediction-liste",
-   "textes": 31,
+   "ecran": "infobulle-benediction",
+   "textes": 13,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "infobulle-menace",
+   "textes": 11,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "infobulle-bouton",
+   "textes": 13,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "aide-legende",
+   "textes": 30,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "croissance",
+   "textes": 20,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "choix-gardien",
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -377,7 +416,7 @@
   },
   {
    "ecran": "deplacer",
-   "textes": 24,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -385,7 +424,7 @@
   },
   {
    "ecran": "retirer-zone",
-   "textes": 22,
+   "textes": 13,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -417,7 +456,7 @@
   },
   {
    "ecran": "assaut",
-   "textes": 22,
+   "textes": 12,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -425,7 +464,7 @@
   },
   {
    "ecran": "assaut-tenaille",
-   "textes": 18,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -433,7 +472,7 @@
   },
   {
    "ecran": "carrefour",
-   "textes": 23,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -441,7 +480,7 @@
   },
   {
    "ecran": "carrefour-choix",
-   "textes": 23,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -449,7 +488,7 @@
   },
   {
    "ecran": "carrefour-carapaces",
-   "textes": 22,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -457,7 +496,7 @@
   },
   {
    "ecran": "bifurcation",
-   "textes": 19,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -465,7 +504,7 @@
   },
   {
    "ecran": "bifurcation-choix",
-   "textes": 23,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -473,7 +512,7 @@
   },
   {
    "ecran": "bifurcation-defile",
-   "textes": 23,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -481,7 +520,7 @@
   },
   {
    "ecran": "carrefour-3",
-   "textes": 21,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -489,7 +528,7 @@
   },
   {
    "ecran": "carrefour-4",
-   "textes": 24,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -497,7 +536,7 @@
   },
   {
    "ecran": "carrefour-5",
-   "textes": 20,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -505,7 +544,7 @@
   },
   {
    "ecran": "chemin-en-jeu",
-   "textes": 18,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -513,7 +552,7 @@
   },
   {
    "ecran": "chemin-en-jeu-2",
-   "textes": 18,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -521,7 +560,7 @@
   },
   {
    "ecran": "chemin-en-jeu-3",
-   "textes": 18,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -529,7 +568,7 @@
   },
   {
    "ecran": "objectif-arbre",
-   "textes": 21,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -537,7 +576,7 @@
   },
   {
    "ecran": "glisser-neige",
-   "textes": 25,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -545,7 +584,7 @@
   },
   {
    "ecran": "glisser-retirer",
-   "textes": 25,
+   "textes": 15,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -553,7 +592,7 @@
   },
   {
    "ecran": "objectifs-message",
-   "textes": 24,
+   "textes": 18,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -561,7 +600,7 @@
   },
   {
    "ecran": "astuce-soins",
-   "textes": 30,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -569,7 +608,7 @@
   },
   {
    "ecran": "menace-en-jeu",
-   "textes": 30,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -577,7 +616,7 @@
   },
   {
    "ecran": "menace-annonce",
-   "textes": 32,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -585,7 +624,7 @@
   },
   {
    "ecran": "menace-fiche",
-   "textes": 35,
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -593,7 +632,7 @@
   },
   {
    "ecran": "menace-fiche-annonce",
-   "textes": 35,
+   "textes": 25,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -601,7 +640,7 @@
   },
   {
    "ecran": "menace-retirer",
-   "textes": 31,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -617,7 +656,7 @@
   },
   {
    "ecran": "menace-lianes",
-   "textes": 21,
+   "textes": 11,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -625,7 +664,7 @@
   },
   {
    "ecran": "carrefour-menace-lianes",
-   "textes": 23,
+   "textes": 14,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -633,7 +672,7 @@
   },
   {
    "ecran": "menace-annonce-hiver",
-   "textes": 27,
+   "textes": 16,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -641,7 +680,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 39,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -649,7 +688,7 @@
   },
   {
    "ecran": "menace-monde-long",
-   "textes": 19,
+   "textes": 8,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -657,7 +696,7 @@
   },
   {
    "ecran": "carrefour-menace",
-   "textes": 24,
+   "textes": 17,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -737,7 +776,7 @@
   },
   {
    "ecran": "charmes",
-   "textes": 20,
+   "textes": 19,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -745,7 +784,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 23,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -753,7 +792,7 @@
   },
   {
    "ecran": "fin-de-partie",
-   "textes": 31,
+   "textes": 38,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -761,7 +800,7 @@
   },
   {
    "ecran": "fin-de-partie-pub",
-   "textes": 32,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -777,7 +816,7 @@
   },
   {
    "ecran": "bilan",
-   "textes": 34,
+   "textes": 33,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -785,7 +824,7 @@
   },
   {
    "ecran": "bilan-chemins",
-   "textes": 40,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -793,7 +832,7 @@
   },
   {
    "ecran": "bilan-rythme",
-   "textes": 32,
+   "textes": 31,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -801,7 +840,7 @@
   },
   {
    "ecran": "bilan-message",
-   "textes": 35,
+   "textes": 34,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -809,7 +848,7 @@
   },
   {
    "ecran": "menu-nouveau-monde",
-   "textes": 32,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -817,7 +856,7 @@
   },
   {
    "ecran": "texte-grand",
-   "textes": 32,
+   "textes": 39,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -832,9 +871,29 @@
    "erreur": null
   },
   {
+   "ecran": "grand/aide-legende",
+   "textes": 30,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [
+    "Vitesse des monstres x0.85"
+   ],
+   "erreur": null
+  },
+  {
    "touchers": {
     "pose_apercu_oui": 1,
-    "pose_apercu_non": 1
+    "pose_apercu_non": 1,
+    "icone_ouvre_bulle": true,
+    "icone_retouchee_ferme": true,
+    "bouton_appuye_explique": true,
+    "ailleurs_ferme": true,
+    "premier_usage_explique": true,
+    "bouton_agit": true,
+    "vitesse": true,
+    "vitesse_appui_long": true,
+    "carte_montre_texte": true,
+    "carte_prise": true
    }
   }
  ]

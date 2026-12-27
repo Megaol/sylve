@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const OUT=process.argv[2]||'/tmp/ecrans';fs.mkdirSync(OUT,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.woff2')?'font/woff2':'text/html'});r.end(d)})}).listen(0);
 // Etat de milieu de partie, puis chaque ecran
-const BASE=`INFO=null;if(typeof PUB!=="undefined")PUB.ok=false;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;LORE=null;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
+const BASE=`INFO=null;BUL=null;S.grow=false;if(typeof PUB!=="undefined")PUB.ok=false;TIP=null;NUM.length=0;DRG=null;TOAST.until=0;LORE=null;S.qOpen=false;S.mn=null;S.mnN=null;S.mnNb=null;S.bnQ=0;S.bnP=null;S.cfP=null;S.var=null;S.bnS=0;S.bn={};S.title=false;S.tutDone=true;S.news=0;S.away=null;S.tips={all:1};S.wave=62;S.best=130;S.rings=6;S.sap=1.2e9;S.total=5e10;S.seeds=4321;
  Object.keys(B.monsters).forEach(k=>{S.seen=S.seen||{};S.seen[k]=1});`;
 const SC=[
  ['jeu','S.bn={brume:2,marque:1,ecorce:1,canopee:3}'],
@@ -54,7 +54,12 @@ const SC=[
  ['benediction-double','S.bn={brume:2,marque:1};S.bnR=2;S.bnP={o:["gel","eclats","brume"],sel:1,t:5,tw:1}'],
  ['benediction-double-2e','S.bn={brume:2,marque:1,gel:1};S.bnR=1;S.bnP={o:["eclats","brume"],sel:-1,t:5,n2:1}'],
  ['benediction-double-sans-relance','S.bn={brume:2,marque:1};S.bnR=0;S.bnP={o:["gel","eclats","brume"],sel:-1,t:5}'],
- ['benediction-liste','S.bn={brume:3,marque:2,gel:1,eclats:1,ecorce:3,bourgeon:2};S.bnS=1'],
+ ['infobulle-benediction','S.wave=73;S.bn={brume:3,marque:2,gel:1,eclats:1,ecorce:3,bourgeon:2};S.var="nuit";S.wx="lune";S.mn="cuirasses";S.mnN="vifs";S.mnNb=4;S.frB=frBk(73);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;draw();bulOpen(HOT.find(q=>q.x===330))'],
+ ['infobulle-menace','S.wave=52;S.mn="cuirasses";draw();bulOpen(HOT.find(q=>q.x===30&&q.y===86))'],
+ ['infobulle-bouton','S.wave=52;S.mons=[];draw();bulOpen(HOT.find(q=>q.x===6&&q.y===532),"Touche encore le bouton pour le faire")'],
+ ['aide-legende','S.menu=true;S.view="codex";S.cdx="ic"'],
+ ['croissance','S.grow=true'],
+ ['choix-gardien','S.guards=[{slot:0,type:"archer",lv:5,cd:0}];S.pick=1;S.prev="chouette"'],
  ['deplacer','S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:2,type:"ronce",lv:3,cd:0},{slot:3,type:"luciole",lv:4,cd:0}];DRG={u:S.guards[0],x:124,y:400}'],
  ['retirer-zone','S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:2,type:"ronce",lv:3,cd:0}];DRG={u:S.guards[1],x:180,y:566}'],
  ['offrir','DRG=null;S.hp=S.maxhp*0.2;S.ofN=0;S.ofCd=0;S.guards=[{slot:0,type:"archer",lv:12,evo:0,cd:0},{slot:2,type:"ronce",lv:9,evo:1,cd:0},{slot:3,type:"fee",lv:11,evo:0,cd:0}];S.rm={slot:0}'],
@@ -135,6 +140,14 @@ const SC=[
   const P=await p.evaluate(()=>({s:slotPos(0),b:btn(0)}));const c=async(x,y)=>{await p.mouse.click(x,y);await p.waitForTimeout(120)};
   await c(P.s.x,P.s.y);await c(P.b.x+P.b.w/2,P.b.y+P.b.h/2);if(conf)await c(P.b.x+P.b.w/2,P.b.y+P.b.h/2);
   const n=await p.evaluate(()=>S.guards.length);taps['pose_apercu_'+(conf?'oui':'non')]=n;if(n!==1){bad++;console.log('KO toucher : gardien non pose (apercu '+(conf?'oui':'non')+')')}}
+ // Infobulles : toucher une icone l'ouvre sans agir, rester appuye sur un bouton aussi, un toucher court agit (apres l'explication du premier usage)
+ {const c=async(x,y,ms)=>{await p.mouse.move(x,y);await p.mouse.down();await p.waitForTimeout(ms||30);await p.mouse.up();await p.waitForTimeout(80)},ev=q=>p.evaluate(q),ck=(n,ok)=>{taps[n]=!!ok;if(!ok){bad++;console.log('KO toucher : '+n)}};
+  const init=`S=fresh(null);${BASE}S.over=false;S.menu=false;S.view=null;S.auto=0;S.wave=52;S.timer=99;S.bnW=60;S.cfW=99;S.hp=S.maxhp=1e6;S.bn={brume:2};S.mons=[];S.prN=0;S.prCd=0;S.speed=1;draw()`;await ev(init);await p.waitForTimeout(80);
+  await c(341,99);ck('icone_ouvre_bulle',await ev(()=>!!BUL&&/Brume/.test(BUL.d.t)&&!S.menu));await c(341,99);ck('icone_retouchee_ferme',await ev(()=>!BUL));
+  await c(37,549,600);ck('bouton_appuye_explique',await ev(()=>!!BUL&&!S.prN));await c(180,300);ck('ailleurs_ferme',await ev(()=>!BUL));
+  await c(37,549);ck('premier_usage_explique',await ev(()=>!!BUL&&!S.prN));await c(37,549);ck('bouton_agit',await ev(()=>S.prN===1&&!BUL));
+  await c(262,623);ck('vitesse',await ev(()=>S.speed===2));await c(262,623,600);ck('vitesse_appui_long',await ev(()=>S.speed===2&&!!BUL));
+  await ev('BUL=null;S.bnP={o:["gel","meute","brume"],sel:-1,t:5,a:5,s:5}');await p.waitForTimeout(80);await c(180,200);ck('carte_montre_texte',await ev(()=>S.bnP&&S.bnP.sel===0));await p.waitForTimeout(350);await c(180,200);ck('carte_prise',await ev(()=>!S.bnP&&S.bn.gel===1))}
  await p.evaluate('OPT.conf=1');rep.push({touchers:taps});
  const res={resultat:bad||errs.length?'ECHEC':'OK',ecrans:SC.length,erreursPage:errs,detail:rep};
  fs.writeFileSync(path.join(__dirname,'ecrans.json'),JSON.stringify(res,null,1));console.log('resultat',res.resultat,'captures',OUT);await b.close();srv.close();process.exit(bad?1:0)})();

@@ -10,7 +10,10 @@ function bnV(k){const t=bnT(k),l=bnL(k);if(!t||!l)return 0;const v=bnRaw(t,l);re
 function bnCol(k){const t=bnT(k),f=t&&B.boons.fams[t.fam];return f?f.color:'#8cc76a'}
 function bnRom(n){return ['','I','II','III','IV','V'][n]||String(n)}
 function bnPct(v){const p=v*100;return p>=10||Math.abs(p-Math.round(p))<0.01?String(Math.round(p)):p.toFixed(1)}
-function bnDesc(t,l){const r=bnRes(t.key,1),v0=Array.isArray(t.v)?bnRaw(t,l):t.v,v=t.int?v0:Math.min(t.cap||1e9,v0*r);return t.desc.replace('{v}',bnPct(v)).replace('{n}',String(Math.round(v*10)/10)).replace('{c}',bnPct(t.cost||0)).replace('{p}',bnPct(Math.min(1,(t.pct||0)*(t.int?r:1)))).replace('{m}',String(t.mul||0))}
+function bnDesc(t,l){return bnF(t,l,t.desc)}
+// Effets en icones (champ ic de B.boons) avec les memes nombres que le texte
+function bnFx(t,l){return (t.ic||[]).map(e=>[e[0],bnF(t,l,e[1]),e[2]])}
+function bnF(t,l,s){const r=bnRes(t.key,1),v0=Array.isArray(t.v)?bnRaw(t,l):t.v,v=t.int?v0:Math.min(t.cap||1e9,v0*r);return s.replace('{v}',bnPct(v)).replace('{n}',String(Math.round(v*10)/10)).replace('{c}',bnPct(t.cost||0)).replace('{p}',bnPct(Math.min(1,(t.pct||0)*(t.int?r:1)))).replace('{m}',String(t.mul||0))}
 // Effets lus par le combat
 function bnD(u){if(!S.bn)return 1;let m=1+bnV('bourgeon');const t=u.type,b=S.bn;
  if(b.meute){const n=S.guards.filter(q=>q.type===t).length-1;m*=n>0?1+bnV('meute')*n:1-bnT('meute').cost}
@@ -53,7 +56,7 @@ function bnRoll(ex){const X=B.boons,bn=S.bn||{},own=X.list.filter(t=>bn[t.key]),
 function bnRr(){const X=B.boons;return S.bnR==null?(X&&X.rerolls)||0:S.bnR}
 function bnReroll(){const P=S.bnP;if(!P||bnRr()<=0)return false;const o=bnRoll(P.o);if(!o)return false;S.bnR=bnRr()-1;if(P.tw&&!twCan())P.tw=0;P.o=o;P.sel=-1;P.t=0;P.s=0;sfx('ui');save();return true}
 function bnDue(){const X=B.boons;return !!(X&&S.tutDone&&S.wave>=X.first&&S.wave%X.every===0&&(S.bnW||0)<S.wave)}
-function bnOpen(){const X=B.boons;if(!X)return false;if(!S.bn)S.bn={};const o=bnRoll();if(!o){bnGive(X.generic.key);return false}S.bnP={o,sel:-1,t:0};S.pick=null;S.grow=false;S.evo=null;S.bnS=0;if(typeof INFO!=='undefined')INFO=null;if(typeof DRG!=='undefined')DRG=null;sfx('world');return true}
+function bnOpen(){const X=B.boons;if(!X)return false;if(!S.bn)S.bn={};const o=bnRoll();if(!o){bnGive(X.generic.key);return false}S.bnP={o,sel:-1,t:0};S.pick=null;S.grow=false;S.evo=null;if(typeof INFO!=='undefined')INFO=null;if(typeof DRG!=='undefined')DRG=null;sfx('world');return true}
 function bnGive(k){const t=bnT(k);if(!t)return;if(!S.bn)S.bn={};const first=!S.bn[k];S.bn[k]=(S.bn[k]||0)+1;if(k==='pacte'&&first){S.maxhp=Math.max(1,Math.round(S.maxhp*(1-t.cost)));S.hp=Math.min(S.hp,S.maxhp)}S.stats.boons=(S.stats.boons||0)+1}
 // Double benediction (js/double.js) : P.tw = une 2e carte suit, contre des PV max
 function bnTake(k){const P=S.bnP;bnTake1(k);if(P&&P.tw&&!S.bnP)twNext(P,k)}
@@ -62,30 +65,33 @@ function bnTick(dt){const P=S.bnP,X=B.boons,d=dt/(S.speed||1);P.t+=d;P.a=(P.a||0
 function bnPortal(W){const X=B.boons;if(!X)return;S.bnW=S.wave;S.bnQ=(S.bnQ||0)+Math.min(X.portalMax,Math.floor(W/X.portalPer))}
 // Ecran de choix : 3 cartes, toucher une carte puis la retoucher pour confirmer
 function bnRects(n){return Array.from({length:n},(_,i)=>({x:16,y:146+i*122,w:328,h:112}))}
-function bnCard(r,k,sel,own){if(bnSw(k))return bnSwCard(r,k,sel);const t=bnT(k),X=B.boons,f=X.fams[t.fam],l=bnL(k),c=f?f.color:'#8cc76a',gen=!Array.isArray(t.v);
- ppanel(r.x,r.y,r.w,r.h,sel?'#2c3a26':'#221a2e');g.fillStyle=c;g.fillRect(r.x+5,r.y+5,6,r.h-10);if(sel){g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);g.lineWidth=1}
- g.textAlign='left';g.font='16px Pix,monospace';g.fillStyle='#f4ecd8';g.fillText(t.name,r.x+20,r.y+25);
- g.font='11px Pix,monospace';g.textAlign='right';g.fillStyle=c;g.fillText(own?(gen?'x'+l:'Rang '+bnRom(l)):gen?(l?'x'+l+' > x'+(l+1):'Bonus'):l?'Rang '+bnRom(l)+' > '+bnRom(l+1):'Nouveau',r.x+r.w-12,r.y+24);g.textAlign='left';
- g.font='10px Pix,monospace';g.fillStyle=c;{const n=bnFamN(k,1);g.fillText(f?'Famille '+f.name+(n>1?' x'+n+' : resonance +'+bnPct((n-1)*(X.reson||0))+' %':''):'Toujours utile',r.x+20,r.y+40)}
- g.fillStyle='#ddd';if(own){g.font='10px Pix,monospace';wrapT(bnDesc(t,l),56).slice(0,Math.max(1,Math.floor((r.h-46)/13))).forEach((s,i)=>g.fillText(s,r.x+20,r.y+55+i*13))}else{g.font='11px Pix,monospace';wrapT(bnDesc(t,l+1),48).slice(0,3).forEach((s,i)=>g.fillText(s,r.x+20,r.y+58+i*15))}
- if(sel){g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle='#f2d649';g.fillText(S.bnP&&S.bnP.tw?'Touche encore : 1re carte (la 2e ensuite)':'Touche encore pour confirmer',r.x+r.w/2,r.y+r.h-8);g.textAlign='left'}}
-function bnSwCard(r,k,sel){const w=bnSw(k),t=bnT(w.n),o=bnT(w.o),X=B.boons,f=X.fams[t.fam],l=bnL(w.o),c=f?f.color:'#8cc76a';
- ppanel(r.x,r.y,r.w,r.h,sel?'#2c3a26':'#221a2e');g.fillStyle=bnCol(w.o);g.fillRect(r.x+5,r.y+5,6,(r.h-10)/2);g.fillStyle=c;g.fillRect(r.x+5,r.y+r.h/2,6,(r.h-10)/2);if(sel){g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);g.lineWidth=1}
- g.textAlign='left';g.font='16px Pix,monospace';g.fillStyle='#f4ecd8';g.fillText(t.name,r.x+20,r.y+25);g.font='11px Pix,monospace';g.textAlign='right';g.fillStyle='#f2d649';g.fillText('Echange, rang '+bnRom(l),r.x+r.w-12,r.y+24);g.textAlign='left';
- g.font='10px Pix,monospace';g.fillStyle=bnCol(w.o);g.fillText('Remplace '+o.name+' '+bnRom(l)+(f?' (famille '+f.name+')':''),r.x+20,r.y+40);
- g.fillStyle='#ddd';g.font='11px Pix,monospace';wrapT(bnDesc(t,l),48).slice(0,3).forEach((s,i)=>g.fillText(s,r.x+20,r.y+58+i*15));
- if(sel){g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle='#f2d649';g.fillText(S.bnP&&S.bnP.tw?'Touche encore : 1re carte (la 2e ensuite)':'Touche encore pour confirmer',r.x+r.w/2,r.y+r.h-8);g.textAlign='left'}}
-function bnOwned(){const X=B.boons,L=X.list.filter(t=>bnL(t.key)).map(t=>t.name+' '+bnRom(bnL(t.key)));if(bnL(X.generic.key))L.push(X.generic.name+' x'+bnL(X.generic.key));return L}
+// v1.94 : icone, nom, rang et effets en icones ; la carte touchee montre son texte complet
+function bnFrame(r,sel,L){ppanel(r.x,r.y,r.w,r.h,sel?'#2c3a26':'#221a2e');L.forEach((c,i)=>{g.fillStyle=c;const h=(r.h-10)/L.length;g.fillRect(r.x+5,r.y+5+i*h,6,h)});if(sel){g.strokeStyle='#f2d649';g.lineWidth=2;g.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);g.lineWidth=1}}
+// Carte commune (benedictions et chemins) : k icone, k0 icone remplacee (echange), t titre, fx effets, none texte sans effet, txt texte complet (carte touchee), sub sous-titre, ft phrase de confirmation
+function icCard(r,o){const c=o.c;bnFrame(r,o.sel,o.bars||[c]);g.textAlign='left';
+ if(o.txt){icn(o.k,r.x+30,r.y+20,2);g.font='16px Pix,monospace';g.fillStyle='#f4ecd8';g.fillText(o.t,r.x+48,r.y+25,176);g.font='11px Pix,monospace';g.fillStyle=c;if(o.sub)g.fillText(o.sub,r.x+20,r.y+43,r.w-32);g.fillStyle='#ddd';wrapT(o.txt,48).slice(0,3).forEach((s,i)=>g.fillText(s,r.x+20,r.y+(o.sub?58:46)+i*14,r.w-32));
+  if(o.ft){g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle='#f2d649';g.fillText(o.ft,r.x+r.w/2,r.y+r.h-7);g.textAlign='left'}return}
+ const s=56,x=r.x+18,y=Math.round(r.y+(r.h-s)/2),tx=x+s+12;icBox(o.k,x,y,s,c,4,'#1a1424');if(o.k0){icBox(o.k0,x-5,y-9,24,'#8a8a98',Z15);icn('relance',x+s-3,y+s-3,1)}
+ g.font='16px Pix,monospace';g.fillStyle='#f4ecd8';g.fillText(o.t,tx,r.y+38,r.x+r.w-64-tx);if(o.fx&&o.fx.length)icFx(o.fx,tx-2,r.y+74,r.x+r.w-12-tx,2);else if(o.none){g.font='12px Pix,monospace';g.fillStyle='#aaa';g.fillText(o.none,tx,r.y+74)}}
+function bnConf(){return S.bnP&&S.bnP.tw?'Touche encore : 1re carte (la 2e ensuite)':'Touche encore pour prendre'}
+function bnCard(r,k,sel){if(bnSw(k))return bnSwCard(r,k,sel);const t=bnT(k),X=B.boons,f=X.fams[t.fam],l=bnL(k),c=f?f.color:'#8cc76a',gen=!Array.isArray(t.v),L=l+1,n=bnFamN(k,1);
+ icCard(r,{k:bnIc(k),t:t.name,c,sel,fx:bnFx(t,L),txt:sel?bnDesc(t,L):null,sub:f?'Famille '+f.name+(n>1?' x'+n+' : effets +'+bnPct((n-1)*(X.reson||0))+' %':''):'Toujours utile',ft:bnConf()});bnTag(r,gen?null:l,0,c,L,sel?0:n)}
+// En haut a droite de la carte : rang en pastilles (la suivante clignote), en dessous le nombre de cartes de la famille (resonance)
+function bnTag(r,l,own,c,gn,n){const X=B.boons;if(l==null){g.font='12px Pix,monospace';g.textAlign='right';g.fillStyle=c;g.fillText('x'+gn,r.x+r.w-12,r.y+22);g.textAlign='left'}else icPips(r.x+r.w-11-X.ranks*10,r.y+13,l,X.ranks,c,!own);
+ if(n>1){g.font='10px Pix,monospace';g.textAlign='right';g.fillStyle=c;g.fillText('famille x'+n,r.x+r.w-12,r.y+36);g.textAlign='left'}}
+function bnSwCard(r,k,sel){const w=bnSw(k),t=bnT(w.n),o=bnT(w.o),f=B.boons.fams[t.fam],l=bnL(w.o),c=f?f.color:'#8cc76a';
+ icCard(r,{k:bnIc(w.n),k0:bnIc(w.o),bars:[bnCol(w.o),c],t:t.name,c,sel,fx:bnFx(t,l),txt:sel?bnDesc(t,l):null,sub:'Remplace '+o.name+(f?' (famille '+f.name+')':''),ft:bnConf()});bnTag(r,l,1,c,0,0)}
 function drawBoon(){const P=S.bnP,X=B.boons;if(!P||!X)return;g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.textAlign='center';pbanner(P.n2?'Ta 2e benediction':'Benediction de la foret',180,92,'#3a5a2a');
- g.font='11px Pix,monospace';g.fillStyle='#e8d9a0';g.fillText(P.n2?'Choisis encore une carte, payee avec une relance':S.wave>0&&S.wave%X.every===0&&S.wave!==(S.pStart||0)-1?'Vague '+S.wave+' terminee : choisis-en une pour cette partie':S.wave?'Choisis-en une pour cette partie':'Nouvelle partie : choisis ta premiere benediction',180,122);g.fillStyle='#8a8a98';g.fillText('Elle reste jusqu a ta prochaine renaissance',180,136);g.textAlign='left';
- bnRects(P.o.length).forEach((r,i)=>bnCard(r,P.o[i],P.sel===i,0));
- g.textAlign='center';g.font='10px Pix,monospace';const O=bnOwned(),n=X.list.filter(t=>bnL(t.key)).length;g.fillStyle='#b8f080';if(O.length){const L=wrapT('Tu portes ('+n+'/'+X.max+') : '+O.join(', '),64);L.slice(0,2).forEach((s,i)=>g.fillText(s,180,520+i*12))}else g.fillText('Jusqu a '+X.max+' benedictions differentes, rang '+bnRom(X.ranks)+' au plus',180,520);
- if(X.reson){g.fillStyle='#8a8a98';g.fillText('Resonance : +'+bnPct(X.reson)+' % d effet par autre carte de la meme famille',180,548)}
- if(X.rerolls&&!P.n2){const rr=bnRr(),r=bnRrRect();pbtn(r.x,r.y,r.w,r.h,rr>0?'#3a4a6a':'#33333a');g.font='12px Pix,monospace';g.fillStyle=rr>0?'#fff':'#888';g.fillText('Relancer ('+rr+')',r.x+r.w/2,r.y+17,r.w-8);g.font='10px Pix,monospace'}drawTwin();
+ g.font='12px Pix,monospace';g.fillStyle='#e8d9a0';g.fillText(P.n2?'Choisis encore une carte':'Touche une carte pour lire son effet',180,130);g.textAlign='left';
+ bnRects(P.o.length).forEach((r,i)=>bnCard(r,P.o[i],P.sel===i));
+ {const n=X.max+(bnL(X.generic.key)?1:0),K=bnKeys(),x0=180-n*17+2;for(let i=0;i<n;i++)bnEmpty(x0+i*34,514);K.forEach((k,i)=>bnMini(k,x0+(k===X.generic.key?X.max:i)*34,514))}g.textAlign='center';
+ if(X.rerolls&&!P.n2){const rr=bnRr(),r=bnRrRect();pbtn(r.x,r.y,r.w,r.h,rr>0?'#3a4a6a':'#33333a');g.globalAlpha=rr>0?1:0.45;icn('relance',r.x+r.w/2-14,r.y+r.h/2-1,Z15);g.globalAlpha=1;g.font='14px Pix,monospace';g.fillStyle=rr>0?'#fff':'#888';g.fillText('x'+rr,r.x+r.w/2+14,r.y+r.h/2+4);hot(r.x,r.y,r.w,r.h,()=>({k:'relance',t:'Relancer',s:'Change les 3 cartes. Il te reste '+bnRr()+' relance(s) pour cette partie.'}),1)}g.font='10px Pix,monospace';drawTwin();g.font='11px Pix,monospace';
  if(S.auto&&autoOk()){const w=window.BNWAIT!=null?window.BNWAIT:X.autoWait;g.fillStyle='#e0b070';g.fillText("Mode Auto : l'Esprit choisira au hasard dans "+Math.max(0,Math.ceil(w-P.t))+' s',180,600)}g.textAlign='left'}
 function bnTap(x,y){const P=S.bnP,X=B.boons;if((P.a||0)<X.lock)return;if(twTap(x,y))return;{const r=bnRrRect();if(X.rerolls&&!P.n2&&y>r.y-4&&y<r.y+r.h+4&&x>r.x-4&&x<r.x+r.w+4){if(!bnReroll())toast('Plus de relance pour cette partie');return}}const i=bnRects(P.o.length).findIndex(r=>x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h);if(i<0){P.sel=-1;return}if(P.sel===i){if((P.s||0)>=0.3)bnTake(P.o[i]);return}P.sel=i;P.s=0;P.t=0;sfx('ui')}
-// Rappel en jeu : pastilles sous le bouton Zoom, toucher pour relire ses benedictions
 function bnKeys(){const X=B.boons;if(!X||!S.bn)return [];const K=X.list.filter(t=>bnL(t.key)).map(t=>t.key);if(bnL(X.generic.key))K.push(X.generic.key);return K}
-function drawBnHud(){const K=bnKeys();if(!K.length)return;K.forEach((k,i)=>{const x=344-i*14,y=93,l=Math.min(3,bnL(k));g.fillStyle='#2b1d2a';g.fillRect(x-1,y-1,12,12);g.fillStyle=bnCol(k);g.fillRect(x,y,10,10);g.fillStyle='#2b1d2a';for(let j=0;j<l;j++)g.fillRect(x+1+j*3,y+6,2,3);g.fillStyle='#fff';for(let j=0;j<l;j++)g.fillRect(x+1+j*3,y+6,2,2)})}
-function bnHudHit(x,y){const n=bnKeys().length;return n>0&&y>88&&y<108&&x>344-n*14}
-function drawBnList(){const K=bnKeys();if(!K.length){S.bnS=0;return}g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.textAlign='center';pbanner('Tes benedictions',180,58,'#3a5a2a');g.textAlign='left';const h=Math.min(92,Math.floor(500/K.length)-6);K.forEach((k,i)=>bnCard({x:16,y:80+i*(h+6),w:328,h},k,false,1));g.textAlign='center';g.font='12px Pix,monospace';g.fillStyle='#8a8a7a';g.fillText('Touche pour fermer',180,H-30);g.textAlign='left'}
+// Benedictions portees : icones avec leur rang en points, toucher une icone ouvre son infobulle
+function bnMini(k,x,y,s){s=s||30;icBox(bnIc(k),x,y,s,bnCol(k),s<30?Z15:2);bnDots(k,x+4,y+s-6);hot(x-2,y-2,s+4,s+4,()=>bnBul(k))}
+function bnEmpty(x,y){g.fillStyle='rgba(10,6,14,.6)';g.fillRect(x,y,30,30);g.strokeStyle='#4a4252';g.strokeRect(x+0.5,y+0.5,29,29)}
+function bnDots(k,x,y){const l=Math.min(4,bnL(k));for(let j=0;j<l;j++){g.fillStyle='#2b1d2a';g.fillRect(x-1+j*5,y-1,5,5);g.fillStyle='#fff';g.fillRect(x+j*5,y,3,3)}}
+function bnBul(k){const t=bnT(k),f=B.boons.fams[t.fam],l=bnL(k);return{k:bnIc(k),c:bnCol(k),t:t.name+(Array.isArray(t.v)?' '+bnRom(l):' x'+l),s:bnDesc(t,l)+(f?'. Famille '+f.name+'.':'.')}}
+function drawBnHud(){bnKeys().forEach((k,i)=>{const x=331-i*25,y=88;icBox(bnIc(k),x,y,23,bnCol(k),Z15);bnDots(k,x+3,y+18);hot(x-1,y-2,25,29,()=>bnBul(k))})}

@@ -24,7 +24,6 @@ function mnWeakN(t){return t.unless&&bnL(t.unless)>0?null:t.weak.map(k=>(B.guard
 function mnOff(t){return 'sans effet grace a '+bnT(t.unless).name}
 // Lignes d'etat : la menace du monde suivant, annoncee pendant les dernieres vagues du monde
 function mnSoon(){const X=B.threats,nb=B.biomes[S.mnNb];return !!(X&&nb&&S.mnN&&S.wave>0&&nb.from-S.wave<=(X.announce||3)&&nb.from>S.wave)}
-function mnLabel(){if(!mnSoon())return null;const t=mnT(S.mnN),w=mnWeakN(t);return{s:'Monde suivant : '+t.name+(w?' gene '+w:' ('+mnOff(t)+')'),c:t.color||'#f2d649'}}
 // Petit signe rouge au-dessus des gardiens genes par la menace en cours (clignote en jaune si c'est celle qui arrive)
 function drawMnMarks(T){const t=mnO(),nx=mnSoon()?mnT(S.mnN):null;if(!t&&!nx)return;S.guards.forEach(u=>{const b=mnWk(t,u.type),n=!b&&mnWk(nx,u.type);if(!b&&!(n&&Math.sin(T*5)>-0.2))return;const p=slotPos(u.slot),x=Math.round(p.x),y=Math.round(p.y-30+Math.sin(T*3)*1.5);
   mnSign(x,y,b?'#ff5a4a':'#f2d649')})}
