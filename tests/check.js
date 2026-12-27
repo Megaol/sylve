@@ -15,6 +15,8 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
   try{S=fresh(null);S.title=false;S.tutDone=true;S.best=80;S.bn={};S.wave=22;S.bnW=20;S.var='autel';S.cfH={1:'autel'};S.mons=[];S.hp=S.maxhp;const a=[cfDue()&&cfOpen()&&S.cfP.mid===1&&S.cfP.o[0]==='autel'&&S.cfP.o[1]==='sentier'];cfTake('autel');a.push(!S.bnQ&&!S.cfN&&!cfDue()&&S.var==='autel');
    S.cfW=0;S.var='defile';S.cfA=60;S.fr=cfFront();S.frB=frBk(22);S.frN=S.fr;S.frNb=S.frB+1;cfOpen();cfTake('sentier');spawn();a.push(S.var===null&&S.wave===23&&S.frNb===frBk(23)+1&&!cfFront());
    S.cfW=0;S.wave=22;S.var=null;S.mons=[];cfOpen();cfTake('nuit');spawn();a.push(S.var==='nuit'&&!S.cfN);S.wave=24;a.push(!cfDue());out.push(a.every(x=>x)?'ok':'bifurcation : '+a.join(' '))}catch(e){out.push('bifurcation : '+e.message)}
+  // offrir un gardien, au doigt : PV rendus selon sa part, gardien perdu, aucune seve ; refuse pendant l'attente et pour le dernier gardien ; Retirer rend toujours la seve
+  try{S=fresh(null);S.title=false;S.tutDone=true;S.best=80;S.sap=1000;S.maxhp=100;S.hp=20;S.guards=[0,1,2,3].map(i=>({slot:i,type:'archer',lv:5,cd:0}));const c=k=>{const r=rmRects()[k];rmTap(r.x+9,r.y+9)};S.rm={slot:0};c('of');const a=[S.guards.length===3&&S.hp===80&&S.sap===1000&&S.ofN===1&&!S.rm];S.pick=null;S.rm={slot:1};c('of');a.push(S.guards.length===3&&!!S.rm);c('re');a.push(S.guards.length===2&&S.sap>1000);S.pick=null;S.ofCd=0;S.guards.pop();a.push(!ofOk());out.push(a.every(x=>x)?'ok':'offrir : '+a.join(' ')+' '+S.hp)}catch(e){out.push('offrir : '+e.message)}
   return {ERR,out,version:VERSION}});
  const sim=await p.evaluate((H)=>{
   window.NODAILY=true;S=fresh(null);S.title=false;S.tutDone=true;const dt=0.05,steps=Math.round(H*3600/dt),firsts={},runs=[];let t=0,runBest=0;
@@ -24,6 +26,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    if(S.bnP){const o=S.bnP.o;if(window.BNPOL==='rand')bnTake(o[Math.floor(Math.random()*o.length)]);else bnPick();bnN++}
    if(typeof drBot==='function')drBot();
    if(typeof cwBot==='function')cwBot();
+   if(typeof ofBot==='function')ofBot();
    if(S.cfP){const o=S.cfP.o,k=window.CFPOL==='rand'?o[Math.floor(Math.random()*o.length)]:window.CFPOL==='bot'?cfBot(o):window.CFPOL==='sentier'?o[0]:cfAvg(o);cfK[k]=(cfK[k]||0)+1;cfTake(k)}
    if(S.fr&&(window.BNPOL==='expert'||cfFront()))frFace();
    const st=stage(),n=B.stages[st].slots,plan=window.BNPOL==='expert';if(plan&&bnPivot())rmN++;

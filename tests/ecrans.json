@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 101,
+ "ecrans": 103,
  "erreursPage": [],
  "detail": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 25,
+   "textes": 26,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -45,7 +45,7 @@
   },
   {
    "ecran": "appel-vague-attends",
-   "textes": 24,
+   "textes": 26,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -73,7 +73,7 @@
    "hors": [],
    "chevauche": [
     "MENACE : CUIRASSES / PV 5.2M / 5.2M",
-    "ASSAUT PAR L'EST / Degats a l arbre : 140",
+    "ASSAUT PAR LE NORD-EST / Degats a l arbre : 140",
     "ENRAGE : PV x4 / Touche-le encore pour le viser"
    ],
    "resserre": [],
@@ -392,8 +392,24 @@
    "erreur": null
   },
   {
+   "ecran": "offrir",
+   "textes": 7,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "offrir-attente",
+   "textes": 7,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "retirer-confirmer",
-   "textes": 5,
+   "textes": 7,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -593,7 +609,7 @@
   },
   {
    "ecran": "menace-retirer-confirmer",
-   "textes": 5,
+   "textes": 7,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -657,7 +673,7 @@
   },
   {
    "ecran": "aide-bases",
-   "textes": 18,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -729,7 +745,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 22,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],

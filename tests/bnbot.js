@@ -70,3 +70,5 @@ window.focBot=function(){if(typeof focOk!=='function'||focOk())return;let b=null
 window.drBot=function(){if(typeof drOk!=='function'||!drOk())return;if((drNext()<=0.65*(S.best||0))!==drOn())drToggle()};
 // v1.90 appel de la vague suivante : le robot coherent appelle quand il reste 4 monstres au plus, tous loin de l arbre, et que l arbre est en forme (tot : appelle des que possible)
 window.cwBot=function(tot){if(typeof cwCan!=='function'||!cwCan())return;if(tot||(S.hp>S.maxhp*0.6&&S.mons.length<=4&&!S.mons.some(m=>Math.hypot(m.x-CX,m.y-CY)<60)))cwCall()};
+// v1.93 offrir un gardien : arbre sous 25 %, le robot coherent offre le plus petit gardien qui rend au moins 25 % des PV (abus : le plus gros, des que l'arbre est sous 90 %)
+window.ofBot=function(abus){if(typeof ofOk!=='function'||!ofOk()||S.hp>S.maxhp*(abus?0.9:0.25))return;const L=S.guards.slice().sort((a,b)=>guSpent(a)-guSpent(b)),u=abus?L[L.length-1]:L.find(q=>ofHeal(q)>=S.maxhp*0.25);if(u)ofGive(u)};
