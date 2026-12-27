@@ -57,6 +57,8 @@ const SC=[
  ['benediction-liste','S.bn={brume:3,marque:2,gel:1,eclats:1,ecorce:3,bourgeon:2};S.bnS=1'],
  ['deplacer','S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:2,type:"ronce",lv:3,cd:0},{slot:3,type:"luciole",lv:4,cd:0}];DRG={u:S.guards[0],x:124,y:400}'],
  ['retirer-zone','S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:2,type:"ronce",lv:3,cd:0}];DRG={u:S.guards[1],x:180,y:566}'],
+ ['offrir','DRG=null;S.hp=S.maxhp*0.2;S.ofN=0;S.ofCd=0;S.guards=[{slot:0,type:"archer",lv:12,evo:0,cd:0},{slot:2,type:"ronce",lv:9,evo:1,cd:0},{slot:3,type:"fee",lv:11,evo:0,cd:0}];S.rm={slot:0}'],
+ ['offrir-attente','DRG=null;S.hp=S.maxhp*0.2;S.ofN=1;S.ofCd=22;S.guards=[{slot:0,type:"archer",lv:12,evo:0,cd:0},{slot:2,type:"ronce",lv:9,evo:1,cd:0}];S.rm={slot:0}'],
  ['retirer-confirmer','DRG=null;S.guards=[{slot:0,type:"archer",lv:12,evo:0,cd:0},{slot:2,type:"ronce",lv:3,cd:0}];S.rm={slot:0}'],
  ['assaut','S.wave=64;S.frB=frBk(64);S.fr={k:"assaut",a:180};S.frN={k:"tenaille",a:60};S.frNb=S.frB+1;S.guards=[{slot:0,type:"archer",lv:5,cd:0},{slot:1,type:"ronce",lv:3,cd:0}]'],
  ['assaut-tenaille','S.wave=62;S.frB=frBk(62);S.fr={k:"tenaille",a:60};S.frN=null;S.frNb=S.frB+1'],
