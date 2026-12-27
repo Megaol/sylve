@@ -34,3 +34,38 @@ La loi mesuree de Sylve reste vraie : un bonus de moins de x1,5 ne se voit pas d
 - **Appel de la proie** (defi a la demande) : un bouton appelle un monstre de prime, plus dur a chaque appel ; le tuer donne une relance de benediction ou de la seve, le laisser atteindre l'arbre coute cher. Auto n'appelle jamais (option possible plus tard).
 - **Harmonie** (variete) : avoir sur le plateau en meme temps un gardien de chaque famille (tireur, zone, piege, soutien) donne un choix de benediction en plus. Tension avec l'empilement et les menaces.
 - **Gardiens vivants** (style EHT, dessin a la main dans pixel.js) : courte animation d'attaque (recul ou leve de bras), sursaut quand l'arbre est touche. Affichage seul.
+
+# King Dies Rich (Outlane, decembre 2026 ; etude du 27/12/2026)
+Demande de Corentin du 27/12 : s'en inspirer fortement. Etude faite sur les fiches (Steam, App Store, Google Play), le site officiel, deux tests et un guide de joueurs ; jeu pas essaye, captures pas vues. On prend les mecaniques, jamais les dessins, noms ou textes.
+
+## Ce que c'est
+- Defense roguelike en pixel art : le roi EST la tour, au centre, les morts arrivent de partout. Il tire seul ; le joueur glisse un doigt pour deplacer un cercle de visee. Meme squelette que Sylve (arbre au centre), avec un geste continu en plus.
+- 7 ecoles (feu, givre, poison, foudre, garde, lames, esprits) portees par l'equipement. 3 objets d'une ecole = maitrise ; 5 = l'ecole change de REGLE et se voit : meteores, blizzard pose dans la salle, nuage de peste, anneau de fer autour du trone, volee d'archers.
+- Apres un boss : 1 don parmi 3 pour la suite de la partie. Une bombe de zone est la seule action lancee a la main.
+- Chaque salle a son boss a comprendre : une pleureuse invulnerable tant que les bougies brulent, un cerf dont on creve les spores pour couper l'attaque, un colosse qui se casse en morceaux.
+- Ennemis de roles differents : melee, tireurs a distance, invocateurs, corps lances sur le trone.
+- La mort paie : or, objets et gemmes sont gardes tout de suite, puis depenses dans un arbre de 6 batiments. Course de la semaine classee sur l'or.
+- Accueil : 4,8 sur l'App Store (83 notes, fin novembre) mais 54 % d'avis positifs sur Steam (112). Reproches : salles qui se repetent, or trop lent, tri d'objets qui coupe le jeu, eclairs fatigants pour les yeux, pubs obligatoires (Google Play).
+
+## Compare a Sylve
+| King Dies Rich | Sylve |
+|---|---|
+| 1 don parmi 3 apres un boss | deja la, plus souvent (benedictions toutes les 5 vagues) |
+| Progression gardee apres la mort, defi de la semaine | deja la (graines, Anneaux, defi et quetes hebdo) |
+| Visee au doigt | en partie : toucher un monstre (N12) |
+| Ecole qui change de regle a 5 objets | MANQUE : la resonance de famille ne fait que grossir des chiffres |
+| Tireurs a distance | MANQUE : tous les monstres de Sylve marchent jusqu'a l'arbre (le Chamane reste en retrait mais ne tire pas) |
+| Boss avec un point faible a toucher | MANQUE : les boss de Sylve ont des pouvoirs, mais rien a faire contre eux |
+| Bombe de zone placee a la main | en partie : la Colere frappe partout et ne vaut qu'environ 1 vague (N14) |
+
+## Ce qu'on prend (elements N24 a N27 de la File de nuit)
+1. **Regne de famille** : s'engager dans une famille de benedictions change une regle et se voit a l'ecran.
+2. **Lanceurs** : des monstres qui s'arretent a distance et tirent sur l'arbre.
+3. **Boss a briser** : un point faible a toucher.
+4. **Colere visee** : la poser ou l'on veut.
+Pourquoi eux : ils changent ce qu'on fait et ce qu'on voit, pas un pourcentage. C'est la reponse la plus directe au retour du 16/12 (repetitif, pas assez de profondeur).
+
+## Ce qu'on laisse
+Equipement a trier et gemmes a fusionner (menus de plus, premier reproche des joueurs, et Sylve a deja charmes et reliques), or lent, pubs obligatoires, ligues en ligne (serveur, donc cout), eclairs plein ecran (tout nouvel effet doit respecter l'option Effets).
+
+Sources : store.steampowered.com/app/5377410, apps.apple.com/us/app/king-dies-rich/id6831299400, play.google.com (com.outlane.kingdiesrich), kingdiesrich.com, niklasnotes.com (avis Steam), xpnnetwork.com, annazplays.com, clashiverse.com (guides ecoles et boss).
