@@ -18,7 +18,7 @@ const SC=[
  ['appel-vague-defi','S.wave=67;S.mons=[];S.bnW=65;S.timer=99'],
  ['defi-boss-pris','S.wave=67;S.mons=[];S.dr=70'],
  ['defi-boss-enrage','S.wave=69;S.mons=[];S.dr=70;S.bi=null;spawn();S.bi=null;const m=S.mons.find(q=>q.dr);m.x=CX+70;m.y=CY+120;INFO={h:{m}}'],
- ['objectifs','S.qOpen=true;S.best=130;wqs();S.wq.l[0].p=S.wq.l[0].n'],
+ ['objectifs','S.qOpen=true;S.best=130;window.NODAILY=0'],
  ['graines','S.menu=true;S.view=null;S.mtab=0'],
  ['graines-onglet2','S.menu=true;S.view=null;S.mtab=1'],
  ['graines-onglet3','S.menu=true;S.view=null;S.mtab=2'],
@@ -36,17 +36,21 @@ const SC=[
  ['cadeau-du-jour','S.login={last:dayKey(-1),d:3};S.gift=null;window.NODAILY=0;loginCheck()'],
  ['fiche-monstre','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="chamane"'],
  ['fiche-boss','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="bossAurore"'],
- ['talents-anneaux','S.menu=true;S.view="rt";S.rtP=1'],
- ['talents-anneaux-3','S.menu=true;S.view="rt";S.rtP=3;S.rings=400;S.rt.ancien=20;S.rt.trophee=3'],
+ ['talents-anneaux','S.menu=true;S.view="rt"'],
+ ['talents-anneaux-3','S.menu=true;S.view="rt";S.rings=400;S.rt.ancien=20;S.rt.trophee=3'],
  ['collection','S.menu=true;S.view="col";S.colP=0'],
  ['collection-reliques','S.menu=true;S.view="col";S.colP=1;S.relics=B.relics.list.slice(0,6).map(r=>r.id)'],
  ['gardiens','S.menu=true;S.view="gard"'],
+ ['gardiens-fee','S.menu=true;S.view="gard";S.gSel="fee"'],
+ ['evolution','S.guards=[{slot:0,type:"archer",lv:5,cd:0}];S.evo=0'],
+ ['eveil','S.guards=[{slot:0,type:"archer",lv:15,evo:0,cd:0}];S.evo=0'],
+ ['infobulle-achat','S.menu=true;S.view="rt";S.rings=8;draw();tapRT(40,150)'],
  ['herbier','S.menu=true;S.view="herb";S.rings=1;S.herb.cur={k:"germe",end:Date.now()+9e5};S.herb.cur2={k:"mig",end:Date.now()+3e6}'],
  ['sanctuaire','S.menu=true;S.view="sanct";S.sanct={autel:3}'],
  ['forets','S.menu=true;S.view="forest";S.best=131;S.rings=320;S.gold=7;S.ft={force_f:10,boss_f:5,auto_evo:1}'],
  ['epreuves','S.menu=true;S.view="chal";S.chB={sansronce:64,trio:130};S.chalNext="solo"'],
  ['forets-confirmer','S.menu=true;S.view="forest";S.best=131;S.rings=320;S.confirmF=true'],
- ['expeditions','S.menu=true;S.view="xp";S.rings=8;S.xpLead="chouette"'],
+ ['expeditions','S.menu=true;S.view="xp";S.rings=8;S.xp=null'],
  ['expeditions-en-cours','S.menu=true;S.view="xp";S.xp={k:"marais",end:Date.now()+3e6,dur:7200,n:40,ld:"abeille"}'],
  ['benediction-debut','S.wave=0;S.bn={};S.bnP={o:["percant","venin","canopee"],sel:-1,t:5}'],
  ['benediction-choix','S.auto=1;S.bn={brume:2,marque:1,ecorce:1};S.bnP={o:["gel","meute","brume"],sel:0,t:5}'],
@@ -153,6 +157,11 @@ const SC=[
   await c(37,549);ck('premier_usage_explique',await ev(()=>!!BUL&&!S.prN));await c(37,549);ck('bouton_agit',await ev(()=>S.prN===1&&!BUL));
   await c(262,623);ck('vitesse',await ev(()=>S.speed===2));await c(262,623,600);ck('vitesse_appui_long',await ev(()=>S.speed===2&&!!BUL));
   await ev('BUL=null;S.bnP={o:["gel","meute","brume"],sel:-1,t:5,a:5,s:5}');await p.waitForTimeout(80);await c(180,200);ck('carte_montre_texte',await ev(()=>S.bnP&&S.bnP.sel===0));await p.waitForTimeout(350);await c(180,200);ck('carte_prise',await ev(()=>!S.bnP&&S.bn.gel===1))}
+ // Tuiles : le premier toucher explique, le deuxieme achete ; Options change le reglage
+ {const c=async(x,y)=>{await p.mouse.click(x,y);await p.waitForTimeout(90)},ev=q=>p.evaluate(q),ck=(n,ok)=>{taps[n]=!!ok;if(!ok){bad++;console.log('KO toucher : '+n)}},go=v=>ev(`BUL=null;TSEL=null;S=fresh(null);${BASE}S.over=false;S.menu=true;S.view='${v}';S.herb={lv:{},cur:null};S.rt={};S.gold=9;S.ft={}`);
+  for(const [v,x,y,q] of [['herb',60,120,'!!S.herb.cur'],['rt',40,150,'rtL("force")===1'],['forest',60,120,'fL("force_f")===1']]){await go(v);await c(x,y);ck('tuile_'+v+'_explique',await ev(`!!BUL&&!(${q})`));await c(x,y);ck('tuile_'+v+'_achete',await ev(q))}
+  await go('opt');const t0=await ev('optTxt()');await c(90,215);ck('options_texte',await ev('optTxt()')!==t0);await ev('OPT.font=0;OPT.tsz=0');await c(180,606);ck('options_retour',await ev('!S.view'));
+  await ev('S.mtab=1');await c(90,160);ck('menu_tuile_butin',await ev('S.view==="loot"'))}
  await p.evaluate('OPT.conf=1');rep.push({touchers:taps});
  const res={resultat:bad||errs.length?'ECHEC':'OK',ecrans:SC.length,erreursPage:errs,detail:rep};
  fs.writeFileSync(path.join(__dirname,'ecrans.json'),JSON.stringify(res,null,1));console.log('resultat',res.resultat,'captures',OUT);await b.close();srv.close();process.exit(bad?1:0)})();

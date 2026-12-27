@@ -33,8 +33,8 @@ function ltCh(k){const o=ltI(k);return !o||o.lv>=B.loot.max?0:Math.min(1,(o.c||0
 function ltForge(k){const o=ltI(k),p=ltCh(k);if(!(p>0))return null;o.c=0;S.stats.forge=(S.stats.forge||0)+1;let r='rate';if(Math.random()<p){const cr=Math.random()<B.loot.crit&&o.lv+2<=B.loot.max;o.lv+=cr?2:1;r=cr?'crit':'ok'}ltDirty();save();return r}
 // Porter un objet : un par emplacement
 function ltWear(k){const t=ltT(k);if(!t||!ltLv(k))return false;const L=lootS();L.eq[t.slot]=k;ltDirty();return true}
-// Reprise des anciens charmes (avant v1.95) : meme niveau dans le nouvel objet, les 4 meilleurs portes. S.charms reste dans la sauvegarde
-function ltMig(p){const M=B.loot&&B.loot.from95;if(!M)return;const L=lootS(p);if(L.mig)return;L.mig=1;const C=p.charms;if(C&&typeof C==='object')for(const k in C){const t=ltT(M[k]);if(t&&C[k]>0&&!L.it[t.key])L.it[t.key]={lv:Math.min(B.loot.max,Math.max(1,C[k]|0)),c:0}}
+// Troupe des expeditions retiree en v1.97 : 1 coffre par niveau. Reprise des anciens charmes (avant v1.95) : meme niveau dans le nouvel objet, les 4 meilleurs portes. S.charms reste dans la sauvegarde
+function ltMig(p){if(B.loot&&p.troop&&p.troop.lv>0){lootS(p).ch+=p.troop.lv;p.troop=null}const M=B.loot&&B.loot.from95;if(!M)return;const L=lootS(p);if(L.mig)return;L.mig=1;const C=p.charms;if(C&&typeof C==='object')for(const k in C){const t=ltT(M[k]);if(t&&C[k]>0&&!L.it[t.key])L.it[t.key]={lv:Math.min(B.loot.max,Math.max(1,C[k]|0)),c:0}}
  B.loot.slots.forEach(s=>{if(L.eq[s.key])return;const o=B.loot.list.filter(t=>t.slot===s.key&&L.it[t.key]).sort((a,b)=>L.it[b.key].lv*(b.r+2)-L.it[a.key].lv*(a.r+2))[0];if(o)L.eq[s.key]=o.key});ltDirty()}
 
 // Quitte ou double (apres chaque boss) : 1 coffre, puis 2, 4, 8. On prend, ou on risque tout
