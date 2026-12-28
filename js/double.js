@@ -1,11 +1,11 @@
 // Sylve - Double benediction (v1.91, N20) : sur l'ecran des benedictions, un bouton echange une relance contre une 2e carte du meme tirage
 // (chercher mieux, ou prendre plus). Rien n'est paye avant d'avoir confirme la 1re carte. Auto ne le fait jamais.
 // Donnees : B.twin {minBest, rr (relances payees)}. Etat : S.bnP.tw (choisi), S.bnP.n2 (2e carte en cours)
-function twOk(){const P=S.bnP;return !!(B.twin&&P&&!P.n2&&P.o.length>1&&(S.best||0)>=B.twin.minBest)}
+function twOk(){const P=S.bnP;return !!(B.twin&&P&&!P.n2&&!P.rg&&P.o.length>1&&(S.best||0)>=B.twin.minBest)}
 function twCan(){return twOk()&&bnRr()>=B.twin.rr}
 function twToggle(){if(!twCan())return false;const P=S.bnP;P.tw=P.tw?0:1;P.sel=-1;P.t=0;sfx('ui');return true}
 // Cartes du tirage encore valables apres avoir pris k
-function twLeft(o,k){const X=B.boons,n=X.list.filter(t=>bnL(t.key)).length;return o.filter(q=>{if(q===k)return false;const w=bnSw(q);if(w)return bnL(w.o)>0&&!bnL(w.n);if(q===X.generic.key)return true;return bnL(q)?bnL(q)<X.ranks:n<X.max})}
+function twLeft(o,k){const X=B.boons,n=X.list.filter(t=>bnL(t.key)).length;return o.filter(q=>{if(q===k||(bnT(q)&&bnL(q)&&!rgUp(bnT(q))))return false;const w=bnSw(q);if(w)return bnL(w.o)>0&&!bnL(w.n);if(q===X.generic.key)return true;return bnL(q)?bnL(q)<X.ranks:n<X.max})}
 // Apres la 1re carte : paie la relance et rouvre le choix sur les cartes restantes
 function twNext(P,k){if(bnRr()<B.twin.rr)return;const o=twLeft(P.o,k);if(!o.length)o.push(B.boons.generic.key);S.bnR=bnRr()-B.twin.rr;S.stats.twin=(S.stats.twin||0)+1;S.bnP={o,sel:-1,t:0,n2:1};save()}
 // Boutons du bas de l'ecran de choix : Relancer a gauche, Prendre 2 cartes a droite (Relancer seul au centre si la double benediction n'est pas ouverte)

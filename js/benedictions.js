@@ -47,21 +47,21 @@ function bnSwaps(own,ex){const X=B.boons,bn=S.bn,free=X.list.filter(t=>!bn[t.key
  O.forEach((o,i)=>{if(r.length<2&&F.length){const n=F[(i+r.length)%F.length];const k='sw:'+o+':'+n;if(!(ex&&ex.includes(k)))r.push(k)}});return r}
 function bnSwap(k){const w=bnSw(k);if(!w)return false;const l=bnL(w.o);if(!l||bnL(w.n))return false;if(w.o==='pacte'||w.n==='pacte')return false;delete S.bn[w.o];S.bn[w.n]=l;S.stats.bnSw=(S.stats.bnSw||0)+1;return true}
 function bnRoll(ex){const X=B.boons,bn=S.bn||{},own=X.list.filter(t=>bn[t.key]),sh=a=>a.map(v=>[Math.random()+(ex&&ex.includes(v)?1:0),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
- const U=sh(own.filter(t=>bn[t.key]<X.ranks).map(t=>t.key)),N=own.length<X.max?sh(X.list.filter(t=>!bn[t.key]&&bnAvail(t)).map(t=>t.key)):[],o=[];
+ const U=sh(own.filter(t=>bn[t.key]<X.ranks&&rgUp(t)).map(t=>t.key)),N=own.length<X.max?sh(X.list.filter(t=>!bn[t.key]&&bnAvail(t)).map(t=>t.key)):[],o=[];
  if(U.length)o.push(U.shift());while(o.length<3&&N.length)o.push(N.shift());
  if(own.length>=X.max&&X.swap){const sw=bnSwaps(own,ex);while(o.length<2&&U.length)o.push(U.shift());if(sw.length)o.push(sw.shift());if(o.length<3)o.push(X.generic.key);if(o.length<3&&sw.length)o.push(sw.shift())}
  while(o.length<3&&U.length)o.push(U.shift());
  if(!o.length)return null;if(o.length<3)o.push(X.generic.key);return o.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}
 // Relances : B.boons.rerolls par partie (S.bnR ; absent d'une vieille sauvegarde = plein)
 function bnRr(){const X=B.boons;return S.bnR==null?(X&&X.rerolls)||0:S.bnR}
-function bnReroll(){const P=S.bnP;if(!P||bnRr()<=0)return false;const o=bnRoll(P.o);if(!o)return false;S.bnR=bnRr()-1;if(P.tw&&!twCan())P.tw=0;P.o=o;P.sel=-1;P.t=0;P.s=0;sfx('ui');save();return true}
+function bnReroll(){const P=S.bnP;if(!P||P.rg||bnRr()<=0)return false;const o=bnRoll(P.o);if(!o)return false;S.bnR=bnRr()-1;if(P.tw&&!twCan())P.tw=0;P.o=o;P.sel=-1;P.t=0;P.s=0;sfx('ui');save();return true}
 function bnDue(){const X=B.boons;return !!(X&&S.tutDone&&S.wave>=X.first&&S.wave%X.every===0&&(S.bnW||0)<S.wave)}
 function bnOpen(){const X=B.boons;if(!X)return false;if(!S.bn)S.bn={};const o=bnRoll();if(!o){bnGive(X.generic.key);return false}S.bnP={o,sel:-1,t:0};S.pick=null;S.grow=false;S.evo=null;if(typeof INFO!=='undefined')INFO=null;if(typeof DRG!=='undefined')DRG=null;sfx('world');return true}
 function bnGive(k){const t=bnT(k);if(!t)return;if(!S.bn)S.bn={};const first=!S.bn[k];S.bn[k]=(S.bn[k]||0)+1;if(k==='pacte'&&first){S.maxhp=Math.max(1,Math.round(S.maxhp*(1-t.cost)));S.hp=Math.min(S.hp,S.maxhp)}S.stats.boons=(S.stats.boons||0)+1}
 // Double benediction (js/double.js) : P.tw = une 2e carte suit, contre des PV max
-function bnTake(k){const P=S.bnP;bnTake1(k);if(P&&P.tw&&!S.bnP)twNext(P,k)}
+function bnTake(k){if(k.slice(0,3)==='rg:'){rgTake(k);return}const P=S.bnP;S.rgC=1;bnTake1(k);if(P&&P.tw&&!S.bnP)twNext(P,k)}
 function bnTake1(k){const w=bnSw(k);if(w){bnSwap(k);S.bnP=null;S.timer=Math.max(S.timer||0,1.2);const c=bnCol(w.n);burst(CX,CY-30,c,24);FX.push({k:'ring',x:CX,y:CY-20,r:10,R:90,c,t:0,T:0.6});toast(bnNm(k)+' '+bnRom(bnL(w.n)));sfx('up');save();return}const t=bnT(k);if(!t)return;bnGive(k);S.bnP=null;S.timer=Math.max(S.timer||0,1.2);const c=bnCol(k);burst(CX,CY-30,c,24);FX.push({k:'ring',x:CX,y:CY-20,r:10,R:90,c,t:0,T:0.6});toast('Benediction : '+t.name+(Array.isArray(t.v)?' '+bnRom(bnL(k)):' x'+bnL(k)));sfx('up');save()}
-function bnTick(dt){const P=S.bnP,X=B.boons,d=dt/(S.speed||1);P.t+=d;P.a=(P.a||0)+d;P.s=(P.s||0)+d;const w=window.BNWAIT!=null?window.BNWAIT:X.autoWait;if(S.auto&&autoOk()&&P.t>=w){const A=P.o.filter(q=>!bnSw(q)),k=A.length?A[Math.floor(Math.random()*A.length)]:B.boons.generic.key;P.tw=0;bnTake(k);S.texts.push({x:180,y:0,t:3,s:"L'Esprit a choisi : "+bnNm(k)})}}
+function bnTick(dt){const P=S.bnP,X=B.boons,d=dt/(S.speed||1);P.t+=d;P.a=(P.a||0)+d;P.s=(P.s||0)+d;const w=window.BNWAIT!=null?window.BNWAIT:X.autoWait;if(S.auto&&autoOk()&&P.t>=w){if(P.rg){rgTake('rg:non');return}const A=P.o.filter(q=>!bnSw(q)),k=A.length?A[Math.floor(Math.random()*A.length)]:B.boons.generic.key;P.tw=0;bnTake(k);S.texts.push({x:180,y:0,t:3,s:"L'Esprit a choisi : "+bnNm(k)})}}
 function bnPortal(W){const X=B.boons;if(!X)return;S.bnW=S.wave;S.bnQ=(S.bnQ||0)+Math.min(X.portalMax,Math.floor(W/X.portalPer))}
 // Ecran de choix : 3 cartes, toucher une carte puis la retoucher pour confirmer
 function bnRects(n){return Array.from({length:n},(_,i)=>({x:16,y:146+i*122,w:328,h:112}))}
@@ -74,24 +74,24 @@ function icCard(r,o){const c=o.c;bnFrame(r,o.sel,o.bars||[c]);g.textAlign='left'
  const s=56,x=r.x+18,y=Math.round(r.y+(r.h-s)/2),tx=x+s+12;icBox(o.k,x,y,s,c,4,'#1a1424');if(o.k0){icBox(o.k0,x-5,y-9,24,'#8a8a98',Z15);icn('relance',x+s-3,y+s-3,1)}
  g.font='16px Pix,monospace';g.fillStyle='#f4ecd8';g.fillText(o.t,tx,r.y+38,r.x+r.w-64-tx);if(o.fx&&o.fx.length)icFx(o.fx,tx-2,r.y+74,r.x+r.w-12-tx,2);else if(o.none){g.font='12px Pix,monospace';g.fillStyle='#aaa';g.fillText(o.none,tx,r.y+74)}}
 function bnConf(){return S.bnP&&S.bnP.tw?'Touche encore : 1re carte (la 2e ensuite)':'Touche encore pour prendre'}
-function bnCard(r,k,sel){if(bnSw(k))return bnSwCard(r,k,sel);const t=bnT(k),X=B.boons,f=X.fams[t.fam],l=bnL(k),c=f?f.color:'#8cc76a',gen=!Array.isArray(t.v),L=l+1,n=bnFamN(k,1);
+function bnCard(r,k,sel){if(k.slice(0,3)==='rg:')return rgCard(r,k,sel);if(bnSw(k))return bnSwCard(r,k,sel);const t=bnT(k),X=B.boons,f=X.fams[t.fam],l=bnL(k),c=f?f.color:'#8cc76a',gen=!Array.isArray(t.v),L=l+1,n=bnFamN(k,1);
  icCard(r,{k:bnIc(k),t:t.name,c,sel,fx:bnFx(t,L),txt:sel?bnDesc(t,L):null,sub:f?'Famille '+f.name+(n>1?' x'+n+' : effets +'+bnPct((n-1)*(X.reson||0))+' %':''):'Toujours utile',ft:bnConf()});bnTag(r,gen?null:l,0,c,L,sel?0:n)}
 // En haut a droite de la carte : rang en pastilles (la suivante clignote), en dessous le nombre de cartes de la famille (resonance)
 function bnTag(r,l,own,c,gn,n){const X=B.boons;if(l==null){g.font='12px Pix,monospace';g.textAlign='right';g.fillStyle=c;g.fillText('x'+gn,r.x+r.w-12,r.y+22);g.textAlign='left'}else icPips(r.x+r.w-11-X.ranks*10,r.y+13,l,X.ranks,c,!own);
  if(n>1){g.font='10px Pix,monospace';g.textAlign='right';g.fillStyle=c;g.fillText('famille x'+n,r.x+r.w-12,r.y+36);g.textAlign='left'}}
 function bnSwCard(r,k,sel){const w=bnSw(k),t=bnT(w.n),o=bnT(w.o),f=B.boons.fams[t.fam],l=bnL(w.o),c=f?f.color:'#8cc76a';
  icCard(r,{k:bnIc(w.n),k0:bnIc(w.o),bars:[bnCol(w.o),c],t:t.name,c,sel,fx:bnFx(t,l),txt:sel?bnDesc(t,l):null,sub:'Remplace '+o.name+(f?' (famille '+f.name+')':''),ft:bnConf()});bnTag(r,l,1,c,0,0)}
-function drawBoon(){const P=S.bnP,X=B.boons;if(!P||!X)return;g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.textAlign='center';pbanner(P.n2?'Ta 2e benediction':'Benediction de la foret',180,92,'#3a5a2a');
- g.font='12px Pix,monospace';g.fillStyle='#e8d9a0';g.fillText(P.n2?'Choisis encore une carte':'Touche une carte pour lire son effet',180,130);g.textAlign='left';
+function drawBoon(){const P=S.bnP,X=B.boons;if(!P||!X)return;g.fillStyle='rgba(10,6,20,.82)';g.fillRect(0,0,W,H);g.textAlign='center';pbanner(P.rg?"Un Regne s'ouvre":P.n2?'Ta 2e benediction':'Benediction de la foret',180,92,'#3a5a2a');
+ g.font='12px Pix,monospace';g.fillStyle='#e8d9a0';g.fillText(P.rg?'Une seule offre par partie':P.n2?'Choisis encore une carte':'Touche une carte pour lire son effet',180,130);g.textAlign='left';
  bnRects(P.o.length).forEach((r,i)=>bnCard(r,P.o[i],P.sel===i));
  {const n=X.max+(bnL(X.generic.key)?1:0),K=bnKeys(),x0=180-n*17+2;for(let i=0;i<n;i++)bnEmpty(x0+i*34,514);K.forEach((k,i)=>bnMini(k,x0+(k===X.generic.key?X.max:i)*34,514))}g.textAlign='center';
- if(X.rerolls&&!P.n2){const rr=bnRr(),r=bnRrRect();pbtn(r.x,r.y,r.w,r.h,rr>0?'#3a4a6a':'#33333a');g.globalAlpha=rr>0?1:0.45;icn('relance',r.x+r.w/2-14,r.y+r.h/2-1,Z15);g.globalAlpha=1;g.font='14px Pix,monospace';g.fillStyle=rr>0?'#fff':'#888';g.fillText('x'+rr,r.x+r.w/2+14,r.y+r.h/2+4);hot(r.x,r.y,r.w,r.h,()=>({k:'relance',t:'Relancer',s:'Change les 3 cartes. Il te reste '+bnRr()+' relance(s) pour cette partie.'}),1)}g.font='10px Pix,monospace';drawTwin();g.font='11px Pix,monospace';
- if(S.auto&&autoOk()){const w=window.BNWAIT!=null?window.BNWAIT:X.autoWait;g.fillStyle='#e0b070';g.fillText("Mode Auto : l'Esprit choisira au hasard dans "+Math.max(0,Math.ceil(w-P.t))+' s',180,600)}g.textAlign='left'}
-function bnTap(x,y){const P=S.bnP,X=B.boons;if((P.a||0)<X.lock)return;if(twTap(x,y))return;{const r=bnRrRect();if(X.rerolls&&!P.n2&&y>r.y-4&&y<r.y+r.h+4&&x>r.x-4&&x<r.x+r.w+4){if(!bnReroll())toast('Plus de relance pour cette partie');return}}const i=bnRects(P.o.length).findIndex(r=>x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h);if(i<0){P.sel=-1;return}if(P.sel===i){if((P.s||0)>=0.3)bnTake(P.o[i]);return}P.sel=i;P.s=0;P.t=0;sfx('ui')}
+ if(X.rerolls&&!P.n2&&!P.rg){const rr=bnRr(),r=bnRrRect();pbtn(r.x,r.y,r.w,r.h,rr>0?'#3a4a6a':'#33333a');g.globalAlpha=rr>0?1:0.45;icn('relance',r.x+r.w/2-14,r.y+r.h/2-1,Z15);g.globalAlpha=1;g.font='14px Pix,monospace';g.fillStyle=rr>0?'#fff':'#888';g.fillText('x'+rr,r.x+r.w/2+14,r.y+r.h/2+4);hot(r.x,r.y,r.w,r.h,()=>({k:'relance',t:'Relancer',s:'Change les 3 cartes. Il te reste '+bnRr()+' relance(s) pour cette partie.'}),1)}g.font='10px Pix,monospace';drawTwin();g.font='11px Pix,monospace';
+ if(S.auto&&autoOk()){const w=window.BNWAIT!=null?window.BNWAIT:X.autoWait;g.fillStyle='#e0b070';g.fillText((P.rg?"Mode Auto : l'Esprit refusera dans ":"Mode Auto : l'Esprit choisira au hasard dans ")+Math.max(0,Math.ceil(w-P.t))+' s',180,600)}g.textAlign='left'}
+function bnTap(x,y){const P=S.bnP,X=B.boons;if((P.a||0)<X.lock)return;if(twTap(x,y))return;{const r=bnRrRect();if(X.rerolls&&!P.n2&&!P.rg&&y>r.y-4&&y<r.y+r.h+4&&x>r.x-4&&x<r.x+r.w+4){if(!bnReroll())toast('Plus de relance pour cette partie');return}}const i=bnRects(P.o.length).findIndex(r=>x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h);if(i<0){P.sel=-1;return}if(P.sel===i){if((P.s||0)>=0.3)bnTake(P.o[i]);return}P.sel=i;P.s=0;P.t=0;sfx('ui')}
 function bnKeys(){const X=B.boons;if(!X||!S.bn)return [];const K=X.list.filter(t=>bnL(t.key)).map(t=>t.key);if(bnL(X.generic.key))K.push(X.generic.key);return K}
 // Benedictions portees : icones avec leur rang en points, toucher une icone ouvre son infobulle
 function bnMini(k,x,y,s){s=s||30;icBox(bnIc(k),x,y,s,bnCol(k),s<30?Z15:2);bnDots(k,x+4,y+s-6);hot(x-2,y-2,s+4,s+4,()=>bnBul(k))}
 function bnEmpty(x,y){g.fillStyle='rgba(10,6,14,.6)';g.fillRect(x,y,30,30);g.strokeStyle='#4a4252';g.strokeRect(x+0.5,y+0.5,29,29)}
 function bnDots(k,x,y){const l=Math.min(4,bnL(k));for(let j=0;j<l;j++){g.fillStyle='#2b1d2a';g.fillRect(x-1+j*5,y-1,5,5);g.fillStyle='#fff';g.fillRect(x+j*5,y,3,3)}}
 function bnBul(k){const t=bnT(k),f=B.boons.fams[t.fam],l=bnL(k);return{k:bnIc(k),c:bnCol(k),t:t.name+(Array.isArray(t.v)?' '+bnRom(l):' x'+l),s:bnDesc(t,l)+(f?'. Famille '+f.name+'.':'.')}}
-function drawBnHud(){bnKeys().forEach((k,i)=>{const x=331-i*25,y=88;icBox(bnIc(k),x,y,23,bnCol(k),Z15);bnDots(k,x+3,y+18);hot(x-1,y-2,25,29,()=>bnBul(k))})}
+function drawBnHud(){const f=rgO(),K=bnKeys();if(f){const x=331-K.length*25;icBox(rgIc(f),x,88,23,'#f2d649',Z15);hot(x-1,86,25,29,rgBul)}K.forEach((k,i)=>{const x=331-i*25,y=88;icBox(bnIc(k),x,y,23,bnCol(k),Z15);bnDots(k,x+3,y+18);hot(x-1,y-2,25,29,()=>bnBul(k))})}

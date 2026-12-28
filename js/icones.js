@@ -85,7 +85,7 @@ const ICN={
  coffre:'.BBBBBBBB./BuuuuuuuuB/BuuuuuuuuB/bbbbyybbbb/BuuuyyuuuB/BuuuuuuuuB/BuuuuuuuuB/bbbbbbbbbb',
  rouage:'...xxx.../.x.xxx.x./.xxxxxxx./xxxZZZxxx/xxxZ.Zxxx/xxxZZZxxx/.xxxxxxx./.x.xxx.x./...xxx...',
  coeur8:['hp',{e:'a',p:'y',R:'A'}],coeur:['hp',{e:'E',p:'Q',R:'g'}],lune:'..aaaaa../.aayyyaa./aayyyyAaa/ayyAyyyya/ayyyyyyya/ayyyyAyya/aayAyyyaa/.aayyyaa./..aaaaa..',monde4:['nuit',{y:'N',O:'c'}],vent:['tempete'],brouillard:['brume',{c:'x',C:'Z',O:'O'}],oeil:['range',{n:'y'}],stun:['etoiles'],
- couronne:['elite'],graine:['seed'],plumeA:['plume',{C:'p',c:'O',n:'P'}],braise:['colere',{a:'e',y:'a',O:'y'}],aide:['livre'],hiver:['slow'],cendres:['colere',{a:'e',y:'a',O:'y'}],mhp:['hp',{e:'M',p:'p',R:'m',O:'O'}],eclatG:['roche']};
+ couronne:['elite'],rg_chasse:['elite',{y:'V',Y:'W',C:'e'}],rg_epine:['elite',{y:'N',Y:'M',C:'p'}],rg_givre:['elite',{y:'C',Y:'n',C:'O'}],rg_esprit:['elite',{y:'p',Y:'P',C:'O'}],graine:['seed'],plumeA:['plume',{C:'p',c:'O',n:'P'}],braise:['colere',{a:'e',y:'a',O:'y'}],aide:['livre'],hiver:['slow'],cendres:['colere',{a:'e',y:'a',O:'y'}],mhp:['hp',{e:'M',p:'p',R:'m',O:'O'}],eclatG:['roche']};
 const ICC={};
 function icnC(k){if(ICC[k]!==undefined)return ICC[k];let d=ICN[k],sw=null;if(Array.isArray(d)){sw=d[1];d=ICN[d[0]];if(Array.isArray(d)){sw=d[1];d=ICN[d[0]]}}if(!d)return ICC[k]=null;
  const R=d.split('/'),h=R.length,w=Math.max(...R.map(r=>r.length)),c=document.createElement('canvas');c.width=w+2;c.height=h+2;const x=c.getContext('2d'),on=(i,j)=>j>=0&&j<h&&i>=0&&R[j][i]&&R[j][i]!=='.';

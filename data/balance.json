@@ -629,8 +629,8 @@
   {"id": "h_wrath", "hidden": 1, "label": "Fureur sylvestre", "desc": "Lancer 200 fois la Colere de la foret", "type": "wrath", "val": 200, "seeds": 5},
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
- "seedGain": 0.61,
- "build": 198,
+ "seedGain": 0.57,
+ "build": 199,
  "slowmo": 1.2,
  "journal": ["Je suis une graine tombee dans l'herbe. Une petite gardienne a l'arc s'est assise pres de moi et n'est plus partie. Les corbeaux ont faim, mais elle veille.", "L'eau monte entre mes racines. Des crapauds chantent la nuit et leur reine ne dort jamais. J'apprends a boire la boue sans pourrir.", "La neige m'a recouverte. Mes feuilles sont tombees mais ma seve coule encore, lente et chaude. Le grand blanc rode, il ne craint pas le gel.", "Il n'y a plus de jour. Mes lucioles sont les seules etoiles. Des ombres passent a travers les murs ; je les sens frissonner contre mon ecorce.", "Le feu a tout pris. Je suis le dernier arbre debout. Un oiseau de cendre renait chaque fois qu'on l'abat. Moi aussi, je crois.", "Mes racines ont perce le fond du monde. En dessous, rien. Le vide a une bouche et il avale ce qui s'approche. Je tiens bon.", "Au bout du vide, une lueur rose. Mes branches touchent un ciel neuf. Les gardiens rient pour la premiere fois depuis longtemps.", "Ils sont entres en moi. Je les sens ronger mon coeur. Si je tombe, la foret tombe avec moi. Alors je ne tomberai pas."],
  "biomes": [
@@ -1278,6 +1278,11 @@
  "plateMin": 0.25,
  "front": {"from": 11, "block": 5, "more": 0.3, "pAssaut": 0.4, "pTenaille": 0.2, "spread": 50, "dirs": [0, 60, 120, 180, 240, 300], "names": {"0": "l'est", "60": "le sud-est", "120": "le sud-ouest", "180": "l'ouest", "240": "le nord-ouest", "300": "le nord-est"}},
  "call": {"from": 5, "minBest": 15, "sap": 0.25, "hp": 0.1, "gap": 1.5, "max": 8},
+ "reign": {"n": 3, "minBest": 30, "fams": {
+  "chasse": {"name": "Regne de la Chasse", "every": 6, "sec": 8, "near": 0.8, "r": 65, "ic": [["prey", "toutes les {every} s", 1], ["cadenas", "autres", 0]], "desc": "Toutes les {every} s, volee de tous tes tireurs, sans limite de portee, sur le monstre touche au doigt (sinon le plus proche) et ses voisins"},
+  "epine": {"name": "Regne des Epines", "r": 78, "push": 110, "speed": 320, "pct": 0.1, "boss": 0.5, "ic": [["epines", "repousse", 1], ["cadenas", "autres", 0]], "desc": "Un anneau de ronces entoure l'arbre, blesse et repousse une fois chaque monstre qui le touche"},
+  "givre": {"name": "Regne du Givre", "every": 10, "r": 48, "min": 100, "max": 170, "stun": 1.5, "pct": 0, "boss": 0.4, "ic": [["slow", "fige {stun} s", 1], ["cadenas", "autres", 0]], "desc": "Un blizzard se pose loin de l'arbre et fige {stun} s chaque monstre qui y entre, une fois"},
+  "esprit": {"name": "Regne de l'Esprit", "dur": 10, "heal": 0.03, "ic": [["colere", "sol sacre", 1], ["hp", "+{heal}%/s", 1], ["cadenas", "autres", 0]], "desc": "La Colere laisse {dur} s un sol sacre qui rend {heal} % des PV par seconde, dans la limite de soins de la vague"}}},
  "sacri": {"minBest": 20, "k": 3, "cap": 0.6, "decay": 0.6, "cd": 30}, "rearr": {"refund": 0.6, "settle": 1.5},
  "pub": {"seedsX": 2, "support": "https://megaol1.itch.io/sylve"},
  "prey": {"from": 10, "cd": 45, "hp": 0.35, "grow": 1.35, "speed": 0.7, "hit": 0.3, "sapMul": 12, "sapGrow": 0.25, "rrMax": 4},
