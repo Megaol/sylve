@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 115,
+ "ecrans": 123,
  "erreursPage": [],
  "detail": [
   {
@@ -45,7 +45,7 @@
   },
   {
    "ecran": "appel-vague-attends",
-   "textes": 11,
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -82,7 +82,9 @@
    "textes": 20,
    "hors": [],
    "chevauche": [],
-   "resserre": [],
+   "resserre": [
+    "Semaine sans gardien au-dessus du niv. 3 x0.82"
+   ],
    "erreur": null
   },
   {
@@ -387,6 +389,70 @@
    "erreur": null
   },
   {
+   "ecran": "regne-offre",
+   "textes": 8,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "regne-offre-lue",
+   "textes": 10,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "regne-offre-refus",
+   "textes": 11,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "regne-offre-chasse",
+   "textes": 11,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "regne-offre-esprit",
+   "textes": 11,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "regne-epines",
+   "textes": 13,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "regne-givre",
+   "textes": 8,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "regne-esprit",
+   "textes": 8,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "infobulle-benediction",
    "textes": 13,
    "hors": [],
@@ -676,7 +742,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 22,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -850,7 +916,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 26,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -942,7 +1008,7 @@
    "hors": [],
    "chevauche": [],
    "resserre": [
-    "Semaine avec un seul type de gardien x0.82"
+    "Semaine sans gardien au-dessus du niv. 3 x0.74"
    ],
    "erreur": null
   },
@@ -972,7 +1038,7 @@
    "hors": [],
    "chevauche": [],
    "resserre": [
-    "Semaine avec un seul type de gardien x0.84"
+    "Semaine sans gardien au-dessus du niv. 3 x0.75"
    ],
    "erreur": null
   },

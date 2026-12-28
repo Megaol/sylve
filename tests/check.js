@@ -11,6 +11,15 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
  const smoke=await p.evaluate(()=>{const out=[];for(const w of [1,16,31,52,76,101]){try{S.title=false;S.tutDone=true;S.wave=w;S.total=5000;draw();out.push('ok')}catch(e){out.push(e.message)}}try{const w0=S.stats.wrath||0;S.mons=[];S.over=false;wrath();out.push(S.stats.wrath-w0===1?'ok':'colere compte '+(S.stats.wrath-w0)+' fois')}catch(e){out.push('colere: '+e.message)}
   // double benediction : au doigt, 2 cartes prises, 1 relance payee ; sans relance, une seule carte
   try{const q=(rr)=>{S.best=50;S.bn={};S.bnR=rr;S.maxhp=S.hp=100;S.bnP={o:['brume','gel','marque'],sel:-1,t:5,a:9,s:9};const r=twRect(),c=i=>{const k=bnRects(3)[i];S.bnP.a=S.bnP.s=9;bnTap(k.x+9,k.y+9);S.bnP.s=9;bnTap(k.x+9,k.y+9)};bnTap(r.x+9,r.y+9);c(0);const two=!!S.bnP;if(two)c(0);return[Object.keys(S.bn).join('+'),bnRr(),S.bnP?1:0,two?1:0].join(' ')};const a=q(2),z=q(0);out.push(a==='brume+gel 1 0 1'&&z==='brume 0 0 0'?'ok':'double benediction : '+a+' / '+z)}catch(e){out.push('double benediction : '+e.message)}
+  // Regne de famille : offert a la 3e carte d'une famille, une seule fois, au doigt ; les autres familles ne montent plus ; chaque regle agit
+  try{const go=(f,i)=>{S=fresh(null);Object.assign(S,{title:false,tutDone:true,best:80,bnQ:0,cfW:999,wave:41,bnW:41,timer:99});S.bn=f==='epine'?{lianes:1,venin:1,meute:1}:{};const L=B.boons.list.filter(t=>t.fam===f).map(t=>t.key);L.slice(0,2).forEach(k=>S.bn[k]=1);bnTake(L[2]);update(0.05);const o=S.bnP&&S.bnP.rg===f,r=bnRects(2)[i];for(let n=0;n<2&&S.bnP;n++){S.bnP.a=S.bnP.s=9;bnTap(r.x+9,r.y+9)}return o&&!S.bnP};
+   const mo=(d)=>{const m={k:'ronceMonstre',x:CX+d,y:CY,hp:1e6,max:1e6,slow:0,sm:1};S.mons=[m];return m},R=[];
+   R.push(go('givre',1)&&S.rg==='non'&&!rgO());S.bn.meute=1;bnTake('gel');update(0.05);R.push(!S.bnP);
+   R.push(go('epine',0)&&rgO()==='epine'&&!rgUp(bnT('meute'))&&![...Array(40)].some(()=>bnRoll().includes('meute')));let m=mo(80);for(let i=0;i<20;i++)update(0.05);R.push(Math.hypot(m.x-CX,m.y-CY)>120);
+   go('givre',0);m=mo(200);let fz=0;for(let i=0;i<200;i++){update(0.05);if(m.stun>0)fz=1}R.push(fz===1);
+   go('chasse',0);S.guards=[{slot:0,type:'archer',lv:1,cd:999}];m=mo(150);for(let i=0;i<160;i++)update(0.05);R.push(m.hp<m.max);
+   go('esprit',0);S.mons=[];S.hp=S.maxhp*0.5;const h=S.hp;wrath();for(let i=0;i<20;i++)update(0.05);R.push(S.hp>h);
+   out.push(R.every(q=>q)?'ok':'regne : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('regne : '+e.message)}
   // vagues : 3 sortes de monstres au plus, et l'apercu dit vrai (hors changement de monde)
   try{S=fresh(null);S.title=false;S.tutDone=true;S.best=80;S.cfW=999;S.wave=60;let ok=1;for(let i=0;i<12;i++){const n=wvNext();S.mons=[];S.bnQ=0;spawn();const K=new Set(S.mons.filter(m=>!B.monsters[m.k].boss).map(m=>m.k));if(K.size>B.maxTypes||(i&&!n.nw&&[...K].some(k=>!n.l.includes(k))))ok=0;S.bi=null}out.push(ok?'ok':'apercu de vague faux')}catch(e){out.push('apercu : '+e.message)}
   // offrir un gardien, au doigt : PV rendus selon sa part, gardien perdu, aucune seve ; refuse pendant l'attente et pour le dernier gardien ; Retirer rend toujours la seve
