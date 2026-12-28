@@ -4,7 +4,7 @@ function prOk(){const X=B.prey;return !!(X&&S&&S.tutDone&&!S.title&&S.wave>=X.fr
 function prOn(){return S.mons.some(m=>m.pr&&m.hp>0)}
 function prCan(){return prOk()&&!drOk()&&!S.over&&!(S.prCd>0)&&!prOn()&&!S.bnP&&!S.cfP}
 function prHp(n){const X=B.prey,bi=biomeIdx(Math.max(1,S.wave)),bm=B.biomes[bi],bk=(B.monsters[bm.boss]&&bm.boss)||'boss';return hpW(Math.max(1,S.wave),1)*B.monsters[bk].hp*(bm.hpMul||1)*X.hp*Math.pow(X.grow,n)}
-function prCall(){if(!prCan())return false;const X=B.prey,n=S.prN||0,bi=biomeIdx(Math.max(1,S.wave)),bm=B.biomes[bi],k=pickType(bi),t=B.monsters[k],hp=prHp(n),a=typeof frAng==='function'?frAng():Math.random()*6.283,nm='Proie '+bnRom(n+1)+' ('+monNm(k)+')';
+function prCall(){if(!prCan())return false;const X=B.prey,n=S.prN||0,bi=biomeIdx(Math.max(1,S.wave)),bm=B.biomes[bi],k=pickType(bi,1),t=B.monsters[k],hp=prHp(n),a=typeof frAng==='function'?frAng():Math.random()*6.283,nm='Proie '+bnRom(n+1)+' ('+monNm(k)+')';
  S.mons.push({k,x:CX+Math.cos(a)*290,y:CY+Math.sin(a)*260,hp,max:hp,slow:0,sm:(bm.speedMul||1)*X.speed,mb:1,pr:1,mbn:nm});S.prN=n+1;S.prCd=X.cd;S.stats.prey=(S.stats.prey||0)+1;
  SHAKE=0.2;sfx('wave');return true}
 // Recompense (appelee a la mort, a la place de celle du mini-boss) : s = seve du monstre tue

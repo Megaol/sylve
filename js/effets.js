@@ -6,6 +6,7 @@ function impact(k,x,y){if(!OPT.fx)return;if(k==='archer'){FX.push({k:'flash',x,y
  else if(k==='abeille'){spark(x,y,'#f2d649',4,60,50,3,0.25)}
  else if(k==='chouette'){FX.push({k:'flash',x,y,r:22,t:0,T:0.18,c:'#ffffff'});spark(x,y,'#8a5a3a',7,50,30,4,0.9);spark(x,y,'#e0b070',4,40,25,3,0.8)}
  else if(k==='givre'){FX.push({k:'ring',x,y,r:8,R:44,t:0,T:0.4,c:'#d8f4ff',f:'rgba(140,203,240,.25)'});spark(x,y,'#8ccbf0',10,110,0,4,0.45);spark(x,y,'#ffffff',5,70,0,3,0.35)}
+ else if(k==='spore'){spark(x,y,'#e08a3a',8,80,40,3,0.4);spark(x,y,'#ffe680',4,50,20,2,0.3)}
  else if(k==='heal'){spark(x,y,'#7dff7d',6,40,-30,3,0.5);spark(x,y,'#ffffff',2,20,-20,2,0.4)}
  else spark(x,y,'#5e3b28',6,90,70,3,0.3)}
 function updFX(dt){for(const f of FX)f.t+=dt;if(FX.some(f=>f.t>=f.T))FX=FX.filter(f=>f.t<f.T)}
@@ -22,7 +23,7 @@ function drawSupport(T){S.guards.forEach(u=>{const G=gEff(u);if(!G.zone)return;c
   if(G.heal){const a=0.4+0.2*Math.sin(T*3);g.globalAlpha=a;g.strokeStyle='#7dff7d';g.lineWidth=2;g.beginPath();g.ellipse(CX,CY+8,40+Math.sin(T*2)*3,12,0,0,6.283);g.stroke();g.lineWidth=1;g.globalAlpha=1}})}
 function healShots(dt){S.guards.forEach(u=>{const G=gEff(u);if(!G.heal)return;u.hc=(u.hc||0)+dt;if(u.hc>0.9&&S.hp<S.maxhp){u.hc=0;const p=slotPos(u.slot);PROJ.push({k:'heal',x:p.x,y:p.y-8,m:null,tx:CX+(Math.random()*20-10),ty:CY-40,sp:150,fn:()=>{},a:0,t:0})}})}
 function updProj(dt){for(const q of PROJ){(q.h=q.h||[]).push(q.x,q.y);if(q.h.length>8)q.h.splice(0,2);if(q.k==='heal'){}else if(q.m&&q.m.hp>0&&S.mons.includes(q.m)){q.tx=q.m.x;q.ty=q.m.y}else q.m=null;const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy),st=q.sp*dt;q.t+=dt;q.a=Math.atan2(dy,dx);
- if(d<=st+6||q.t>2){q.x=q.tx;q.y=q.ty;if(!q.m&&q.k!=='heal'){let b=null,bd=22;S.mons.forEach(o=>{const e=Math.hypot(o.x-q.x,o.y-q.y);if(o.hp>0&&e<bd){bd=e;b=o}});q.m=b}impact(q.k,q.x,q.y);q.fn({x:q.x,y:q.y,m:q.m});q.done=1}else{q.x+=dx/d*st;q.y+=dy/d*st}}
+ if(d<=st+6||q.t>2){q.x=q.tx;q.y=q.ty;if(!q.m&&q.k!=='heal'&&q.k!=='spore'){let b=null,bd=22;S.mons.forEach(o=>{const e=Math.hypot(o.x-q.x,o.y-q.y);if(o.hp>0&&e<bd){bd=e;b=o}});q.m=b}impact(q.k,q.x,q.y);q.fn({x:q.x,y:q.y,m:q.m});q.done=1}else{q.x+=dx/d*st;q.y+=dy/d*st}}
  if(PROJ.some(q=>q.done))PROJ=PROJ.filter(q=>!q.done)}
 function drawProj(){for(const q of PROJ){if(OPT.fx&&q.h&&q.h.length>2){const c={luciole:'#f2d649',givre:'#d8f4ff',chouette:'#e0b070',archer:'#f4ecd8'}[q.k];if(c){g.fillStyle=c;for(let i=0;i<q.h.length;i+=2){g.globalAlpha=0.15+0.4*i/q.h.length;g.fillRect(Math.round(q.h[i])-1,Math.round(q.h[i+1])-1,2,2)}g.globalAlpha=1}}g.save();g.translate(Math.round(q.x),Math.round(q.y));g.rotate(q.a);const k=q.k;
  if(k==='archer'){g.fillStyle='#2b1d2a';g.fillRect(-7,-1.5,13,3);g.fillStyle='#c98d4a';g.fillRect(-6,-0.5,10,1);g.fillStyle='#d0d0d8';g.fillRect(4,-1.5,3,3);g.fillStyle='#f4ecd8';g.fillRect(-8,-2.5,3,2);g.fillRect(-8,0.5,3,2)}
@@ -30,6 +31,7 @@ function drawProj(){for(const q of PROJ){if(OPT.fx&&q.h&&q.h.length>2){const c={
  else if(k==='abeille'){g.fillStyle='#2b1d2a';g.fillRect(-3,-1.5,7,3);g.fillStyle='#f2d649';g.fillRect(-2,-0.5,2,1);g.fillRect(1,-0.5,1,1);g.fillStyle='#d0d0d8';g.fillRect(4,-0.5,2,1)}
  else if(k==='chouette'){g.fillStyle='#2b1d2a';g.fillRect(-7,-2,14,4);g.fillStyle='#8a5a3a';g.fillRect(-6,-1,12,2);g.fillStyle='#e0b070';g.fillRect(-4,-1,7,1);g.fillStyle='#f4ecd8';g.fillRect(5,-1,2,2)}
  else if(k==='givre'){g.fillStyle='#2b1d2a';g.fillRect(-5,-3,10,6);g.fillStyle='#8ccbf0';g.fillRect(-4,-2,8,4);g.fillStyle='#d8f4ff';g.fillRect(-2,-1,5,2);g.fillStyle='#fff';g.fillRect(2,-1,2,1)}
+ else if(k==='spore'){g.fillStyle='#2b1d2a';g.fillRect(-5,-4,10,8);g.fillRect(-4,-5,8,10);g.fillStyle='#b0602a';g.fillRect(-4,-4,8,8);g.fillStyle='#e08a3a';g.fillRect(-3,-3,6,5);g.fillStyle='#ffe680';g.fillRect(0,-3,2,2)}
  else if(k==='heal'){g.rotate(-q.a);g.globalAlpha=0.4;g.fillStyle='#7dff7d';g.fillRect(-5,-5,10,10);g.globalAlpha=1;g.fillStyle='#2b1d2a';g.fillRect(-1.5-1,-4,5,8);g.fillRect(-4,-1.5-1,8,5);g.fillStyle='#7dff7d';g.fillRect(-1.5,-3,3,6);g.fillRect(-3,-1.5,6,3)}
  else{g.fillStyle='#2b1d2a';g.fillRect(-5,-1,10,2);g.fillStyle='#e0b070';g.fillRect(2,-0.5,3,1)}
  g.restore()}}

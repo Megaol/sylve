@@ -20,6 +20,9 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    go('chasse',0);S.guards=[{slot:0,type:'archer',lv:1,cd:999}];m=mo(150);for(let i=0;i<160;i++)update(0.05);R.push(m.hp<m.max);
    go('esprit',0);S.mons=[];S.hp=S.maxhp*0.5;const h=S.hp;wrath();for(let i=0;i<20;i++)update(0.05);R.push(S.hp>h);
    out.push(R.every(q=>q)?'ok':'regne : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('regne : '+e.message)}
+  // Lanceurs : s'arretent a distance, tirent sur l'arbre, 2 au plus par vague, jamais en grand monstre ; sans aucun gardien ils finissent par avancer (pas de partie bloquee)
+  try{S=fresh(null);Object.assign(S,{title:false,tutDone:true,best:80,bnQ:0,cfW:999,wave:22,bnW:22,timer:1e9,hp:1e9,maxhp:1e9});const m={k:'lanceur',x:CX+250,y:CY,hp:5,max:5,slow:0,sm:1},R=[];S.mons=[m];const h=S.hp;for(let i=0;i<300;i++)update(0.05);R.push(S.hp<h&&Math.hypot(m.x-CX,m.y-CY)>100);let n=0;while(S.mons.length&&n++<6000)update(0.05);R.push(!S.mons.length);
+   S.wp=['lanceur','loup'];S.mons=[];for(let i=0;i<60;i++){const k=pickType(2);S.mons.push({k,hp:1,x:0,y:0})}R.push(lcOn()===B.monsters.lanceur.throw.max);S.mons=[];R.push(![...Array(60)].some(()=>pickType(2,1)==='lanceur'));out.push(R.every(q=>q)?'ok':'lanceur : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('lanceur : '+e.message)}
   // vagues : 3 sortes de monstres au plus, et l'apercu dit vrai (hors changement de monde)
   try{S=fresh(null);S.title=false;S.tutDone=true;S.best=80;S.cfW=999;S.wave=60;let ok=1;for(let i=0;i<12;i++){const n=wvNext();S.mons=[];S.bnQ=0;spawn();const K=new Set(S.mons.filter(m=>!B.monsters[m.k].boss).map(m=>m.k));if(K.size>B.maxTypes||(i&&!n.nw&&[...K].some(k=>!n.l.includes(k))))ok=0;S.bi=null}out.push(ok?'ok':'apercu de vague faux')}catch(e){out.push('apercu : '+e.message)}
   // offrir un gardien, au doigt : PV rendus selon sa part, gardien perdu, aucune seve ; refuse pendant l'attente et pour le dernier gardien ; Retirer rend toujours la seve

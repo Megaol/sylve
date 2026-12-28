@@ -65,7 +65,8 @@ window.exPose=function(i){const P=S._ex=S._ex||{},all=Object.keys(B.guardians).f
 // Appel de la proie (v1.73) : le joueur qui lit le jeu appelle entre deux vagues, arbre en forme, et s'arrete apres une proie qui a touche l'arbre
 window.prBot=function(){if(typeof prCan!=='function'||!prCan())return;if(S.hp>S.maxhp*0.8&&!S.mons.length&&(S.prK||0)>=(S.prN||0))prCall()};
 // v1.87 cible designee : le robot coherent vise le monstre le plus proche de l arbre quand il n a pas de cible (mesure : +0,3 a +2,6 vagues au record 50)
-window.focBot=function(){if(typeof focOk!=='function'||focOk())return;let b=null,bd=1e9;S.mons.forEach(m=>{const d=Math.hypot(m.x-CX,m.y-CY);if(m.hp>0&&!(m.bur>0)&&d<bd){bd=d;b=m}});FOC=b};
+// v2.00 : il vise d'abord les lanceurs arretes. window.LCF force la conduite : 0 ne vise jamais un lanceur, -1 ne vise jamais rien
+window.focBot=function(){if(typeof focOk!=='function'||window.LCF===-1)return;const lc=m=>!!B.monsters[m.k].throw;if(window.LCF!==0){const L=S.mons.find(m=>m.hp>0&&lc(m)&&m.lt>0);if(L){FOC=L;return}}if(focOk())return;let b=null,bd=1e9;S.mons.forEach(m=>{const d=Math.hypot(m.x-CX,m.y-CY);if(m.hp>0&&!(m.bur>0)&&d<bd&&!(window.LCF===0&&lc(m))){bd=d;b=m}});FOC=b};
 // v1.89 defi du boss : le robot coherent defie dans la premiere partie de sa course (boss avant 65 % du record), pas pres du record (mesure dans BACKLOG.md, N15)
 window.drBot=function(){if(typeof drOk!=='function'||!drOk())return;if((drNext()<=0.65*(S.best||0))!==drOn())drToggle()};
 // v1.90 appel de la vague suivante : le robot coherent appelle quand il reste 4 monstres au plus, tous loin de l arbre, et que l arbre est en forme (tot : appelle des que possible)
