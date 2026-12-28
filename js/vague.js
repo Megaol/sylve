@@ -6,9 +6,9 @@ function wpDraw(L,bi){let r=Math.random()*L.reduce((a,k)=>a+wpWt(k,bi),0);for(co
 function wpRoll(w,bi){let L=wpList(w,bi).map(e=>e[0]);const o=[];while(L.length&&o.length<(B.maxTypes||99)){const k=wpDraw(L,bi);o.push(k);L=L.filter(q=>q!==k)}return o}
 // Appele par spawn(), apres le changement de monde et de chemin
 function wpTick(bi){const N=S.wpN,key=(S.var||'')+'|'+(S.mn||'');S.wp=N&&N.w===S.wave&&N.v===key?N.l:wpRoll(S.wave,bi);S.wpN=biomeIdx(S.wave+1)===bi?{w:S.wave+1,l:wpRoll(S.wave+1,bi),v:key}:null}
-function pickType(bi){const L=S.wp&&S.wp.length?S.wp:wpRoll(Math.max(1,S.wave),bi);return wpDraw(L,bi)}
+function pickType(bi,big){const L0=S.wp&&S.wp.length?S.wp:wpRoll(Math.max(1,S.wave),bi),L=L0.filter(k=>!lcNo(k,big));return wpDraw(L.length?L:['ronceMonstre'],bi)}
 // Icone de la capacite d'un monstre (null = aucune)
-function monIc(m){return m.fly?'fly':m.plate||m.armor?'carapaces':m.guard?'rempart':m.heal||m.pulse||m.regen?'mhp':m.pack?'meute':m.split?'eclats':m.burrow?'racine':m.blink?'speed':m.phase?'nuit':m.shield?'cristal':null}
+function monIc(m){return m.throw?'range':m.fly?'fly':m.plate||m.armor?'carapaces':m.guard?'rempart':m.heal||m.pulse||m.regen?'mhp':m.pack?'meute':m.split?'eclats':m.burrow?'racine':m.blink?'speed':m.phase?'nuit':m.shield?'cristal':null}
 function monNm(k){return ((B.monsters[k]||{}).label||k).split(' (')[0]}
 // Vague suivante : {l:[sortes], boss:cle ou null, mb:mini-boss, w}
 function wvNext(){const w=(S.wave||0)+1,bi=biomeIdx(w);if(bi===biomeIdx(S.wave)&&!(S.wpN&&S.wpN.w===w))S.wpN={w,l:wpRoll(w,bi),v:(S.var||'')+'|'+(S.mn||'')};const bs=w%B.bossEvery===0,bk=B.biomes[bi].boss;return{w,bi,nw:bi!==biomeIdx(S.wave),l:S.wpN&&S.wpN.w===w?S.wpN.l:[],boss:bs?(B.monsters[bk]?bk:'boss'):null,mb:!!(B.miniboss&&!bs&&w>=B.miniboss.from&&w%B.miniboss.every===0)}}

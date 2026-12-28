@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 123,
+ "ecrans": 125,
  "erreursPage": [],
  "detail": [
   {
@@ -45,7 +45,7 @@
   },
   {
    "ecran": "appel-vague-attends",
-   "textes": 9,
+   "textes": 11,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -225,7 +225,7 @@
   },
   {
    "ecran": "collection",
-   "textes": 33,
+   "textes": 34,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -383,6 +383,22 @@
   {
    "ecran": "benediction-double-sans-relance",
    "textes": 17,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "lanceur",
+   "textes": 9,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fiche-lanceur",
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -742,7 +758,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
