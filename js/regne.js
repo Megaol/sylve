@@ -19,7 +19,7 @@ function rgTick(dt,aura,FC){const f=rgO();if(!f||!rgF(f))return;const X=rgF(f);S
  else if(f==='givre'){if(!S.rgB||S.rgT>=X.every){const q=rgCold(X);if(q){S.rgB=q;S.rgT=0}}const P=S.rgB;if(P)S.mons.forEach(m=>{if(m.hp<=0||m.rgG||m.bur>0||Math.hypot(m.x-P.x,(m.y-P.y)/0.8)>X.r)return;m.rgG=1;m.stun=Math.max(m.stun||0,X.stun*(rgBig(m)?X.boss:1));hurt(m,bnBud(m,X.pct*(rgBig(m)?X.boss:1)),null,false);if(OPT.fx)spark(m.x,m.y-6,'#d8f4ff',10,60,0,3,0.5)})}
  else if(f==='esprit'&&S.rgS>0){S.rgS-=dt;if(!(S.noHeal>0))HEALACC+=treeHeal(S.maxhp*X.heal*dt)}}
 function rgBig(m){return !!(B.monsters[m.k].boss||m.mb)}
-function rgPrey(FC){if(FC&&!(FC.bur>0)&&Math.hypot(FC.x-CX,FC.y-CY)<260)return FC;let b=null,bd=240;S.mons.forEach(m=>{const d=Math.hypot(m.x-CX,m.y-CY);if(m.hp>0&&!(m.bur>0)&&d<bd){bd=d;b=m}});return b}
+function rgPrey(FC){if(FC&&!FC.cr&&!(FC.bur>0)&&Math.hypot(FC.x-CX,FC.y-CY)<260)return FC;let b=null,bd=240;S.mons.forEach(m=>{const d=Math.hypot(m.x-CX,m.y-CY);if(m.hp>0&&!(m.bur>0)&&d<bd){bd=d;b=m}});return b}
 // Volee : chaque tireur place d'un coup X.sec secondes de ses tirs sur la cible, et X.near de ce montant sur chaque voisin, sans limite de portee
 function rgVolley(m,X,aura){S.guards.forEach(u=>{const G=gEff(u);if(G.support||G.all||!G.damage)return;const p=slotPos(u.slot),d=guDmg(u,G,aura)*X.sec/G.rate;
   shoot(u,G,p,m,d,h=>{S.mons.forEach(o=>{if(o.hp<=0)return;if(o===h.m)hurt(o,d,u,false);else if(Math.hypot(o.x-h.x,o.y-h.y)<X.r)hurt(o,d*X.near,u,false)})})});
