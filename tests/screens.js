@@ -57,6 +57,8 @@ const SC=[
  ['benediction-double-2e','S.bn={brume:2,marque:1,gel:1};S.bnR=1;S.bnP={o:["eclats","brume"],sel:-1,t:5,n2:1}'],
  ['benediction-double-sans-relance','S.bn={brume:2,marque:1};S.bnR=0;S.bnP={o:["gel","eclats","brume"],sel:-1,t:5}'],
  ['lanceur','S.wave=22;S.bn={};S.mons=[{x:CX+130,y:CY-60},{x:CX-120,y:CY+90}].map((q,i)=>Object.assign(q,{k:"lanceur",hp:50,max:50,slow:0,sm:1,lh:150,lt:1+i}));PROJ.push({k:"spore",x:CX+70,y:CY-45,m:null,tx:CX,ty:CY-18,sp:1,a:0,t:0,fn:()=>{}});FOC=S.mons[0]'],
+ ['cristaux','S.wave=40;S.bn={};S.mons=[crInit({k:"bossHiver",x:CX+70,y:CY-130,hp:900,max:900,slow:0,sm:1})];const m=S.mons[0];crPos(m,1);crBreak(m.cry[2]);m.stun=0;S.texts=[];const c=m.cry[0];c.hp*=0.6;FOC=c;INFO={h:{m:c}}'],
+ ['fiche-yeti','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="bossHiver"'],
  ['fiche-lanceur','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="lanceur"'],
  ['regne-offre','S.best=80;S.bn={brume:3,marque:2,gel:1,ecorce:1};S.bnP={rg:"givre",o:["rg:givre","rg:non"],sel:-1,t:5}'],
  ['regne-offre-lue','S.auto=1;S.best=80;S.bn={brume:3,marque:2,gel:1,ecorce:1};S.bnP={rg:"givre",o:["rg:givre","rg:non"],sel:0,t:5}'],

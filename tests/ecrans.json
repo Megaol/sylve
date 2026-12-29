@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 125,
+ "ecrans": 127,
  "erreursPage": [],
  "detail": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 10,
+   "textes": 12,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -45,7 +45,7 @@
   },
   {
    "ecran": "appel-vague-attends",
-   "textes": 11,
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -391,6 +391,22 @@
   {
    "ecran": "lanceur",
    "textes": 9,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "cristaux",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fiche-yeti",
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -758,7 +774,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 22,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
