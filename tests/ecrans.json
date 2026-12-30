@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 129,
+ "ecrans": 131,
  "erreursPage": [],
  "detail": [
   {
@@ -415,6 +415,22 @@
   {
    "ecran": "lanternes",
    "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "etendard",
+   "textes": 14,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "deroute",
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
