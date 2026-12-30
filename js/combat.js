@@ -36,7 +36,7 @@ function foxM(m){let b=0;for(const u of S.guards){const G=gEff(u);if(!G.steal)co
 function guDmg(u,G,aura){return G.damage*lvM(u.lv)*dmgM()*aura*synD(u)*(1+geV('dmg'))*(1+slotV(u,'dmg'))*bnD(u)}
 function update(dt){
  if(S.over||S.menu||S.title)return;
- GUARDS=S.mons.filter(m=>m.hp>0&&B.monsters[m.k].guard);
+ crVeil();GUARDS=S.mons.filter(m=>m.hp>0&&B.monsters[m.k].guard);
  if(S.bi){S.bi.t+=dt;if(S.bi.t>=S.bi.T)S.bi=null;else return}
  drTick();if(S.qd){qdTick(dt);return}if(S.bnP||rgOffer()){bnTick(dt);return}if(S.cfP){cfTick(dt);return}if(S.bnQ>0&&B.boons&&S.tutDone){S.bnQ--;if(bnOpen())return}
  PART.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.gr!=null?p.gr:120)*dt;p.t-=dt});PART=PART.filter(p=>p.t>0);SHAKE=Math.max(0,SHAKE-dt);FLASH=Math.max(0,FLASH-dt*2);GJ=Math.max(0,GJ-dt*2);

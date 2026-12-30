@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 127,
+ "ecrans": 129,
  "erreursPage": [],
  "detail": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 12,
+   "textes": 10,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -398,6 +398,22 @@
   },
   {
    "ecran": "cristaux",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "oeufs",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "lanternes",
    "textes": 12,
    "hors": [],
    "chevauche": [],
@@ -948,7 +964,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 22,
+   "textes": 23,
    "hors": [],
    "chevauche": [],
    "resserre": [],
