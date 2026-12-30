@@ -266,6 +266,7 @@
   "chamane": {"color": "#8cc76a", "hp": 1.6, "speed": 22, "sap": 14, "damage": 8, "from": 80, "weight": 0.5, "minBiome": 4, "prio": 1, "hold": 110, "pulse": {"every": 5, "r": 90, "frac": 0.04}, "label": "Chamane (soigne en zone, reste en retrait : vise en priorite)"},
   "lanceur": {"color": "#e08a3a", "hp": 0.9, "speed": 24, "sap": 9, "damage": 7, "from": 15, "weight": 3, "minBiome": 1, "throw": {"range": 150, "every": 2.4, "dmg": 16, "cap": 0.1, "step": 4, "speed": 110, "max": 2}, "label": "Crache-spores (tire de loin sur l'arbre)"},
   "bossMarais": {
+   "crys": {"name": "Oeuf de crapaud", "many": "oeufs", "sp": "oeufCrapaud", "c": "#9ad06e", "n": 4, "frac": 0, "hp": 0.02, "r": 36, "spin": 0.3, "stun": 3, "auto": 8, "hatch": {"k": "crapaud", "every": 4.5, "hp": 0.9}},
    "color": "#6a9a40",
    "hp": 12,
    "speed": 12,
@@ -275,16 +276,10 @@
    "weight": 0,
    "boss": 1,
    "p2": {"speed": 16, "summon": {"k": "crapaud", "every": 2.5, "n": 3, "hp": 0.5}, "desc2": "appelle toute la mare"}, "label": "Reine Crapaud",
-   "summon": {
-    "k": "crapaud",
-    "every": 4,
-    "n": 2,
-    "hp": 0.5
-   },
-   "desc": "appelle des crapauds"
+   "desc": "casse ses oeufs"
   },
   "bossHiver": {
-   "crys": {"n": 3, "frac": 0.8, "hp": 0.05, "r": 38, "stun": 3, "auto": 8},
+   "crys": {"name": "Cristal de glace", "many": "cristaux", "sp": "cristalGlace", "c": "#8ccbf0", "n": 3, "frac": 0.8, "hp": 0.05, "r": 38, "stun": 3, "auto": 8},
    "color": "#8ccbf0",
    "hp": 13,
    "speed": 10,
@@ -299,6 +294,7 @@
    "desc": "cuirasse ; touche ses cristaux pour les casser"
   },
   "bossNuit": {
+   "crys": {"name": "Lanterne d'ombre", "many": "lanternes", "sp": "lanterne", "c": "#e08a3a", "n": 2, "frac": 1, "all": 1, "veil": 0.5, "flash": 3, "hp": 0.02, "r": 34, "spin": 1.1, "stun": 3, "auto": 6, "life": 25, "lifeR": 240},
    "color": "#9a7ac0",
    "hp": 12,
    "speed": 14,
@@ -312,7 +308,7 @@
     "every": 4,
     "dur": 1.2
    },
-   "desc": "devient intangible"
+   "desc": "casse ses lanternes"
   },
   "bossCendres": {
    "color": "#e08a3a",
@@ -632,7 +628,7 @@
   {"id": "h_offer", "hidden": 1, "label": "Grand donateur", "desc": "Faire 50 offrandes", "type": "offer", "val": 50, "seeds": 4}
  ],
  "seedGain": 0.57,
- "build": 201,
+ "build": 202,
  "slowmo": 1.2,
  "journal": ["Je suis une graine tombee dans l'herbe. Une petite gardienne a l'arc s'est assise pres de moi et n'est plus partie. Les corbeaux ont faim, mais elle veille.", "L'eau monte entre mes racines. Des crapauds chantent la nuit et leur reine ne dort jamais. J'apprends a boire la boue sans pourrir.", "La neige m'a recouverte. Mes feuilles sont tombees mais ma seve coule encore, lente et chaude. Le grand blanc rode, il ne craint pas le gel.", "Il n'y a plus de jour. Mes lucioles sont les seules etoiles. Des ombres passent a travers les murs ; je les sens frissonner contre mon ecorce.", "Le feu a tout pris. Je suis le dernier arbre debout. Un oiseau de cendre renait chaque fois qu'on l'abat. Moi aussi, je crois.", "Mes racines ont perce le fond du monde. En dessous, rien. Le vide a une bouche et il avale ce qui s'approche. Je tiens bon.", "Au bout du vide, une lueur rose. Mes branches touchent un ciel neuf. Les gardiens rient pour la premiere fois depuis longtemps.", "Ils sont entres en moi. Je les sens ronger mon coeur. Si je tombe, la foret tombe avec moi. Alors je ne tomberai pas."],
  "biomes": [
