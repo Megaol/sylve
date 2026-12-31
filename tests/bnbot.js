@@ -74,3 +74,11 @@ window.drBot=function(){if(typeof drOk!=='function'||!drOk())return;if((drNext()
 window.cwBot=function(tot){if(typeof cwCan!=='function'||!cwCan())return;if(tot||(S.hp>S.maxhp*0.6&&S.mons.length<=4&&!S.mons.some(m=>Math.hypot(m.x-CX,m.y-CY)<60)))cwCall()};
 // v1.93 offrir un gardien : arbre sous 25 %, le robot coherent offre le plus petit gardien qui rend au moins 25 % des PV (abus : le plus gros, des que l'arbre est sous 90 %)
 window.ofBot=function(abus){if(typeof ofOk!=='function'||!ofOk()||S.hp>S.maxhp*(abus?0.9:0.25))return;const L=S.guards.slice().sort((a,b)=>guSpent(a)-guSpent(b)),u=abus?L[L.length-1]:L.find(q=>ofHeal(q)>=S.maxhp*0.25);if(u)ofGive(u)};
+
+// v2.04 rayon de lumiere : le robot coherent essaie de tete chaque echange avec la dalle eclairee (ou qui va l'etre, en fin de vague) et garde le meilleur : force du gardien x part du chemin des monstres a sa portee, doublee sous le rayon.
+// window.RYF force la conduite : 0 ne bouge personne, 2 fait le pire echange
+window.ryPow=function(u){const G=gEff(u);return G.support||!G.damage?0:guDmg(u,G,1)/ryD(u)/G.rate*(G.all?2.5:G.aoe?2:G.multi?Math.min(2,G.multi):1)};
+window.ryPath=function(w){const F=frBk(w)===frBk(S.wave)?S.fr:S.frN,P=[],D=F?frDirs(F):[0,60,120,180,240,300];D.forEach(a=>[-35,0,35].forEach(e=>{if(!F&&e)return;const r=(a+e)*Math.PI/180;for(let d=35;d<230;d+=15)P.push([CX+Math.cos(r)*d,CY+Math.sin(r)*d*0.9])}));return P};
+window.ryBot=function(){if(typeof ryHold!=='function'||!B.ray||window.RYF===0)return;const nx=S.ry==null,t=!nx?S.ry:S.ryN&&S.mons.length<=3?S.ryN.i:null;if(t==null||S.ryK===t||S.guards.length<2)return;
+ const P=ryPath(nx?S.wave+1:S.wave),I=S.guards.map(u=>({u,p:ryPow(u),r:gEff(u).range/ryR(u)})),V=L=>I.reduce((a,o)=>{const s=L.get(o.u),q=slotPos(s),r=o.r*(s===t?1+B.ray.range:1);return a+o.p*(s===t?1+B.ray.dmg:1)*P.filter(c=>Math.hypot(c[0]-q.x,c[1]-q.y)<r).length},0);
+ const base=new Map(I.map(o=>[o.u,o.u.slot])),oc=S.guards.find(u=>u.slot===t),R=I.map(o=>{const L=new Map(base);if(oc)L.set(oc,o.u.slot);L.set(o.u,t);return{u:o.u,v:V(L)*(o.u===oc?1:0.97)}}).sort((a,b)=>b.v-a.v),u=(window.RYF===2?R[R.length-1]:R[0]).u;if(u.slot===t)S.ryK=t;else rrMove(u,t)};

@@ -16,8 +16,8 @@ function frAng(){const F=S.fr;if(!F||!B.front)return Math.random()*6.283;const D
 // Ecart d'une dalle avec le front (degres)
 function frGap(i,F){return Math.min(...frDirs(F).map(a=>Math.abs(((ANG[i]-a)%360+540)%360-180)))}
 // Tourne l'equipe vers le front : courte portee devant, longue portee derriere, soutien (Fee) au fond. Renvoie le nombre de gardiens deplaces
-function frFace(){const F=S.fr;if(!F||S.guards.length<2)return 0;const n=B.stages[stage()].slots,sl=[];for(let i=0;i<n;i++)sl.push(i);sl.sort((i,j)=>frGap(i,F)-frGap(j,F)||i-j);
- const pr=u=>{const G=B.guardians[u.type];return G.support&&!G.zone?-1:1000-G.range},L=S.guards.slice().sort((u,v)=>pr(v)-pr(u)||frGap(u.slot,F)-frGap(v.slot,F));let mv=0;
+function frFace(){const F=S.fr;if(!F||S.guards.length<2)return 0;const n=B.stages[stage()].slots,sl=[],ho=ryHold();for(let i=0;i<n;i++)if(i!==ho)sl.push(i);sl.sort((i,j)=>frGap(i,F)-frGap(j,F)||i-j);
+ const pr=u=>{const G=B.guardians[u.type];return G.support&&!G.zone?-1:1000-G.range},L=S.guards.filter(u=>u.slot!==ho).sort((u,v)=>pr(v)-pr(u)||frGap(u.slot,F)-frGap(v.slot,F));let mv=0;
  L.forEach((u,k)=>{if(u.slot!==sl[k]){u.slot=sl[k];u.cd=Math.max(u.cd||0,B.rearr?B.rearr.settle:1.5);u.fire=0;mv++}});return mv}
 // Fleches au bord du terrain (dans le monde, sous le zoom) : rouges = front en cours, jaunes pointillees = front du bloc suivant
 function frArrow(a,c,T,solid){const r=a*Math.PI/180,ca=Math.cos(r),sa=Math.sin(r);for(let k=0;k<3;k++){const d=168-k*13-(solid?((T*14)%13):0),x=CX+ca*d,y=CY+15+sa*d*0.9,px=-sa,py=ca;g.globalAlpha=solid?0.95-k*0.2:0.7-k*0.15;g.beginPath();g.moveTo(x+px*11+ca*8,y+py*11+sa*8);g.lineTo(x,y);g.lineTo(x-px*11+ca*8,y-py*11+sa*8);g.strokeStyle='#2b1d2a';g.lineWidth=solid?6:4;g.stroke();g.strokeStyle=c;g.lineWidth=solid?3:2;g.stroke()}g.globalAlpha=1;g.lineWidth=1}

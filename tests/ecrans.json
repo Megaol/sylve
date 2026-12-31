@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 131,
+ "ecrans": 133,
  "erreursPage": [],
  "detail": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 10,
+   "textes": 12,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -437,6 +437,22 @@
    "erreur": null
   },
   {
+   "ecran": "rayon",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "rayon-annonce",
+   "textes": 8,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "fiche-yeti",
    "textes": 22,
    "hors": [],
@@ -558,7 +574,7 @@
   },
   {
    "ecran": "choix-gardien",
-   "textes": 21,
+   "textes": 20,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -806,7 +822,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
