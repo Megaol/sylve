@@ -1,6 +1,6 @@
 // Sylve - base : canvas et texte, etat (fresh), astuces, tutoriel, defis du jour/semaine, quetes, stats des gardiens, reliques. Suite dans js/*.js
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=360,H=640,CX=180,CY=300;
-let TSH=1,REPAIRED=0,NEWSV=203,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
+let TSH=1,REPAIRED=0,NEWSV=204,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,Math.max(1,Math.round(window.devicePixelRatio||1)));cv.width=W*RES;cv.height=H*RES;g.setTransform(RES,0,0,RES,0,0);try{document.fonts&&document.fonts.load('12px Pix')}catch(e){}
 {const FT=g.fillText.bind(g),MT=g.measureText.bind(g),LUM={},FC={},cf=()=>{const z=TSZ[OPT.tsz|0]||1;if(!OPT.font&&z===1)return;const f=g.font;if(f.indexOf('Pix')<0)return;const key=f+'|'+(OPT.font|0)+'|'+z;let r=FC[key];if(!r){const k=/([\d.]+)px/.exec(f),px=(k?+k[1]:12)*z;r=FC[key]=OPT.font?'600 '+Math.round(px*FONTK)+'px -apple-system,system-ui,"Segoe UI",Arial,sans-serif':px.toFixed(1)+'px Pix,monospace'}g.font=r};g.measureText=function(t){const f=g.font;cf();const v=MT(t);g.font=f;return v};g.fillText=function(t,x,y,m){const F0=g.font;cf();if(m==null)m=txM(x);const c=g.fillStyle;let L=LUM[c];if(L==null){L=0.6;if(typeof c==='string'&&c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);L=((v>>16&255)*0.3+(v>>8&255)*0.59+(v&255)*0.11)/255}LUM[c]=L}
  if(L>0.35&&TSH){g.fillStyle='rgba(24,14,28,.85)';m!=null?FT(t,x+1,y+1,m):FT(t,x+1,y+1);g.fillStyle=c}const v=m!=null?FT(t,x,y,m):FT(t,x,y);g.font=F0;return v}}
 // v1.78-1.86 : taille du canevas calculee en JS et recalculee au moindre changement. Appli d'ecran d'accueil iOS (navigator.standalone) : la page couvre tout l'ecran (viewport-fit=cover, barre d'etat transparente)
@@ -8,7 +8,7 @@ let TSH=1,REPAIRED=0,NEWSV=203,FONTK=1.05,TSZ=[1,1.1,0.92];const RES=Math.min(3,
 let FITK='';function vpSize(){let w=innerWidth,h=innerHeight;const b=document.body;if(b){w=Math.max(w,b.clientWidth||0);h=Math.max(h,b.clientHeight||0)}if(navigator.standalone===true&&screen.width&&screen.height){const land=w>h,sw=land?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),sh=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);w=sw;h=Math.max(h,sh)}return{w,h}}
 function cvFit(){const b=document.body;if(!b)return;const{w,h}=vpSize();if(!w||!h)return;const k=w+'x'+h;if(k===FITK)return;FITK=k;b.style.bottom='auto';b.style.right='auto';b.style.width=w+'px';b.style.height=h+'px';const s=Math.min(w/W,h/H);cv.style.width=Math.floor(W*s)+'px';cv.style.height=Math.floor(H*s)+'px';cv.style.maxWidth='none'}
 ['resize','orientationchange','pageshow','load'].forEach(e=>window.addEventListener(e,()=>{FITK='';cvFit();setTimeout(cvFit,120)}));if(window.visualViewport)visualViewport.addEventListener('resize',()=>{FITK='';cvFit()});cvFit();[60,300,1000,2500].forEach(t=>setTimeout(()=>{FITK='';cvFit()},t));
-const BUILD=203,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
+const BUILD=204,VERSION=(BUILD/100).toFixed(2);let OPT=(()=>{try{return Object.assign({nums:1,fx:1},JSON.parse(localStorage.getItem('sylveOpt')||'{}'))}catch(e){return{nums:1,fx:1}}})();
 let B,S,ERR=null,PART=[],DEAD=[],GUARDS=[],WHT={},PROJ=[],FX=[],NUM=[],HEALACC=0,SHAKE=0,FLASH=0,GJ=0,AMB=[],lastDraw=0;
 // Zoom de la carte (v1.56) : pincer, molette ou bouton Zoom ; centre sur l'arbre, 0.6 a 1.25, garde dans OPT.zoom
 const ZMIN=0.6,ZMAX=1.25;let ZM=Math.max(ZMIN,Math.min(ZMAX,+OPT.zoom||1));
@@ -44,6 +44,7 @@ let TIP=null,TIPL=0;const TIPS=[
  ['call',()=>typeof cwCan==='function'&&cwCan()&&cwLeft()>0&&cwLeft()<=3,"Vague presque finie ? Le bouton en bas a droite lance la suivante : +25 % de seve.",'next'],
  ['focus',()=>S.wave>=6&&S.mons.length>=6&&!FOC&&!S.bnP&&!S.cfP,"Touche un monstre : tes gardiens le visent en premier.",'range'],
  ['throw',()=>S.mons.some(m=>B.monsters[m.k].throw&&m.lt>0)&&!S.bnP&&!S.cfP,"Ce monstre tire de loin. Touche-le : tes gardiens le visent en premier.",'range'],
+ ['ray',()=>S.ryN!=null&&S.guards.length>2&&!S.bnP&&!S.cfP,"Un rayon va eclairer cette dalle : degats doubles. Glisse-y ton meilleur gardien.",'dmg'],
  ['etd',()=>!!ETD&&Math.hypot(ETD.x-CX,ETD.y-CY)<240&&!S.bnP&&!S.cfP,"Ce drapeau fait courir la horde. Touche son porteur : sans lui, elle recule.",'range'],
  ['crysO',()=>crTip('bossMarais'),"Ses oeufs donnent des crapauds sans fin. Touche-les : tes gardiens les cassent.",'range'],
  ['crysL',()=>crTip('bossNuit'),"Ses lanternes le rendent intouchable. Touche-les : tes gardiens les cassent.",'range'],
@@ -137,7 +138,7 @@ function lvMax(){const P=B.lvPost2;return P&&(S.best||0)>=P.from?P.max:(B.maxLv|
 function lvM(lv){const P=B.lvPost2,M=B.maxLv||25;return lv<=M||!P?1+0.5*(lv-1):1+0.5*(M-1)+P.per*(lv-M)}
 function guCost(u){return u.lv>=(B.maxLv||25)&&B.lvPost2?Math.floor(guCost0(u)*Math.pow(B.lvPost2.extra,u.lv-(B.maxLv||25)+1)):guCost0(u)}
 function guCost0(u){return u.lv<5?Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,u.lv-1)):Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,4)*4*Math.pow(B.lvGrowthPost||1.22,u.lv-5)*costM())}
-function gEff(u){const G=gEff0(u),r=(1+grV('range'))*(1+geV('range'))*wxV('range')*(1+slotV(u,'range'))*(1+relSum('range'))*bnR(u)-1,cap=S.var?cfV('rcap'):0;return r||(cap&&G.range>cap)?Object.assign({},G,{range:cap?Math.min(cap,G.range*(1+r)):G.range*(1+r)}):G}
+function gEff(u){const G=gEff0(u),r=(1+grV('range'))*(1+geV('range'))*wxV('range')*(1+slotV(u,'range'))*(1+relSum('range'))*bnR(u)*ryR(u)-1,cap=S.var?cfV('rcap'):0;return r||(cap&&G.range>cap)?Object.assign({},G,{range:cap?Math.min(cap,G.range*(1+r)):G.range*(1+r)}):G}
 function gEff0(u){const G=B.guardians[u.type],P=evoP(u);if(!P)return G;const m=k=>P[k]||1;return Object.assign({},G,{damage:G.damage*m('damage'),rate:G.rate*m('rate'),range:G.range*m('range'),aoe:G.aoe*m('aoe'),slow:(G.slow||0.5)*m('slow'),support:(G.support||0)*m('support'),heal:(P.heal||0)*lvM(u.lv),multi:Math.round((G.multi||0)*m('multi')),stun:Math.min(0.8,(G.stun||0)*m('stun')),poison:(G.poison||0)*m('poison'),pmax:(G.pmax||0)*m('pmax'),pdur:(G.pdur||0)*m('pdur'),steal:(G.steal||0)*m('steal')})}
 function evoCost(){return Math.floor(B.upgradeBase*Math.pow(B.upgradeGrowth,4)*B.evolution.costMul*(1-rtV('metamorph')))}
 function relSum(k,L){L=L||(S&&S.relics)||[];if(!B.relics)return 0;return B.relics.list.filter(x=>L.includes(x.id)).reduce((a,x)=>a+(x[k]||0),0)}

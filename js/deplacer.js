@@ -10,7 +10,7 @@ function rrRefund(u){return Math.floor(guSpent(u)*rrRate(u))}
 function rrSlotAt(x,y){const q=zw(x,y);for(let i=0;i<B.stages[stage()].slots;i++){const p=slotPos(i);if(Math.abs(q.x-p.x)<25&&Math.abs(q.y-p.y)<23)return i}return -1}
 function rrZone(x,y){return y>540&&y<594&&x>60&&x<300}
 function rrMove(u,j){const o=S.guards.find(q=>q.slot==j),i=u.slot,st=B.rearr.settle;u.slot=j;u.cd=Math.max(u.cd||0,st);u.fire=0;if(o){o.slot=i;o.cd=Math.max(o.cd||0,st);o.fire=0}
- S.stats.moves=(S.stats.moves||0)+1;[i,j].forEach(k=>{const p=slotPos(k);burst(p.x,p.y,'#f2d649',8)});const sp=synPick(j,u.type);if(sp.length){S.synShow={t:4,s:[j,...nbSlots(j)]};S.seenSyn=S.seenSyn||{};sp.forEach(r=>S.seenSyn[r.name]=1)}
+ ryMoved(i,j);S.stats.moves=(S.stats.moves||0)+1;[i,j].forEach(k=>{const p=slotPos(k);burst(p.x,p.y,'#f2d649',8)});const sp=synPick(j,u.type);if(sp.length){S.synShow={t:4,s:[j,...nbSlots(j)]};S.seenSyn=S.seenSyn||{};sp.forEach(r=>S.seenSyn[r.name]=1)}
  S.texts.push({x:slotPos(j).x,y:slotPos(j).y-24,t:1.4,s:o?'echange':'deplace'});sfx('place');save()}
 function rrDrop(x,y){const D=DRG;DRG=null;if(!D||!rrOk())return;const u=D.u;if(!S.guards.includes(u))return;if(rrZone(x,y)){S.rm={slot:u.slot};sfx('ui');return}const j=rrSlotAt(x,y);if(j>=0&&j!==u.slot)rrMove(u,j)}
 function rrRemove(){const R=S.rm;S.rm=null;if(!R)return;const u=S.guards.find(q=>q.slot==R.slot);if(!u)return;const v=rrRefund(u),p=slotPos(u.slot);S.guards=S.guards.filter(q=>q!==u);S.sap+=v;S.stats.removed=(S.stats.removed||0)+1;
