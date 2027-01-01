@@ -46,6 +46,12 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    spawn();R.push(S.ry===j&&S.ryN===null);S.wx=null;R.push(Math.abs(guDmg(u,gEff(u),1)/d1-1-B.ray.dmg)<0.01&&Math.abs(guDmg(o,gEff(o),1)-x)<0.01&&gEff(u).range>G.range*(1+B.ray.range)*0.7);
    S.fr={k:'assaut',a:(ANG[j]+180)%360};frFace();R.push(u.slot===j&&new Set(S.guards.map(q=>q.slot)).size===6);spawn();R.push(S.ry===null&&ryHold()===-1);S.chal='calme';R.push(!ryOn(22));S.chal=null;
    out.push(R.every(q=>q)?'ok':'rayon : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('rayon : '+e.message)}
+  // Fruit de lumiere : un cran par vague, duree selon les crans, degats de l'elan, chute sur un coup dur, Auto cueille mur, rien au doigt s'il n'y a pas de fruit
+  try{const R=[],X=B.fruit,M=X.sec.length;S=fresh(null);Object.assign(S,{title:false,tutDone:true,best:80,bnQ:0,cfW:999,wave:20,total:1e6});S.guards=[{slot:0,type:'archer',lv:3,cd:0}];S.slotFx={};S.tips={all:1,i_fruit:1};S.mons=[];S.timer=1e9;S.wx=null;
+   fuWave();R.push(S.fu.n===1);for(let i=0;i<5;i++)fuWave();R.push(S.fu.n===M);const u=S.guards[0],d=guDmg(u,gEff(u),1),r=fuRect();R.push(fuTap(r.x+17,r.y+17)&&S.fuT===X.sec[M-1]&&Math.abs(guDmg(u,gEff(u),1)/d-1-X.dmg)<0.01);R.push(!fuTap(r.x+17,r.y+17));
+   for(let i=0;i<X.sec[M-1]*20+5;i++){S.bnP=null;update(0.05)}R.push(!(S.fuT>0)&&Math.abs(guDmg(u,gEff(u),1)-d)<0.01);for(let i=0;i<3;i++)fuWave();R.push(S.fu.n>0);S.hp-=S.maxhp*(X.drop+0.02);fuTick(0.05);R.push(S.fu.n===0);
+   for(let i=0;i<5;i++)fuWave();S.auto=1;S.mons=[{k:'limace',x:CX,y:0,hp:9,max:9,slow:0,sm:1}];fuTick(0.05);R.push(S.fuT>0);S.chal='calme';fuWave();R.push(S.fu===null);S.chal=null;S.auto=0;
+   out.push(R.every(q=>q)?'ok':'fruit : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('fruit : '+e.message)}
   // vagues : 3 sortes de monstres au plus, et l'apercu dit vrai (hors changement de monde)
   try{S=fresh(null);S.title=false;S.tutDone=true;S.best=80;S.cfW=999;S.wave=60;let ok=1;for(let i=0;i<12;i++){const n=wvNext();S.mons=[];S.bnQ=0;spawn();const K=new Set(S.mons.filter(m=>!B.monsters[m.k].boss).map(m=>m.k));if(K.size>B.maxTypes||(i&&!n.nw&&[...K].some(k=>!n.l.includes(k))))ok=0;S.bi=null}out.push(ok?'ok':'apercu de vague faux')}catch(e){out.push('apercu : '+e.message)}
   // offrir un gardien, au doigt : PV rendus selon sa part, gardien perdu, aucune seve ; refuse pendant l'attente et pour le dernier gardien ; Retirer rend toujours la seve
@@ -60,6 +66,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    if(typeof drBot==='function')drBot();
    if(typeof cwBot==='function')cwBot();
    if(typeof ofBot==='function')ofBot();
+   if(typeof fuBot==='function')fuBot();
    if(S.cfP){const o=S.cfP.o,k=window.CFPOL==='rand'?o[Math.floor(Math.random()*o.length)]:window.CFPOL==='bot'?cfBot(o):window.CFPOL==='sentier'?o[0]:cfAvg(o);cfK[k]=(cfK[k]||0)+1;cfTake(k)}
    if(S.fr&&(window.BNPOL==='expert'||cfFront()))frFace();
    const st=stage(),n=B.stages[st].slots,plan=window.BNPOL==='expert';if(plan&&bnPivot())rmN++;

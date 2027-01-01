@@ -9,7 +9,7 @@ function spawn(){S.wave++;S.hw=0;S.best=Math.max(S.best||0,S.wave);hidRun();if(S
  {const M=B.migration;if(M&&S.wave>=M.from&&S.wave%10!==0&&Math.random()<M.chance*(1+hbV('mig'))){const dir=Math.random()<.5?1:-1,y0=120+Math.random()*360;S.mig=[];for(let i=0;i<M.n;i++)S.mig.push({x:dir>0?-20-i*34:W+20+i*34,y:y0+(Math.random()-.5)*60,v:dir*(M.speed+Math.random()*10),ph:Math.random()*6});S.stats.migs=(S.stats.migs||0)+1;toast('Des cerfs de lumiere passent : touche-les !');sfx('up')}}
  const X=B.special;if(X&&S.eliteW===S.wave-1&&S.wave>1){const es=Math.round((X.eliteSeeds+Math.floor(S.wave/50)+hbL('elite')+relSum('elite'))*(S.eliteM||1));S.seeds+=es;S.stats.elites=(S.stats.elites||0)+1;chDrop(B.loot.eliteP);S.texts.push({x:180,y:0,t:2,s:'Elite vaincue ! +'+es+' graines'});sfx('bossKill')}S.eliteW=0;
  const EL=X&&S.wave>=X.eliteFrom&&S.wave%B.bossEvery!=0&&Math.random()<X.eliteP*wxV('elite');if(EL){S.eliteW=S.wave;S.eliteM=cfV('eseeds')||1;S.texts.push({x:180,y:0,t:2.5,s:"VAGUE D'ELITE"});SHAKE=0.3}
- cfWave();ryTick();frTick();const n0=S.mons.length,n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt0=S.wave%B.bossEvery==0?Math.ceil(n/2):n,cnt=Math.ceil((EL?Math.ceil(cnt0*X.eliteCount):cnt0)*frMore());
+ cfWave();ryTick();fuWave();frTick();const n0=S.mons.length,n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt0=S.wave%B.bossEvery==0?Math.ceil(n/2):n,cnt=Math.ceil((EL?Math.ceil(cnt0*X.eliteCount):cnt0)*frMore());
  for(let i=0;i<cnt;i++){const a=frAng(),d=260+Math.random()*60,k=pickType(bi),t=B.monsters[k];
   const hp=hpW(S.wave)*t.hp*(bm.hpMul||1)*dmod('hpMul')*wxV('hp')*mnHp();
   const X=B.special,gd=X&&!t.boss&&S.wave>=X.goldFrom&&Math.random()<X.goldP*(1+hbV('or')+relSum('gold')+geV('gold'))*wxV('gold'),el=EL&&!t.boss,hp2=hp*(el?X.eliteHp:1);
@@ -34,10 +34,10 @@ function drawDead(dt){for(const d of DEAD){d.t+=dt;const T=d.b?0.9:0.45,a=d.t/T,
 // Renard (v1.29) : bonus de seve sur les monstres tues a portee d'un renard (le meilleur compte)
 function foxM(m){let b=0;for(const u of S.guards){const G=gEff(u);if(!G.steal)continue;const p=slotPos(u.slot);if(Math.hypot(m.x-p.x,m.y-p.y)<G.range){b=Math.max(b,G.steal*(1+0.25*(u.lv-1)))}}if(b>0&&OPT.fx&&Math.random()<0.5)spark(m.x,m.y,'#e08a3a',4,50,-20,2,0.5);return 1+b}
 // Degats d'un tir du gardien u (hors critique)
-function guDmg(u,G,aura){return G.damage*lvM(u.lv)*dmgM()*aura*synD(u)*(1+geV('dmg'))*(1+slotV(u,'dmg'))*bnD(u)*ryD(u)}
+function guDmg(u,G,aura){return G.damage*lvM(u.lv)*dmgM()*aura*synD(u)*(1+geV('dmg'))*(1+slotV(u,'dmg'))*bnD(u)*ryD(u)*fuD()}
 function update(dt){
  if(S.over||S.menu||S.title)return;
- crVeil();etTick(dt);GUARDS=S.mons.filter(m=>m.hp>0&&B.monsters[m.k].guard);
+ crVeil();etTick(dt);fuTick(dt);GUARDS=S.mons.filter(m=>m.hp>0&&B.monsters[m.k].guard);
  if(S.bi){S.bi.t+=dt;if(S.bi.t>=S.bi.T)S.bi=null;else return}
  drTick();if(S.qd){qdTick(dt);return}if(S.bnP||rgOffer()){bnTick(dt);return}if(S.cfP){cfTick(dt);return}if(S.bnQ>0&&B.boons&&S.tutDone){S.bnQ--;if(bnOpen())return}
  PART.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.gr!=null?p.gr:120)*dt;p.t-=dt});PART=PART.filter(p=>p.t>0);SHAKE=Math.max(0,SHAKE-dt);FLASH=Math.max(0,FLASH-dt*2);GJ=Math.max(0,GJ-dt*2);
