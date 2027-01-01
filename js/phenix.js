@@ -1,0 +1,12 @@
+// Sylve - Phenix a briser (v2.06, N34), suite de js/cristaux.js.
+// Phenix (champs crys.nest et revive) : abattu, il tombe en cendres avec une braise (un morceau au sens de cristaux.js) ; la braise brisee avant la fin du compte, il meurt ; sinon il renait et sa flambee blesse l'arbre (burst, part des PV max). Etat : m.nid (s restantes), m.cry = [braise]
+function nsStart(m){const X=B.monsters[m.k].crys;if(!X||!X.nest)return false;const h=m.max*X.hp;m.rev=1;m.hp=1;m.nid=X.nest;m.stun=m.slow=m.pt=m.vt=0;m.cry=[{cr:1,hp:h,max:h,a:0,x:m.x,y:m.y}];if(FOC===m)FOC=null;burst(m.x,m.y,'#8a8a98',20);burst(m.x,m.y,'#e08a3a',16);sfx('bossKill');return true}
+// Appele par crTick : vrai tant que le boss est en cendres
+function nsTick(m,dt){if(!(m.nid>0))return false;m.nid-=dt;m.stun=0.3;if(!crOn(m).length){m.nid=0;m.hp=-1;return true}
+ if(m.nid<=0){if(FOC&&FOC.cr&&m.cry.includes(FOC))FOC=null;m.nid=0;m.cry=null;m.stun=0;m.hp=m.max*B.monsters[m.k].revive;burst(m.x,m.y,'#f2d649',24);FX.push({k:'ring',x:m.x,y:m.y,r:10,R:90,c:'#e08a3a',t:0,T:0.5});S.texts.push({x:m.x,y:m.y-20,t:1.5,s:'RENAIT !'});sfx('revive');geHit(m,B.monsters[m.k].crys.burst)}return true}
+// Coup direct sur l'arbre, d'ou que vienne le boss (part des PV max ; l'armure des objets compte)
+function geHit(m,f){if(!(f>0))return;const d=S.maxhp*f*(1-Math.min(0.6,geV('guard')));S.hp-=d;const n=num(CX,CY-50,d,'#ff8a7a',true);if(n)n.pre='-';FX.push({k:'ring',x:CX,y:CY-10,r:60,R:10,c:B.monsters[m.k].color,t:0,T:0.4});burst(CX,CY-20,B.monsters[m.k].color,18);SHAKE=Math.max(SHAKE,0.4);FLASH=0.5;if(GJ<0.2)GJ=1;sfx('hurt')}
+function drawGe(T){S.mons.forEach(m=>{if(m.hp<=0)return;
+ if(m.nid>0){const f=m.nid/B.monsters[m.k].crys.nest,x=Math.round(m.x),y=Math.round(m.y);g.strokeStyle='#2b1d2a';g.lineWidth=5;g.beginPath();g.arc(x,y,21,-1.571,-1.571+6.283*f);g.stroke();g.strokeStyle='#e08a3a';g.lineWidth=3;g.beginPath();g.arc(x,y,21,-1.571,-1.571+6.283*f);g.stroke();g.lineWidth=1}})}
+// Phenix en cendres : le tas a la place du boss
+function drawNest(m,T){const x=Math.round(m.x),y=Math.round(m.y);shadow(g,m.x,m.y+10,15,4);g.fillStyle='#2b1d2a';g.fillRect(x-16,y+4,32,8);g.fillRect(x-12,y,24,6);g.fillStyle='#5a5a68';g.fillRect(x-14,y+5,28,5);g.fillRect(x-10,y+1,20,5);g.fillStyle='#8a8a98';g.fillRect(x-10,y+5,9,2);g.fillRect(x+3,y+3,6,2);g.fillStyle=Math.sin(T*9)>0?'#e08a3a':'#e04040';g.fillRect(x-7,y+7,3,2);g.fillRect(x+5,y+8,3,2)}

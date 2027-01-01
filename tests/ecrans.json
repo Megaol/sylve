@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 135,
+ "ecrans": 137,
  "erreursPage": [],
  "detail": [
   {
@@ -421,6 +421,24 @@
    "erreur": null
   },
   {
+   "ecran": "phenix-cendres",
+   "textes": 14,
+   "hors": [],
+   "chevauche": [
+    "PHASE 2 : souffle des braises vivantes / CIBLE : tes gardiens le visent en premie"
+   ],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fiche-phenix",
+   "textes": 22,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "etendard",
    "textes": 14,
    "hors": [],
@@ -590,7 +608,7 @@
   },
   {
    "ecran": "choix-gardien",
-   "textes": 20,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -838,7 +856,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 21,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
