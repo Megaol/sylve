@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 133,
+ "ecrans": 135,
  "erreursPage": [],
  "detail": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "ecran": "appel-vague",
-   "textes": 12,
+   "textes": 10,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -445,6 +445,22 @@
    "erreur": null
   },
   {
+   "ecran": "fruit-mur",
+   "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "fruit-elan",
+   "textes": 9,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
    "ecran": "rayon-annonce",
    "textes": 8,
    "hors": [],
@@ -822,7 +838,7 @@
   },
   {
    "ecran": "menace-pose",
-   "textes": 22,
+   "textes": 21,
    "hors": [],
    "chevauche": [],
    "resserre": [],

@@ -2,6 +2,7 @@
 // Icones : dessins de 10 x 10 au plus (palette PXPAL de pixel.js, contour ajoute tout seul), ou alias [cle, couleurs remplacees]. icn(cle, centre x, centre y, zoom).
 // Infobulles : hot(x,y,w,h,f,act) a chaque dessin ; f() rend {k,c,t,s} (icone, couleur, titre, texte). act=0 : toucher ouvre l'infobulle ; act=1 : toucher agit, rester appuye ouvre l'infobulle.
 const ICN={
+ fruit:'....gg..../...g.EE.../..yyyEE.../.yOOyyyY../yOOyyyyyY./yOyyyyyyY./yyyyyyyYa./.yyyyyYa../..YYYaa...',
  dmg:'........Ox/.......OxZ/......OxZ./.....OxZ../.y..OxZ.../.YyOxZ..../..YyZ...../..BYy...../.B..Y...../B.........',
  rate:'....ZZ..../....xx..../..xwwwwx../.xwwwkwwx./.xwwwkwwx./.xwwwkkwx./.xwwwwwwx./..xwwwwx../...xxxx...',
  range:'...wwww.../..wwnnww../.wwnkknww./wwwnkOnwww/.wwnnnnww./..wwnnww../...wwww...',

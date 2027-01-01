@@ -82,3 +82,8 @@ window.ryPath=function(w){const F=frBk(w)===frBk(S.wave)?S.fr:S.frN,P=[],D=F?frD
 window.ryBot=function(){if(typeof ryHold!=='function'||!B.ray||window.RYF===0)return;const nx=S.ry==null,t=!nx?S.ry:S.ryN&&S.mons.length<=3?S.ryN.i:null;if(t==null||S.ryK===t||S.guards.length<2)return;
  const P=ryPath(nx?S.wave+1:S.wave),I=S.guards.map(u=>({u,p:ryPow(u),r:gEff(u).range/ryR(u)})),V=L=>I.reduce((a,o)=>{const s=L.get(o.u),q=slotPos(s),r=o.r*(s===t?1+B.ray.range:1);return a+o.p*(s===t?1+B.ray.dmg:1)*P.filter(c=>Math.hypot(c[0]-q.x,c[1]-q.y)<r).length},0);
  const base=new Map(I.map(o=>[o.u,o.u.slot])),oc=S.guards.find(u=>u.slot===t),R=I.map(o=>{const L=new Map(base);if(oc)L.set(oc,o.u.slot);L.set(o.u,t);return{u:o.u,v:V(L)*(o.u===oc?1:0.97)}}).sort((a,b)=>b.v-a.v),u=(window.RYF===2?R[R.length-1]:R[0]).u;if(u.slot===t)S.ryK=t;else rrMove(u,t)};
+
+// v2.05 fruit de lumiere : le robot coherent cueille le fruit mur quand la horde est pres de l'arbre (force restante des monstres a moins de 150 pas), ou un peu avant s'il risque de tomber.
+// window.FUF force la conduite : 0 ne cueille jamais, 1 cueille des qu'un fruit pousse, 2 cueille des qu'il est mur
+window.fuBot=function(){if(typeof fuCan!=='function'||!fuCan()||window.FUF===0)return;const n=S.fu.n,M=B.fruit.sec.length;if(window.FUF===1){fuPick();return}if(window.FUF===2){if(n===M)fuPick();return}
+ const near=S.mons.filter(m=>m.hp>0&&Math.hypot(m.x-CX,m.y-CY)<(window.FUR||150)),tot=S.mons.filter(m=>m.hp>0).length,bo=near.some(m=>B.monsters[m.k].boss||m.mb||m.el);if(n===M&&(near.length>=(window.FUN||6)||bo))fuPick();else if(n>=2&&S.fu.l>=S.maxhp*B.fruit.drop*0.5&&near.length>=3)fuPick()};
