@@ -9,12 +9,12 @@ function spawn(){S.wave++;S.hw=0;S.best=Math.max(S.best||0,S.wave);hidRun();if(S
  {const M=B.migration;if(M&&S.wave>=M.from&&S.wave%10!==0&&Math.random()<M.chance*(1+hbV('mig'))){const dir=Math.random()<.5?1:-1,y0=120+Math.random()*360;S.mig=[];for(let i=0;i<M.n;i++)S.mig.push({x:dir>0?-20-i*34:W+20+i*34,y:y0+(Math.random()-.5)*60,v:dir*(M.speed+Math.random()*10),ph:Math.random()*6});S.stats.migs=(S.stats.migs||0)+1;toast('Des cerfs de lumiere passent : touche-les !');sfx('up')}}
  const X=B.special;if(X&&S.eliteW===S.wave-1&&S.wave>1){const es=Math.round((X.eliteSeeds+Math.floor(S.wave/50)+hbL('elite')+relSum('elite'))*(S.eliteM||1));S.seeds+=es;S.stats.elites=(S.stats.elites||0)+1;chDrop(B.loot.eliteP);S.texts.push({x:180,y:0,t:2,s:'Elite vaincue ! +'+es+' graines'});sfx('bossKill')}S.eliteW=0;
  const EL=X&&S.wave>=X.eliteFrom&&S.wave%B.bossEvery!=0&&Math.random()<X.eliteP*wxV('elite');if(EL){S.eliteW=S.wave;S.eliteM=cfV('eseeds')||1;S.texts.push({x:180,y:0,t:2.5,s:"VAGUE D'ELITE"});SHAKE=0.3}
- cfWave();ryTick();fuWave();frTick();const n0=S.mons.length,n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt0=S.wave%B.bossEvery==0?Math.ceil(n/2):n,cnt=Math.ceil((EL?Math.ceil(cnt0*X.eliteCount):cnt0)*frMore());
+ cfWave();ryTick();fuWave();frTick();sgTick();const n0=S.mons.length,n=Math.min(B.maxPerWave,B.perWave+S.wave),cnt0=S.wave%B.bossEvery==0?Math.ceil(n/2):n,cnt=Math.ceil((EL?Math.ceil(cnt0*X.eliteCount):cnt0)*frMore()*sgMore());
  for(let i=0;i<cnt;i++){const a=frAng(),d=260+Math.random()*60,k=pickType(bi),t=B.monsters[k];
   const hp=hpW(S.wave)*t.hp*(bm.hpMul||1)*dmod('hpMul')*wxV('hp')*mnHp();
   const X=B.special,gd=X&&!t.boss&&S.wave>=X.goldFrom&&Math.random()<X.goldP*(1+hbV('or')+relSum('gold')+geV('gold'))*wxV('gold'),el=EL&&!t.boss,hp2=hp*(el?X.eliteHp:1);
   {const o={k,x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d*0.9,hp:hp2,max:hp2,slow:0,sm:(bm.speedMul||1)*dmod('speedMul')*(gd?X.goldSpeed:1),gold:gd?1:0,el:el?1:0};S.mons.push(o);if(t.pack)for(let j=0;j<t.pack;j++)S.mons.push(Object.assign({},o,{x:o.x+(j?13:-13),y:o.y+9,gold:0}))}}
- etSet(n0);
+ sgSet(n0);etSet(n0);
  {const MB=B.miniboss;if(MB&&S.wave>=MB.from&&S.wave%MB.every==0&&S.wave%B.bossEvery!=0){const k=pickType(bi,1),t=B.monsters[k],hp=hpW(S.wave)*t.hp*(bm.hpMul||1)*MB.hp,a=frAng(),nm='Mini-boss ('+monNm(k)+')';S.mons.push({k,x:CX+Math.cos(a)*290,y:CY+Math.sin(a)*260,hp,max:hp,slow:0,sm:(bm.speedMul||1)*0.85,mb:1,mbn:nm});sfx('wave')}}
  if(S.wave%B.bossEvery==0){const bk=(B.monsters[bm.boss]&&bm.boss)||'boss',t=B.monsters[bk],hp=hpW(S.wave,1)*t.hp*(bm.hpMul||1);{const ba=S.fr?frDirs(S.fr)[0]*Math.PI/180:-Math.PI/2;S.mons.push(crInit(drBoss({k:bk,x:CX+Math.cos(ba)*330,y:CY+Math.sin(ba)*330,hp,max:hp,slow:0,sm:bm.speedMul||1})))}sfx(bk);{const R=S.run||(S._bs=S._bs||{});R.bs=R.bs||{};S.bi={k:bk,t:0,T:R.bs[bk]?1.3:2.6};R.bs[bk]=1}}}
 // Entree de boss : bandes noires, portrait geant, nom ; toucher pour passer

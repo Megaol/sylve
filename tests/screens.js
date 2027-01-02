@@ -66,6 +66,8 @@ const SC=[
  ['deroute','S.wave=26;S.bn={};S.mons=[[-60,-95,"loup"],[20,-85,"crapaud"],[-95,40,"loup"],[85,60,"crapaud"]].map(([x,y,k])=>({k,x:CX+x,y:CY+y,hp:50,max:50,slow:0,sm:1}));S.etR=2'],
  ['rayon','S.wave=22;S.bn={};S.ry=2;S.ryN=null;S.mons=[[70,-120,"limace"],[-60,-95,"loup"]].map(([x,y,k])=>({k,x:CX+x,y:CY+y,hp:50,max:50,slow:0,sm:1}));S.guards=["archer","ronce","chouette"].map((type,slot)=>({slot,type,lv:4,cd:0}));INFO={h:{u:S.guards[2]}}'],
  ['fruit-mur','S.wave=24;S.bn={};S.ry=null;S.ryN=null;S.fuT=0;S.fu={n:3,w:0,l:0,h:S.hp};S.mons=[];draw();bulOpen(HOT.find(q=>q.f===fuBul))'],
+ ['deferlante-annonce','S.wave=23;S.bn={};S.ry=null;S.ryN=null;S.fuT=0;S.fr=S.frN=null;S.sg=null;S.sgN={w:24,a:120};S.mons=[]'],
+ ['deferlante','S.wave=24;S.bn={};S.ry=null;S.ryN=null;S.sgN=null;S.fr=S.frN=null;S.sg=120;S.mons=[];for(let i=0;i<14;i++)S.mons.push({k:["limace","loup","crapaud"][i%3],x:CX,y:CY,hp:50,max:50,slow:0,sm:1});sgSet(0);S.mons.forEach(m=>{m.x+=(CX-m.x)*0.55;m.y+=(CY-m.y)*0.55})'],
  ['fruit-elan','S.wave=24;S.bn={};S.ry=null;S.ryN=null;S.fu={n:0,w:0,l:0,h:S.hp};S.fuT=6;S.fuM=9;S.mons=[[70,-120,"limace"],[-60,-95,"loup"]].map(([x,y,k])=>({k,x:CX+x,y:CY+y,hp:50,max:50,slow:0,sm:1}))'],
  ['rayon-annonce','S.wave=24;S.bn={};S.ry=null;S.ryN={w:25,i:4};S.mons=[]'],
  ['fiche-yeti','S.menu=true;Object.keys(B.monsters).forEach(k=>S.seen[k]=3);S.view="mon";S.mSel="bossHiver"'],

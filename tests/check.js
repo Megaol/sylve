@@ -52,6 +52,12 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    for(let i=0;i<X.sec[M-1]*20+5;i++){S.bnP=null;update(0.05)}R.push(!(S.fuT>0)&&Math.abs(guDmg(u,gEff(u),1)-d)<0.01);for(let i=0;i<3;i++)fuWave();R.push(S.fu.n>0);S.hp-=S.maxhp*(X.drop+0.02);fuTick(0.05);R.push(S.fu.n===0);
    for(let i=0;i<5;i++)fuWave();S.auto=1;S.mons=[{k:'limace',x:CX,y:0,hp:9,max:9,slow:0,sm:1}];fuTick(0.05);R.push(S.fuT>0);S.chal='calme';fuWave();R.push(S.fu===null);S.chal=null;S.auto=0;
    out.push(R.every(q=>q)?'ok':'fruit : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('fruit : '+e.message)}
+  // Deferlante : annoncee une vague avant, tenue ; toute la vague part du cote annonce, au meme pas ; jamais sur un boss ; l'equipe se tourne sans changer de gardiens ; Auto ne tourne pas
+  try{const R=[],X=B.surge;S=fresh(null);Object.assign(S,{title:false,tutDone:true,best:80,bnQ:0,cfW:999,wave:22,bnW:22,total:1e6,hp:1e6,maxhp:1e6});S.tips={all:1};S.guards=['ronce','chouette','archer','fee'].map((t,i)=>({slot:i,type:t,lv:3,cd:0}));S.slotFx={};
+   spawn();R.push(S.sg==null&&!!S.sgN&&S.sgN.w===24&&sgDir()===S.sgN.a);const a=S.sgN.a;frFace({k:'assaut',a});R.push(S.guards.length===4&&new Set(S.guards.map(u=>u.slot)).size===4&&frGap(S.guards.find(u=>u.type==='ronce').slot,{k:'assaut',a})<=30);const pl=S.guards.map(u=>u.slot).join();
+   S.mons=[];S.auto=1;spawn();S.auto=0;R.push(S.sg===a&&S.sgN===null&&(!S.fr||S.guards.length===4));const L=S.mons.filter(m=>m.sg);R.push(L.length>4&&L.every(m=>{const g0=Math.atan2((m.y-CY)/0.9,m.x-CX)*180/Math.PI;return Math.abs(((g0-a)%360+540)%360-180)<=X.spread+4}));const V=L.map(m=>B.monsters[m.k].speed*m.sm);R.push(Math.max(...V)-Math.min(...V)<0.01);
+   S.guards=[];let n=0;while(S.mons.length&&n++<4000)update(0.05);R.push(!S.mons.length);spawn();R.push(S.sg==null);R.push(!sgOn(30)&&!sgOn(X.from-1)&&!sgOn(4));S.chal='calme';R.push(!sgOn(24));S.chal=null;
+   out.push(R.every(q=>q)?'ok':'deferlante : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('deferlante : '+e.message)}
   // Phenix en cendres : braise eteinte = mort et seve une fois ; laissee = renait une fois et blesse l'arbre ; les gardiens ne la visent pas seuls
   try{const go=()=>{S=fresh(null);Object.assign(S,{title:false,tutDone:true,best:80,bnQ:0,cfW:999,wave:80,bnW:80,timer:1e9,hp:1e6,maxhp:1e6});FOC=null;const m=crInit({k:'bossCendres',x:CX,y:CY-100,hp:1e4,max:1e4,slow:0,sm:0.001});S.mons=[m];S.guards=[{slot:4,type:'archer',lv:5,cd:0},{slot:2,type:'abeille',lv:5,cd:0}];return m},R=[],X=B.monsters.bossCendres,run=s=>{for(let i=0;i<s*20;i++)update(0.05)};
    let m=go();R.push(!m.cry);m.hp=0;run(1);let c=m.cry&&m.cry[0];R.push(m.nid>0&&S.mons.includes(m)&&c.hp===c.max);hurt(m,1e9,null,false);R.push(m.hp===1&&fieldHit(c.x,c.y).m===c);FOC=c;const b=S.stats.bosses||0;run(1);R.push(c.hp<c.max);crBreak(c);run(0.2);R.push(!S.mons.includes(m)&&S.stats.bosses===b+1);
@@ -73,7 +79,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    if(typeof ofBot==='function')ofBot();
    if(typeof fuBot==='function')fuBot();
    if(S.cfP){const o=S.cfP.o,k=window.CFPOL==='rand'?o[Math.floor(Math.random()*o.length)]:window.CFPOL==='bot'?cfBot(o):window.CFPOL==='sentier'?o[0]:cfAvg(o);cfK[k]=(cfK[k]||0)+1;cfTake(k)}
-   if(S.fr&&(window.BNPOL==='expert'||cfFront()))frFace();
+   if(!(typeof sgBot==='function'&&sgBot())&&S.fr&&(window.BNPOL==='expert'||cfFront()))frFace();
    const st=stage(),n=B.stages[st].slots,plan=window.BNPOL==='expert';if(plan&&bnPivot())rmN++;
    if(S.mn&&S.mn!==mnL)mnK[S.mn]=(mnK[S.mn]||0)+1;mnL=S.mn;if(mnPivot(plan))mnN++;
    if(B.rearr&&S.guards.length>1&&!S.mons.length&&Math.random()<0.02){const u=S.guards[Math.floor(Math.random()*S.guards.length)],j=Math.floor(Math.random()*n);if(j!==u.slot){rrMove(u,j);mvN++}}

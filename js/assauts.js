@@ -16,7 +16,7 @@ function frAng(){const F=S.fr;if(!F||!B.front)return Math.random()*6.283;const D
 // Ecart d'une dalle avec le front (degres)
 function frGap(i,F){return Math.min(...frDirs(F).map(a=>Math.abs(((ANG[i]-a)%360+540)%360-180)))}
 // Tourne l'equipe vers le front : courte portee devant, longue portee derriere, soutien (Fee) au fond. Renvoie le nombre de gardiens deplaces
-function frFace(){const F=S.fr;if(!F||S.guards.length<2)return 0;const n=B.stages[stage()].slots,sl=[],ho=ryHold();for(let i=0;i<n;i++)if(i!==ho)sl.push(i);sl.sort((i,j)=>frGap(i,F)-frGap(j,F)||i-j);
+function frFace(F=S.fr){if(!F||S.guards.length<2)return 0;const n=B.stages[stage()].slots,sl=[],ho=ryHold();for(let i=0;i<n;i++)if(i!==ho)sl.push(i);sl.sort((i,j)=>frGap(i,F)-frGap(j,F)||i-j);
  const pr=u=>{const G=B.guardians[u.type];return G.support&&!G.zone?-1:1000-G.range},L=S.guards.filter(u=>u.slot!==ho).sort((u,v)=>pr(v)-pr(u)||frGap(u.slot,F)-frGap(v.slot,F));let mv=0;
  L.forEach((u,k)=>{if(u.slot!==sl[k]){u.slot=sl[k];u.cd=Math.max(u.cd||0,B.rearr?B.rearr.settle:1.5);u.fire=0;mv++}});return mv}
 // Fleches au bord du terrain (dans le monde, sous le zoom) : rouges = front en cours, jaunes pointillees = front du bloc suivant
