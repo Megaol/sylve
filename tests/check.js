@@ -52,6 +52,13 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    for(let i=0;i<X.sec[M-1]*20+5;i++){S.bnP=null;update(0.05)}R.push(!(S.fuT>0)&&Math.abs(guDmg(u,gEff(u),1)-d)<0.01);for(let i=0;i<3;i++)fuWave();R.push(S.fu.n>0);S.hp-=S.maxhp*(X.drop+0.02);fuTick(0.05);R.push(S.fu.n===0);
    for(let i=0;i<5;i++)fuWave();S.auto=1;S.mons=[{k:'limace',x:CX,y:0,hp:9,max:9,slow:0,sm:1}];fuTick(0.05);R.push(S.fuT>0);S.chal='calme';fuWave();R.push(S.fu===null);S.chal=null;S.auto=0;
    out.push(R.every(q=>q)?'ok':'fruit : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('fruit : '+e.message)}
+  // Parade : un monstre rebondit sans blesser l'arbre et rend de la reserve une seule fois ; racines baissees il blesse ; reserve vide = racines baissees ; un tir est arrete ; Auto ne pare pas
+  try{const R=[],X=B.parry,go=()=>{S=fresh(null);Object.assign(S,{title:false,tutDone:true,best:80,bnQ:0,cfW:999,wave:34,bnW:34,timer:1e9,hp:1000,maxhp:1000});S.guards=[];S.tips={all:1};S.wx=null;PDH=PDU=false;const m={k:'limace',x:CX+30,y:CY,hp:50,max:50,slow:0,sm:1};S.mons=[m];return m},run=s=>{for(let i=0;i<s*20;i++)update(0.05)};
+   let m=go();R.push(pdLeft()===X.max);PDH=true;run(0.6);R.push(S.hp===1000&&S.mons.includes(m)&&Math.hypot(m.x-CX,m.y-CY)>60&&m.pk===1);const r=S.pd;m.kb=0;m.stun=0;m.x=CX+20;m.y=CY;run(0.2);R.push(m.kb>0&&S.pd<r);
+   S.mons=[];PDH=true;S.pd=0.3;PDU=true;run(0.5);R.push(!PDU&&!PDH&&S.pd<X.min);PDH=true;run(0.1);R.push(!PDU);PDH=false;run(X.max/X.fill+1);R.push(S.pd===X.max);
+   go();run(2);R.push(S.hp<1000&&!S.mons.length);S.hp=1000;{const q=go();PDH=true;q.pk=X.times;run(0.6);R.push(S.hp<1000&&!S.mons.length);S.hp=1000;PDH=false;run(20)}PDH=true;run(0.1);lcHit(B.monsters.lanceur.throw,0);geHit({k:'bossCendres'},0.2);R.push(S.hp===1000);PDH=false;run(0.1);lcHit(B.monsters.lanceur.throw,0);R.push(S.hp<1000);
+   go();S.auto=1;run(2);R.push(!PDU&&S.hp<1000);S.auto=0;S.wave=X.from-1;R.push(!pdOk());S.chal='calme';S.wave=30;R.push(!pdOk());S.chal=null;
+   out.push(R.every(q=>q)?'ok':'parade : '+R.map(q=>q?1:0).join(''))}catch(e){out.push('parade : '+e.message)}PDH=PDU=false;
   // Deferlante : annoncee une vague avant, tenue ; toute la vague part du cote annonce, au meme pas ; jamais sur un boss ; l'equipe se tourne sans changer de gardiens ; Auto ne tourne pas
   try{const R=[],X=B.surge;S=fresh(null);Object.assign(S,{title:false,tutDone:true,best:80,bnQ:0,cfW:999,wave:22,bnW:22,total:1e6,hp:1e6,maxhp:1e6});S.tips={all:1};S.guards=['ronce','chouette','archer','fee'].map((t,i)=>({slot:i,type:t,lv:3,cd:0}));S.slotFx={};
    spawn();R.push(S.sg==null&&!!S.sgN&&S.sgN.w===24&&sgDir()===S.sgN.a);const a=S.sgN.a;frFace({k:'assaut',a});R.push(S.guards.length===4&&new Set(S.guards.map(u=>u.slot)).size===4&&frGap(S.guards.find(u=>u.type==='ronce').slot,{k:'assaut',a})<=30);const pl=S.guards.map(u=>u.slot).join();
@@ -78,6 +85,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
    if(typeof cwBot==='function')cwBot();
    if(typeof ofBot==='function')ofBot();
    if(typeof fuBot==='function')fuBot();
+   if(typeof pdBot==='function')pdBot();
    if(S.cfP){const o=S.cfP.o,k=window.CFPOL==='rand'?o[Math.floor(Math.random()*o.length)]:window.CFPOL==='bot'?cfBot(o):window.CFPOL==='sentier'?o[0]:cfAvg(o);cfK[k]=(cfK[k]||0)+1;cfTake(k)}
    if(!(typeof sgBot==='function'&&sgBot())&&S.fr&&(window.BNPOL==='expert'||cfFront()))frFace();
    const st=stage(),n=B.stages[st].slots,plan=window.BNPOL==='expert';if(plan&&bnPivot())rmN++;

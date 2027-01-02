@@ -1,6 +1,6 @@
 {
  "resultat": "OK",
- "ecrans": 139,
+ "ecrans": 140,
  "erreursPage": [],
  "detail": [
   {
@@ -456,7 +456,7 @@
   },
   {
    "ecran": "rayon",
-   "textes": 23,
+   "textes": 22,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -465,6 +465,14 @@
   {
    "ecran": "fruit-mur",
    "textes": 12,
+   "hors": [],
+   "chevauche": [],
+   "resserre": [],
+   "erreur": null
+  },
+  {
+   "ecran": "parade",
+   "textes": 9,
    "hors": [],
    "chevauche": [],
    "resserre": [],
@@ -1046,7 +1054,7 @@
   },
   {
    "ecran": "nouveautes",
-   "textes": 23,
+   "textes": 27,
    "hors": [],
    "chevauche": [],
    "resserre": [],
