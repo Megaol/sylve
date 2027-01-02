@@ -87,3 +87,6 @@ window.ryBot=function(){if(typeof ryHold!=='function'||!B.ray||window.RYF===0)re
 // window.FUF force la conduite : 0 ne cueille jamais, 1 cueille des qu'un fruit pousse, 2 cueille des qu'il est mur
 window.fuBot=function(){if(typeof fuCan!=='function'||!fuCan()||window.FUF===0)return;const n=S.fu.n,M=B.fruit.sec.length;if(window.FUF===1){fuPick();return}if(window.FUF===2){if(n===M)fuPick();return}
  const near=S.mons.filter(m=>m.hp>0&&Math.hypot(m.x-CX,m.y-CY)<(window.FUR||150)),tot=S.mons.filter(m=>m.hp>0).length,bo=near.some(m=>B.monsters[m.k].boss||m.mb||m.el);if(n===M&&(near.length>=(window.FUN||6)||bo))fuPick();else if(n>=2&&S.fu.l>=S.maxhp*B.fruit.drop*0.5&&near.length>=3)fuPick()};
+
+// v2.07 deferlante : le robot coherent tourne l'equipe vers elle des la fin de la vague d'avant. Renvoie vrai si l'equipe est a tourner vers elle. window.SGF=0 = ne fait rien
+window.sgBot=function(){if(typeof sgDir!=='function'||window.SGF===0)return false;const on=S.sg!=null&&S.mons.some(m=>m.sg&&m.hp>0);if(!on&&!(S.sgN&&S.mons.length<=3))return false;frFace({k:'assaut',a:on?S.sg:S.sgN.a});return true};

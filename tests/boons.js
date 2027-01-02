@@ -27,7 +27,7 @@ const PROFILS={reference:{best:50,up:6,rings:2},avance:{best:80,up:12,rings:6},t
     if(pol==='coherent'){bnPivot();mnPivot(true);prBot();focBot();drBot();cwBot();ofBot()}else if(pol==='explore')mnPivot(true);
     // offrir un gardien : aussi pour les equipes au hasard et forcee, car ces PV passent hors du plafond de soins (controle d'emballement)
     if(pol==='explore'||pol==='force')ofBot();
-    if(S.fr)frFace();if(pol==='coherent'){ryBot();fuBot()}
+    if(!(pol==="coherent"&&sgBot())&&S.fr)frFace();if(pol==='coherent'){ryBot();fuBot()}
     // pose : types varies, ou plan de la famille suivie pour le robot coherent
     const n=B.stages[stage()].slots;
     for(let i=0;i<n;i++){if(S.guards.find(g=>g.slot==i))continue;const kk=pol==='force'?(S.sap>=B.guardians[F.equipe[i%F.equipe.length]].cost?F.equipe[i%F.equipe.length]:null):pol==='explore'?exPose(i):bnPose(pol==='coherent');if(!kk)break;S.sap-=B.guardians[kk].cost;S.guards.push({slot:i,type:kk,lv:1,cd:0})}
