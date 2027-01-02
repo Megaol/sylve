@@ -5,7 +5,7 @@ function nsStart(m){const X=B.monsters[m.k].crys;if(!X||!X.nest)return false;con
 function nsTick(m,dt){if(!(m.nid>0))return false;m.nid-=dt;m.stun=0.3;if(!crOn(m).length){m.nid=0;m.hp=-1;return true}
  if(m.nid<=0){if(FOC&&FOC.cr&&m.cry.includes(FOC))FOC=null;m.nid=0;m.cry=null;m.stun=0;m.hp=m.max*B.monsters[m.k].revive;burst(m.x,m.y,'#f2d649',24);FX.push({k:'ring',x:m.x,y:m.y,r:10,R:90,c:'#e08a3a',t:0,T:0.5});S.texts.push({x:m.x,y:m.y-20,t:1.5,s:'RENAIT !'});sfx('revive');geHit(m,B.monsters[m.k].crys.burst)}return true}
 // Coup direct sur l'arbre, d'ou que vienne le boss (part des PV max ; l'armure des objets compte)
-function geHit(m,f){if(!(f>0))return;const d=S.maxhp*f*(1-Math.min(0.6,geV('guard')));S.hp-=d;const n=num(CX,CY-50,d,'#ff8a7a',true);if(n)n.pre='-';FX.push({k:'ring',x:CX,y:CY-10,r:60,R:10,c:B.monsters[m.k].color,t:0,T:0.4});burst(CX,CY-20,B.monsters[m.k].color,18);SHAKE=Math.max(SHAKE,0.4);FLASH=0.5;if(GJ<0.2)GJ=1;sfx('hurt')}
+function geHit(m,f){if(!(f>0)||pdStop())return;const d=S.maxhp*f*(1-Math.min(0.6,geV('guard')));S.hp-=d;const n=num(CX,CY-50,d,'#ff8a7a',true);if(n)n.pre='-';FX.push({k:'ring',x:CX,y:CY-10,r:60,R:10,c:B.monsters[m.k].color,t:0,T:0.4});burst(CX,CY-20,B.monsters[m.k].color,18);SHAKE=Math.max(SHAKE,0.4);FLASH=0.5;if(GJ<0.2)GJ=1;sfx('hurt')}
 function drawGe(T){S.mons.forEach(m=>{if(m.hp<=0)return;
  if(m.nid>0){const f=m.nid/B.monsters[m.k].crys.nest,x=Math.round(m.x),y=Math.round(m.y);g.strokeStyle='#2b1d2a';g.lineWidth=5;g.beginPath();g.arc(x,y,21,-1.571,-1.571+6.283*f);g.stroke();g.strokeStyle='#e08a3a';g.lineWidth=3;g.beginPath();g.arc(x,y,21,-1.571,-1.571+6.283*f);g.stroke();g.lineWidth=1}})}
 // Phenix en cendres : le tas a la place du boss
